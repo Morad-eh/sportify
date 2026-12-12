@@ -238,20 +238,34 @@
         </tr>
     </thead>
     <tbody>
-        <tr><td><code>/api/v1/terrains/</code></td><td>GET</td><td>Liste des terrains</td><td>Non</td></tr>
-        <tr><td><code>/api/v1/terrains/{id}/</code></td><td>GET</td><td>Détail d'un terrain</td><td>Non</td></tr>
-        <tr><td><code>/api/v1/creneaux/</code></td><td>GET</td><td>Créneaux disponibles</td><td>Non</td></tr>
+        <tr><td><code>/api/v1/terrains/</code></td><td>GET / POST</td><td>Liste des terrains / Ajouter un terrain (propriétaire, admin)</td><td>Non / JWT</td></tr>
+        <tr><td><code>/api/v1/terrains/{id}/</code></td><td>GET / PATCH / DELETE</td><td>Détail / Modifier / Supprimer en soft delete (propriétaire : uniquement ses terrains)</td><td>Non / JWT</td></tr>
+        <tr><td><code>/api/v1/creneaux/</code></td><td>GET / POST</td><td>Créneaux disponibles / Créer un créneau (sur ses terrains)</td><td>Non / JWT</td></tr>
         <tr><td><code>/api/v1/auth/register/</code></td><td>POST</td><td>Créer un compte</td><td>Non</td></tr>
         <tr><td><code>/api/v1/auth/login/</code></td><td>POST</td><td>Connexion + token JWT</td><td>Non</td></tr>
-        <tr><td><code>/api/v1/reservations/</code></td><td>GET/POST</td><td>Mes réservations</td><td>JWT</td></tr>
-        <tr><td><code>/api/v1/reservations/{id}/</code></td><td>PUT/DELETE</td><td>Modifier / Annuler</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/reservations/</code></td><td>GET / POST</td><td>Mes réservations / Démarrer une réservation (renvoie l'URL de paiement Stripe)</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/reservations/{id}/</code></td><td>GET / DELETE</td><td>Détail / Annuler (remboursement 100 % &gt; 48 h, 50 % entre 24 et 48 h)</td><td>JWT</td></tr>
         <tr><td><code>/api/v1/users/me/</code></td><td>GET/PUT</td><td>Mon profil</td><td>JWT</td></tr>
-        <tr><td><code>/api/v1/paiements/</code></td><td>GET</td><td>Mes paiements</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/paiements/</code></td><td>GET / POST</td><td>Mes paiements / Confirmer un paiement Stripe (<code>session_id</code>) : crée la réservation</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/proprietaire/terrains/</code></td><td>GET</td><td>Propriétaire : mes terrains (actifs et désactivés)</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/proprietaire/creneaux/</code></td><td>GET</td><td>Propriétaire : planning d'une journée (<code>?date=</code>, <code>?terrain_id=</code>)</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/proprietaire/creneaux/{id}/</code></td><td>GET / PATCH / DELETE</td><td>Propriétaire : bloquer, débloquer ou supprimer un créneau (soft delete)</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/proprietaire/reservations/</code></td><td>GET</td><td>Propriétaire : réservations de ses terrains (filtres terrain, période, statut)</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/proprietaire/statistiques/</code></td><td>GET</td><td>Propriétaire : chiffre d'affaires, relevé du mois (brut, commission Sportify, net reversé, abonnement), occupation, note moyenne…</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/proprietaire/notifications/</code></td><td>GET</td><td>Propriétaire : notifications (<code>lire-tout/</code> en POST pour tout marquer lu)</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/admin/statistiques/</code></td><td>GET</td><td>Admin : statistiques globales (revenus Sportify = commission + abonnements, activité par complexe ; aucun montant reversé aux complexes)</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/admin/utilisateurs/</code></td><td>GET</td><td>Admin : liste des utilisateurs (filtres rôle, actif, recherche)</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/admin/utilisateurs/{id}/</code></td><td>GET / PATCH</td><td>Admin : bloquer ou débloquer un utilisateur</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/admin/avis/</code></td><td>GET</td><td>Admin : avis à modérer</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/admin/avis/{id}/</code></td><td>GET / PATCH</td><td>Admin : approuver ou refuser un avis</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/admin/reservations/</code></td><td>GET</td><td>Admin : toutes les réservations</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/admin/terrains/</code></td><td>GET</td><td>Admin : tous les terrains (<code>?supprimes=1</code> pour les supprimés)</td><td>JWT</td></tr>
+        <tr><td><code>/api/v1/admin/terrains/{id}/restaurer/</code></td><td>POST</td><td>Admin : restaurer un terrain supprimé</td><td>JWT</td></tr>
     </tbody>
 </table>
 
 <div class="note">
-    Les endpoints publics (terrains, créneaux) sont limités à 100 requêtes par heure sans authentification. Les endpoints protégés nécessitent un token JWT dans le header : <code>Authorization: Bearer &lt;token&gt;</code>
+    Une réservation via l'API suit le même parcours que sur le site : <code>POST /reservations/</code> renvoie une URL de paiement Stripe, puis <code>POST /paiements/</code> avec le <code>session_id</code> crée la réservation une fois le paiement vérifié auprès de Stripe. Les comptes administrateur et propriétaire ne peuvent pas réserver.<br>Les endpoints publics (terrains, créneaux) sont limités à 100 requêtes par heure sans authentification. Les endpoints protégés nécessitent un token JWT dans le header : <code>Authorization: Bearer &lt;token&gt;</code>
 </div>
 
 <div class="footer">
