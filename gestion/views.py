@@ -9,8 +9,24 @@ from django.contrib import messages
 from django.utils import timezone
 from django.core.mail import send_mail
 from django.db.models import Sum, Count, Q
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from .models import Terrain, Creneau, Reservation, Paiement, Utilisateur, Avis
 from .forms import InscriptionForm, ConnexionForm, ProfilForm
+from .views_proprio import notifier_proprietaire
+from . import modele_economique, paiements
+
+
+def _ne_peut_pas_reserver(user):
+    """Les administrateurs et les propriétaires de terrain ne réservent pas eux-mêmes."""
+    return user.is_staff or user.role == 'proprio'
+
+
+def _message_reservation_interdite(request):
+    if request.user.role == 'proprio':
+        messages.error(request, _("Les propriétaires de terrain ne peuvent pas effectuer de réservations."))
+    else:
+        messages.error(request, _("Les administrateurs ne peuvent pas effectuer de réservations."))
 
 
 def home(request):
@@ -79,7 +95,7 @@ def inscription(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            messages.success(request, 'Inscription réussie ! Bienvenue sur Sportify.')
+            messages.success(request, _('Inscription réussie ! Bienvenue sur Sportify.'))
             return redirect('dashboard')
     else:
         form = InscriptionForm()
@@ -97,8 +113,11 @@ def connexion(request):
             user = authenticate(request, username=username, password=password)
             if user:
                 login(request, user)
-                next_url = request.GET.get('next', 'dashboard')
-                return redirect(next_url)
+                next_url = request.GET.get('next', '')
+                if next_url and url_has_allowed_host_and_scheme(
+                        next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+                    return redirect(next_url)
+                return redirect('dashboard')
             else:
                 # Vérifie si compte soft-deleted
                 try:
@@ -126,14 +145,14 @@ def connexion(request):
                                 )
                             except Exception:
                                 pass
-                            messages.success(request, 'Votre compte a été réactivé avec succès. Bienvenue !')
+                            messages.success(request, _('Votre compte a été réactivé avec succès. Bienvenue !'))
                             return redirect('dashboard')
                         else:
-                            messages.error(request, 'Le délai de réactivation de 30 jours est dépassé. Votre compte est définitivement clôturé.')
+                            messages.error(request, _('Le délai de réactivation de 30 jours est dépassé. Votre compte est définitivement clôturé.'))
                             return render(request, 'gestion/login.html', {'form': form})
                 except Utilisateur.DoesNotExist:
                     pass
-                messages.error(request, 'Identifiants incorrects. Veuillez réessayer.')
+                messages.error(request, _('Identifiants incorrects. Veuillez réessayer.'))
     else:
         form = ConnexionForm()
     return render(request, 'gestion/login.html', {'form': form})
@@ -141,12 +160,14 @@ def connexion(request):
 
 def deconnexion(request):
     logout(request)
-    messages.info(request, 'Vous avez été déconnecté.')
+    messages.info(request, _('Vous avez été déconnecté.'))
     return redirect('home')
 
 
 @login_required
 def dashboard(request):
+    if request.user.role == 'proprio' and not request.user.is_staff:
+        return redirect('proprio_dashboard')
     today = timezone.now().date()
     reservations = Reservation.objects.filter(
         utilisateur=request.user
@@ -211,7 +232,7 @@ def donner_avis(request, terrain_id):
     ).exists()
 
     if not a_reserve:
-        messages.error(request, "Vous devez avoir effectué une réservation confirmée et passée sur ce terrain pour laisser un avis.")
+        messages.error(request, _("Vous devez avoir effectué une réservation confirmée et passée sur ce terrain pour laisser un avis."))
         return redirect('terrain_detail', pk=terrain_id)
 
     avis_existant = Avis.objects.filter(utilisateur=request.user, terrain=terrain).first()
@@ -223,14 +244,14 @@ def donner_avis(request, terrain_id):
             note = 0
         commentaire = request.POST.get('commentaire', '').strip()
         if note < 1 or note > 5:
-            messages.error(request, "La note doit être entre 1 et 5 étoiles.")
+            messages.error(request, _("La note doit être entre 1 et 5 étoiles."))
             return redirect('donner_avis', terrain_id=terrain_id)
         if avis_existant:
             avis_existant.note = note
             avis_existant.commentaire = commentaire
             avis_existant.statut = 'en_attente'
             avis_existant.save()
-            messages.success(request, "Votre avis a été mis à jour et sera visible après validation.")
+            messages.success(request, _("Votre avis a été mis à jour et sera visible après validation."))
         else:
             Avis.objects.create(
                 utilisateur=request.user,
@@ -239,7 +260,14 @@ def donner_avis(request, terrain_id):
                 commentaire=commentaire,
                 statut='en_attente',
             )
-            messages.success(request, "Merci pour votre avis ! Il sera visible après validation par notre équipe.")
+            notifier_proprietaire(
+                terrain,
+                f"Nouvel avis {note}/5 sur {terrain.nom}",
+                f"{request.user.get_full_name() or request.user.username} a laissé un avis de {note}/5. "
+                f"Il sera publié après validation par l'équipe Sportify.",
+                'systeme',
+            )
+            messages.success(request, _("Merci pour votre avis ! Il sera visible après validation par notre équipe."))
         return redirect('terrain_detail', pk=terrain_id)
 
     return render(request, 'gestion/donner_avis.html', {
@@ -254,7 +282,7 @@ def profil(request):
         form = ProfilForm(request.POST, instance=request.user)
         if form.is_valid():
             form.save()
-            messages.success(request, 'Profil mis à jour avec succès.')
+            messages.success(request, _('Profil mis à jour avec succès.'))
             return redirect('profil')
     else:
         form = ProfilForm(instance=request.user)
@@ -285,15 +313,15 @@ def supprimer_compte(request):
             except Exception:
                 pass
         logout(request)
-        messages.info(request, 'Votre compte a été désactivé. Vous pouvez le réactiver en vous reconnectant dans les 30 jours.')
+        messages.info(request, _('Votre compte a été désactivé. Vous pouvez le réactiver en vous reconnectant dans les 30 jours.'))
         return redirect('home')
     return render(request, 'gestion/supprimer_compte.html')
 
 
 @login_required
 def reserver(request, creneau_id):
-    if request.user.is_staff:
-        messages.error(request, "Les administrateurs ne peuvent pas effectuer de réservations.")
+    if _ne_peut_pas_reserver(request.user):
+        _message_reservation_interdite(request)
         return redirect('terrains')
     creneau = get_object_or_404(Creneau, pk=creneau_id, disponible=True)
     return render(request, 'gestion/reservation_confirm.html', {
@@ -304,8 +332,8 @@ def reserver(request, creneau_id):
 
 @login_required
 def reserver_multi(request):
-    if request.user.is_staff:
-        messages.error(request, "Les administrateurs ne peuvent pas effectuer de réservations.")
+    if _ne_peut_pas_reserver(request.user):
+        _message_reservation_interdite(request)
         return redirect('terrains')
     ids_raw = request.GET.get('creneaux', '')
     try:
@@ -316,7 +344,7 @@ def reserver_multi(request):
         return redirect('terrains')
     creneaux = list(Creneau.objects.filter(pk__in=ids, disponible=True).select_related('terrain').order_by('heure_debut'))
     if len(creneaux) != len(ids):
-        messages.error(request, "Un ou plusieurs créneaux ne sont plus disponibles.")
+        messages.error(request, _("Un ou plusieurs créneaux ne sont plus disponibles."))
         return redirect('terrains')
     montant_total = sum(c.terrain.prix_heure for c in creneaux)
     return render(request, 'gestion/reservation_multi_confirm.html', {
@@ -329,147 +357,47 @@ def reserver_multi(request):
 
 @login_required
 def creer_paiement(request, creneau_id=None):
-    if request.user.is_staff:
+    if _ne_peut_pas_reserver(request.user):
+        _message_reservation_interdite(request)
         return redirect('terrains')
-    stripe.api_key = settings.STRIPE_SECRET_KEY
 
     ids_raw = request.POST.get('creneaux', '') or request.GET.get('creneaux', '')
-    if ids_raw:
+    multi = bool(ids_raw)
+    if multi:
         try:
             ids = [int(x) for x in ids_raw.split(',') if x.strip()]
         except ValueError:
             return redirect('terrains')
-        creneaux = list(Creneau.objects.filter(pk__in=ids, disponible=True).select_related('terrain').order_by('heure_debut'))
-        if not creneaux or len(creneaux) != len(ids):
-            messages.error(request, "Un ou plusieurs créneaux ne sont plus disponibles.")
-            return redirect('terrains')
-        terrain = creneaux[0].terrain
-        montant_total = sum(c.terrain.prix_heure for c in creneaux)
-        heure_debut = creneaux[0].heure_debut
-        heure_fin = creneaux[-1].heure_fin
-        session = stripe.checkout.Session.create(
-            payment_method_types=['card'],
-            line_items=[{
-                'price_data': {
-                    'currency': 'eur',
-                    'product_data': {
-                        'name': f'Réservation — {terrain.nom}',
-                        'description': f'{creneaux[0].date} de {heure_debut} à {heure_fin} ({len(creneaux)}h)',
-                    },
-                    'unit_amount': int(montant_total * 100),
-                },
-                'quantity': 1,
-            }],
-            mode='payment',
-            success_url=request.scheme + '://' + request.get_host() + f'/paiement/succes/?session_id={{CHECKOUT_SESSION_ID}}&creneaux={ids_raw}',
-            cancel_url=request.scheme + '://' + request.get_host() + f'/reserver/?creneaux={ids_raw}',
-            metadata={'creneaux': ids_raw, 'user_id': request.user.id},
-        )
-        return redirect(session.url)
+        url_annulation = f'/reserver/?creneaux={ids_raw}'
+    elif creneau_id is not None:
+        ids = [creneau_id]
+        url_annulation = f'/reserver/{creneau_id}/'
+    else:
+        return redirect('terrains')
 
-    creneau = get_object_or_404(Creneau, pk=creneau_id, disponible=True)
-    session = stripe.checkout.Session.create(
-        payment_method_types=['card'],
-        line_items=[{
-            'price_data': {
-                'currency': 'eur',
-                'product_data': {
-                    'name': f'Réservation — {creneau.terrain.nom}',
-                    'description': f'{creneau.date} de {creneau.heure_debut} à {creneau.heure_fin}',
-                },
-                'unit_amount': int(creneau.terrain.prix_heure * 100),
-            },
-            'quantity': 1,
-        }],
-        mode='payment',
-        success_url=request.scheme + '://' + request.get_host() + f'/paiement/succes/?session_id={{CHECKOUT_SESSION_ID}}&creneau_id={creneau_id}',
-        cancel_url=request.scheme + '://' + request.get_host() + f'/reserver/{creneau_id}/',
-        metadata={'creneau_id': creneau_id, 'user_id': request.user.id},
-    )
+    try:
+        creneaux = paiements.creneaux_reservables(ids)
+    except paiements.ErreurPaiement:
+        messages.error(request, _("Un ou plusieurs créneaux ne sont plus disponibles."))
+        return redirect('terrains')
+    base_url = request.scheme + '://' + request.get_host()
+    session = paiements.creer_session_paiement(request.user, creneaux, base_url, multi, base_url + url_annulation)
     return redirect(session.url)
 
 
 @login_required
 def annuler_reservation(request, reservation_id):
-    from datetime import datetime as dt
-    from zoneinfo import ZoneInfo
-
     reservation = get_object_or_404(Reservation, pk=reservation_id, utilisateur=request.user)
-    if reservation.statut != 'confirmee' or reservation.creneau.date < timezone.now().date():
-        messages.error(request, 'Cette réservation ne peut pas être annulée.')
+    if not paiements.peut_etre_annulee(reservation):
+        messages.error(request, _('Cette réservation ne peut pas être annulée.'))
         return redirect('dashboard')
 
-    brussels = ZoneInfo('Europe/Brussels')
-    now_brussels = timezone.now().astimezone(brussels)
-    creneau_dt = dt.combine(reservation.creneau.date, reservation.creneau.heure_debut).replace(tzinfo=brussels)
-    heures_avant = (creneau_dt - now_brussels).total_seconds() / 3600
-
-    if heures_avant >= 48:
-        pct_remboursement = 100
-    elif heures_avant >= 24:
-        pct_remboursement = 50
-    else:
-        pct_remboursement = 0
-
-    montant_rembourse = round(float(reservation.montant_total) * pct_remboursement / 100, 2)
+    pct_remboursement, montant_rembourse, heures_avant = paiements.calcul_remboursement(reservation)
 
     if request.method == 'POST':
-        creneau = reservation.creneau
-
-        # Remboursement Stripe
-        paiement = reservation.paiements.first()
-        stripe_ok = False
-        if paiement and paiement.stripe_payment_id and montant_rembourse > 0:
-            try:
-                stripe.api_key = settings.STRIPE_SECRET_KEY
-                refund_kwargs = {'payment_intent': paiement.stripe_payment_id}
-                if pct_remboursement < 100:
-                    refund_kwargs['amount'] = int(montant_rembourse * 100)
-                stripe.Refund.create(**refund_kwargs)
-                paiement.statut = 'rembourse'
-                paiement.save()
-                stripe_ok = True
-            except Exception:
-                stripe_ok = False
-
-        reservation.statut = 'annulee'
-        reservation.save()
-        creneau.disponible = True
-        creneau.save()
-
-        # Email client
-        try:
-            client_email = reservation.utilisateur.email
-            if client_email:
-                sujet_client = f"Annulation de votre réservation — {creneau.terrain.nom}"
-                from django.template.loader import render_to_string
-                corps_client = render_to_string('gestion/email_annulation_client.txt', {
-                    'reservation': reservation,
-                    'creneau': creneau,
-                    'pct_remboursement': pct_remboursement,
-                    'montant_rembourse': montant_rembourse,
-                })
-                send_mail(sujet_client, corps_client, settings.DEFAULT_FROM_EMAIL, [client_email])
-        except Exception:
-            pass
-
-        # Email admin
-        try:
-            admin_email = settings.EMAIL_HOST_USER
-            if admin_email:
-                sujet_admin = f"[Sportify] Annulation — {reservation.utilisateur.username} — {creneau.terrain.nom}"
-                from django.template.loader import render_to_string
-                corps_admin = render_to_string('gestion/email_annulation_admin.txt', {
-                    'reservation': reservation,
-                    'creneau': creneau,
-                    'pct_remboursement': pct_remboursement,
-                    'montant_rembourse': montant_rembourse,
-                })
-                send_mail(sujet_admin, corps_admin, settings.DEFAULT_FROM_EMAIL, [admin_email])
-        except Exception:
-            pass
-
-        messages.success(request, 'Annulation confirmée. Un email de confirmation vous a été envoyé.')
+        # Remboursement Stripe, libération du créneau, notification et e-mails
+        paiements.annuler_reservation(reservation)
+        messages.success(request, _('Annulation confirmée. Un email de confirmation vous a été envoyé.'))
         return redirect('dashboard')
 
     return render(request, 'gestion/annuler_reservation.html', {
@@ -510,11 +438,11 @@ def moderer_avis(request, avis_id):
         if action == 'approuver':
             avis.statut = 'approuve'
             avis.save()
-            messages.success(request, "Avis approuvé et publié.")
+            messages.success(request, _("Avis approuvé et publié."))
         elif action == 'refuser':
             avis.statut = 'refuse'
             avis.save()
-            messages.success(request, "Avis refusé.")
+            messages.success(request, _("Avis refusé."))
     return redirect('admin_avis')
 
 
@@ -534,8 +462,10 @@ def bloquer_utilisateur(request, user_id):
         u = get_object_or_404(Utilisateur, pk=user_id, is_staff=False)
         u.is_active = not u.is_active
         u.save()
-        action = 'débloqué' if u.is_active else 'bloqué'
-        messages.success(request, f"L'utilisateur {u.username} a été {action}.")
+        if u.is_active:
+            messages.success(request, _("L'utilisateur %(nom)s a été débloqué.") % {'nom': u.username})
+        else:
+            messages.success(request, _("L'utilisateur %(nom)s a été bloqué.") % {'nom': u.username})
     return redirect('admin_utilisateurs')
 
 
@@ -547,9 +477,9 @@ def nos_complexes(request):
             'adresse': 'Anderlecht, 1070 Bruxelles',
             'emoji': '🏟️',
             'couleur': '#1A8C4E',
-            'horaires': 'Lun–Ven : 10h–23h · Sam–Dim : 9h–23h',
-            'sports': ['Football en salle'],
-            'equipements': ['Vestiaires & douches', 'Parking gratuit', 'Bar & buvette', 'Éclairage LED'],
+            'horaires': _('Tous les jours : 9h – 2h du matin'),
+            'sports': [_('Football en salle'), _('Padel')],
+            'equipements': [_('Vestiaires & douches'), _('Parking gratuit'), _('Bar & buvette'), _('Éclairage LED')],
         },
         {
             'nom': 'Fitfive Forest',
@@ -557,9 +487,9 @@ def nos_complexes(request):
             'adresse': 'Forest, 1190 Bruxelles',
             'emoji': '⚽',
             'couleur': '#0D2E1A',
-            'horaires': 'Lun–Ven : 9h–23h · Sam–Dim : 8h–23h',
-            'sports': ['Football en salle'],
-            'equipements': ['Vestiaires & douches', 'Accès PMR', 'Cafétéria', 'Wi-Fi gratuit'],
+            'horaires': _('Tous les jours : 9h – 2h du matin'),
+            'sports': [_('Football en salle'), _('Padel')],
+            'equipements': [_('Vestiaires & douches'), _('Accès PMR'), _('Cafétéria'), _('Wi-Fi gratuit')],
         },
         {
             'nom': 'City Five',
@@ -567,9 +497,9 @@ def nos_complexes(request):
             'adresse': 'Molenbeek-Saint-Jean, 1080 Bruxelles',
             'emoji': '🎾',
             'couleur': '#7c3aed',
-            'horaires': 'Lun–Ven : 10h–23h · Sam–Dim : 9h–22h',
-            'sports': ['Football en salle', 'Padel'],
-            'equipements': ['Vestiaires & douches', 'Location de matériel', 'Snack bar', 'Parking'],
+            'horaires': _('Tous les jours : 9h – 2h du matin'),
+            'sports': [_('Football en salle'), _('Padel')],
+            'equipements': [_('Vestiaires & douches'), _('Location de matériel'), _('Snack bar'), _('Parking')],
         },
     ]
     terrains = Terrain.objects.filter(disponible=True).order_by('localisation', 'nom')
@@ -597,11 +527,11 @@ def contact(request):
                     [settings.EMAIL_HOST_USER],
                     reply_to=[email_contact],
                 )
-                messages.success(request, 'Votre message a bien été envoyé. Nous vous répondrons sous 48h.')
+                messages.success(request, _('Votre message a bien été envoyé. Nous vous répondrons sous 48h.'))
             except Exception:
-                messages.error(request, 'Une erreur est survenue. Veuillez réessayer ou nous contacter directement par email.')
+                messages.error(request, _('Une erreur est survenue. Veuillez réessayer ou nous contacter directement par email.'))
         else:
-            messages.error(request, 'Veuillez remplir tous les champs.')
+            messages.error(request, _('Veuillez remplir tous les champs.'))
         return redirect('contact')
     return render(request, 'gestion/contact.html')
 
@@ -673,7 +603,7 @@ def api_creneaux(request):
     if d < today_brussels:
         return JsonResponse({'slots': []})
 
-    slot_hours = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0]
+    slot_hours = list(range(9, 24)) + [0, 1]   # de 9h à 2h du matin
     qs = terrain.creneaux.filter(date=d)
     if exclude_id:
         qs = qs.exclude(pk=exclude_id)
@@ -701,20 +631,29 @@ def admin_dashboard(request):
     if not request.user.is_staff:
         return redirect('home')
 
-    today = timezone.now().date()
+    today = timezone.localdate()
     month_start = today.replace(day=1)
+    next_month = (month_start + timedelta(days=32)).replace(day=1)
+    # Réservations payées = confirmées (à venir) ou terminées (déjà jouées)
+    payees = ('confirmee', 'terminee')
 
     reservations_aujourd_hui = Reservation.objects.filter(
-        creneau__date=today, statut='confirmee', utilisateur__is_staff=False
+        creneau__date=today, statut__in=payees, utilisateur__is_staff=False
     ).count()
 
-    revenue_today = Reservation.objects.filter(
-        creneau__date=today, statut='confirmee', utilisateur__is_staff=False
+    # L'admin ne voit que les revenus de Sportify (commission + abonnements),
+    # jamais les montants encaissés qui reviennent aux complexes.
+    encaisse_today = Reservation.objects.filter(
+        creneau__date=today, statut__in=payees, utilisateur__is_staff=False
     ).aggregate(total=Sum('montant_total'))['total'] or 0
+    commission_today = modele_economique.commission(encaisse_today)
 
-    revenue_month = Reservation.objects.filter(
-        creneau__date__gte=month_start, statut='confirmee', utilisateur__is_staff=False
+    encaisse_month = Reservation.objects.filter(
+        creneau__date__gte=month_start, creneau__date__lt=next_month,
+        statut__in=payees, utilisateur__is_staff=False
     ).aggregate(total=Sum('montant_total'))['total'] or 0
+    # Revenus de Sportify : commission sur les montants encaissés + abonnements des complexes
+    revenus_sportify = modele_economique.revenus_plateforme(encaisse_month)
 
     total_users = Utilisateur.objects.filter(is_staff=False).count()
 
@@ -722,39 +661,26 @@ def admin_dashboard(request):
     reserved_slots = Creneau.objects.filter(date=today, disponible=False).count()
     taux_occupation = round(reserved_slots / total_slots * 100) if total_slots > 0 else 0
 
-    reservations_du_mois = Reservation.objects.filter(
+    # Avec beaucoup de données, on affiche seulement les 50 prochaines réservations du mois
+    reservations_mois_qs = Reservation.objects.filter(
         creneau__date__gte=month_start, utilisateur__is_staff=False
-    ).select_related('creneau__terrain', 'utilisateur').order_by('creneau__date', 'creneau__heure_debut')
+    )
+    nb_reservations_mois = reservations_mois_qs.count()
+    reservations_du_mois = reservations_mois_qs.filter(
+        creneau__date__gte=today
+    ).select_related('creneau__terrain', 'utilisateur').order_by('creneau__date', 'creneau__heure_debut')[:50]
 
     top_terrains = Terrain.objects.annotate(
-        nb_resa=Count('creneaux__reservations', filter=Q(creneaux__reservations__statut='confirmee'))
+        nb_resa=Count('creneaux__reservations', filter=Q(creneaux__reservations__statut__in=payees))
     ).order_by('-nb_resa')[:5]
 
     recent_users = Utilisateur.objects.filter(is_staff=False).order_by('-date_joined')[:5]
 
-    max_commune = 0
-    revenus_communes_raw = {}
-    for commune in ['Anderlecht', 'Forest', 'Molenbeek-Saint-Jean']:
-        r = float(Reservation.objects.filter(
-            creneau__date__gte=month_start,
-            statut='confirmee',
-            utilisateur__is_staff=False,
-            creneau__terrain__localisation__icontains=commune,
-        ).aggregate(total=Sum('montant_total'))['total'] or 0)
-        revenus_communes_raw[commune] = r
-        if r > max_commune:
-            max_commune = r
-
-    communes_data = [
-        {'nom': k, 'total': v, 'pct': round(v / max_commune * 100) if max_commune > 0 else 0}
-        for k, v in revenus_communes_raw.items()
-    ]
-
     resa_football = Reservation.objects.filter(
-        statut='confirmee', utilisateur__is_staff=False, creneau__terrain__nom__icontains='Football'
+        statut__in=payees, utilisateur__is_staff=False, creneau__terrain__nom__icontains='Football'
     ).count()
     resa_padel = Reservation.objects.filter(
-        statut='confirmee', utilisateur__is_staff=False, creneau__terrain__nom__icontains='Padel'
+        statut__in=payees, utilisateur__is_staff=False, creneau__terrain__nom__icontains='Padel'
     ).count()
     total_sport = resa_football + resa_padel
     pct_football = round(resa_football / total_sport * 100) if total_sport > 0 else 50
@@ -764,9 +690,9 @@ def admin_dashboard(request):
     max_rev = 0
     for i in range(6, -1, -1):
         d = today - timedelta(days=i)
-        r = float(Reservation.objects.filter(
-            creneau__date=d, statut='confirmee', utilisateur__is_staff=False
-        ).aggregate(total=Sum('montant_total'))['total'] or 0)
+        r = float(modele_economique.commission(Reservation.objects.filter(
+            creneau__date=d, statut__in=payees, utilisateur__is_staff=False
+        ).aggregate(total=Sum('montant_total'))['total'] or 0))
         revenus_7j.append({'date': d.strftime('%a'), 'total': r})
         if r > max_rev:
             max_rev = r
@@ -776,7 +702,7 @@ def admin_dashboard(request):
     # Heures de pointe
     from django.db.models import Count as DjCount
     heures_raw = (
-        Reservation.objects.filter(statut='confirmee', utilisateur__is_staff=False)
+        Reservation.objects.filter(statut__in=payees, utilisateur__is_staff=False)
         .values('creneau__heure_debut')
         .annotate(nb=DjCount('id'))
         .order_by('creneau__heure_debut')
@@ -789,10 +715,16 @@ def admin_dashboard(request):
 
     # Réservations par jour de la semaine
     JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
+    from django.db.models.functions import ExtractWeekDay
     jours_count = {j: 0 for j in range(7)}
-    for r in Reservation.objects.filter(statut='confirmee', utilisateur__is_staff=False).select_related('creneau'):
-        dow = r.creneau.date.weekday()
-        jours_count[dow] += 1
+    par_jour = (
+        Reservation.objects.filter(statut__in=payees, utilisateur__is_staff=False)
+        .annotate(jour_sql=ExtractWeekDay('creneau__date'))
+        .values('jour_sql').annotate(nb=DjCount('id'))
+    )
+    for ligne in par_jour:
+        # ExtractWeekDay : 1 = dimanche ... 7 = samedi  ->  0 = lundi ... 6 = dimanche
+        jours_count[(ligne['jour_sql'] + 5) % 7] += ligne['nb']
     max_j = max(jours_count.values()) or 1
     jours_semaine = [
         {'jour': JOURS[i], 'nb': jours_count[i], 'pct': round(jours_count[i] / max_j * 100)}
@@ -800,24 +732,8 @@ def admin_dashboard(request):
     ]
 
     # CA par terrain (ce mois)
-    ca_terrains_raw = (
-        Reservation.objects.filter(
-            statut='confirmee', utilisateur__is_staff=False,
-            creneau__date__gte=month_start,
-        )
-        .values('creneau__terrain__nom')
-        .annotate(total=Sum('montant_total'))
-        .order_by('-total')[:8]
-    )
-    max_ca_t = float(ca_terrains_raw[0]['total']) if ca_terrains_raw else 1
-    ca_terrains = [
-        {
-            'nom': t['creneau__terrain__nom'],
-            'total': float(t['total']),
-            'pct': round(float(t['total']) / max_ca_t * 100),
-        }
-        for t in ca_terrains_raw
-    ]
+    # Activité par complexe (ce mois) : part des réservations, sans détail financier
+    activite_complexes = modele_economique.activite_par_complexe(month_start, next_month)
 
     avis_en_attente = Avis.objects.filter(statut='en_attente').count()
     comptes_desactives = Utilisateur.objects.filter(
@@ -826,16 +742,16 @@ def admin_dashboard(request):
 
     return render(request, 'gestion/admin_dashboard.html', {
         'reservations_aujourd_hui': reservations_aujourd_hui,
-        'revenue_today': revenue_today,
-        'revenue_month': revenue_month,
+        'commission_today': commission_today,
         'total_users': total_users,
         'taux_occupation': taux_occupation,
         'reserved_slots': reserved_slots,
         'total_slots': total_slots,
         'reservations_du_mois': reservations_du_mois,
+        'nb_reservations_mois': nb_reservations_mois,
         'top_terrains': top_terrains,
         'recent_users': recent_users,
-        'communes_data': communes_data,
+        'revenus_sportify': revenus_sportify,
         'resa_football': resa_football,
         'resa_padel': resa_padel,
         'pct_football': pct_football,
@@ -843,7 +759,7 @@ def admin_dashboard(request):
         'revenus_7j': revenus_7j,
         'heures_pointe': heures_pointe,
         'jours_semaine': jours_semaine,
-        'ca_terrains': ca_terrains,
+        'activite_complexes': activite_complexes,
         'today': today,
         'avis_en_attente': avis_en_attente,
         'comptes_desactives': comptes_desactives,
@@ -990,7 +906,7 @@ def modifier_reservation(request, reservation_id):
     reservation = get_object_or_404(Reservation, pk=reservation_id, utilisateur=request.user)
 
     if reservation.statut != 'confirmee':
-        messages.error(request, 'Cette réservation ne peut pas être modifiée.')
+        messages.error(request, _('Cette réservation ne peut pas être modifiée.'))
         return redirect('dashboard')
 
     # Limite : modification impossible moins de 24h avant le créneau
@@ -999,7 +915,7 @@ def modifier_reservation(request, reservation_id):
         reservation.creneau.heure_debut,
     ).replace(tzinfo=brussels)
     if (reservation_dt - now_brussels).total_seconds() < 86400:
-        messages.error(request, 'La modification n\'est plus possible moins de 24h avant votre créneau.')
+        messages.error(request, _('La modification n\'est plus possible moins de 24h avant votre créneau.'))
         return redirect('dashboard')
 
     terrain = reservation.creneau.terrain
@@ -1014,7 +930,11 @@ def modifier_reservation(request, reservation_id):
         nouveau_creneau.save()
         reservation.creneau = nouveau_creneau
         reservation.save()
-        messages.success(request, f'Réservation modifiée : {nouveau_creneau.date} de {nouveau_creneau.heure_debut} à {nouveau_creneau.heure_fin}.')
+        messages.success(request, _('Réservation modifiée : %(date)s de %(debut)s à %(fin)s.') % {
+            'date': nouveau_creneau.date.strftime('%d/%m/%Y'),
+            'debut': nouveau_creneau.heure_debut.strftime('%H:%M'),
+            'fin': nouveau_creneau.heure_fin.strftime('%H:%M'),
+        })
         return redirect('dashboard')
 
     end_date = today_brussels + timedelta(days=30)
@@ -1042,131 +962,43 @@ def modifier_reservation(request, reservation_id):
 
 @login_required
 def paiement_succes(request):
-    import uuid as uuid_mod
-    from django.template.loader import render_to_string
-
     session_id = request.GET.get('session_id')
     if not session_id:
         return redirect('home')
 
-    stripe.api_key = settings.STRIPE_SECRET_KEY
-    session = stripe.checkout.Session.retrieve(session_id)
-
-    if session.payment_status != 'paid':
+    # Les créneaux payés sont lus dans la session Stripe (jamais dans l'URL),
+    # et la session doit appartenir à l'utilisateur connecté.
+    try:
+        session = paiements.recuperer_session(session_id)
+        resultat = paiements.enregistrer_paiement(session, request.user)
+    except paiements.ErreurPaiement:
         return redirect('dashboard')
 
-    complexes_map = {
-        'Anderlecht': 'Royal Foot Indoor',
-        'Forest': 'Fitfive Forest',
-        'Molenbeek-Saint-Jean': 'City Five',
-    }
+    creneaux = resultat['creneaux']
+    terrain = resultat['terrain']
+    heure_debut, heure_fin = creneaux[0].heure_debut, creneaux[-1].heure_fin
 
-    ids_raw = request.GET.get('creneaux', '')
-    if ids_raw:
-        try:
-            ids = [int(x) for x in ids_raw.split(',') if x.strip()]
-        except ValueError:
-            return redirect('dashboard')
-        creneaux = list(Creneau.objects.filter(pk__in=ids).select_related('terrain').order_by('heure_debut'))
-        if not creneaux:
-            return redirect('dashboard')
-        groupe = str(uuid_mod.uuid4())
-        terrain = creneaux[0].terrain
-        montant_par_creneau = terrain.prix_heure
-        premiere_reservation = None
-        for c in creneaux:
-            if c.disponible:
-                res = Reservation.objects.create(
-                    utilisateur=request.user,
-                    creneau=c,
-                    statut='confirmee',
-                    montant_total=montant_par_creneau,
-                    groupe_id=groupe,
-                )
-                Paiement.objects.create(
-                    reservation=res,
-                    montant=montant_par_creneau,
-                    mode_paiement='stripe',
-                    statut='paye',
-                    stripe_payment_id=session.payment_intent or '',
-                )
-                c.disponible = False
-                c.save()
-                if premiere_reservation is None:
-                    premiere_reservation = res
-        heure_debut = creneaux[0].heure_debut
-        heure_fin = creneaux[-1].heure_fin
-        messages.success(request, f'Paiement confirmé ! {terrain.nom} — {creneaux[0].date} de {heure_debut.strftime("%H:%M")} à {heure_fin.strftime("%H:%M")}.')
-        if request.user.email and premiere_reservation:
-            try:
-                corps_confirm = render_to_string('gestion/email_confirmation_reservation.txt', {
-                    'prenom': request.user.get_full_name() or request.user.username,
-                    'terrain_nom': terrain.nom,
-                    'complexe': complexes_map.get(terrain.localisation, terrain.localisation),
-                    'adresse': terrain.localisation + ', Bruxelles',
-                    'date': creneaux[0].date.strftime('%A %d %B %Y'),
-                    'heure_debut': heure_debut.strftime('%H:%M'),
-                    'heure_fin': heure_fin.strftime('%H:%M'),
-                    'montant': sum(c.terrain.prix_heure for c in creneaux),
-                    'reservation_id': premiere_reservation.id,
-                })
-                send_mail(
-                    subject=f'Confirmation de réservation — {terrain.nom}',
-                    message=corps_confirm,
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[request.user.email],
-                    fail_silently=True,
-                )
-            except Exception:
-                pass
+    if resultat['reservations'] and not resultat['deja_enregistre']:
+        if resultat['multi']:
+            messages.success(request, _('Paiement confirmé ! %(terrain)s — %(date)s de %(debut)s à %(fin)s.') % {
+                'terrain': terrain.nom, 'date': creneaux[0].date.strftime('%d/%m/%Y'),
+                'debut': heure_debut.strftime('%H:%M'), 'fin': heure_fin.strftime('%H:%M'),
+            })
+        else:
+            messages.success(request, _('Paiement confirmé ! Terrain : %(terrain)s, le %(date)s.') % {
+                'terrain': terrain.nom, 'date': creneaux[0].date.strftime('%d/%m/%Y'),
+            })
+    if resultat['montant_rembourse']:
+        messages.warning(request, _(
+            "Un créneau a été réservé par quelqu'un d'autre pendant votre paiement : "
+            "%(montant)s € vous ont été remboursés."
+        ) % {'montant': resultat['montant_rembourse']})
+
+    if resultat['multi']:
         return render(request, 'gestion/paiement_succes.html', {
             'creneaux': creneaux,
             'terrain': terrain,
             'heure_debut': heure_debut,
             'heure_fin': heure_fin,
         })
-
-    creneau_id = request.GET.get('creneau_id')
-    if not creneau_id:
-        return redirect('home')
-    creneau = get_object_or_404(Creneau, pk=creneau_id)
-    if creneau.disponible:
-        reservation = Reservation.objects.create(
-            utilisateur=request.user,
-            creneau=creneau,
-            statut='confirmee',
-            montant_total=creneau.terrain.prix_heure,
-        )
-        Paiement.objects.create(
-            reservation=reservation,
-            montant=creneau.terrain.prix_heure,
-            mode_paiement='stripe',
-            statut='paye',
-            stripe_payment_id=session.payment_intent or '',
-        )
-        creneau.disponible = False
-        creneau.save()
-        messages.success(request, f'Paiement confirmé ! Terrain : {creneau.terrain.nom}, le {creneau.date}.')
-        if request.user.email:
-            try:
-                corps_confirm = render_to_string('gestion/email_confirmation_reservation.txt', {
-                    'prenom': request.user.get_full_name() or request.user.username,
-                    'terrain_nom': creneau.terrain.nom,
-                    'complexe': complexes_map.get(creneau.terrain.localisation, creneau.terrain.localisation),
-                    'adresse': creneau.terrain.localisation + ', Bruxelles',
-                    'date': creneau.date.strftime('%A %d %B %Y'),
-                    'heure_debut': creneau.heure_debut.strftime('%H:%M'),
-                    'heure_fin': creneau.heure_fin.strftime('%H:%M'),
-                    'montant': creneau.terrain.prix_heure,
-                    'reservation_id': reservation.id,
-                })
-                send_mail(
-                    subject=f'Confirmation de réservation — {creneau.terrain.nom}',
-                    message=corps_confirm,
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[request.user.email],
-                    fail_silently=True,
-                )
-            except Exception:
-                pass
-    return render(request, 'gestion/paiement_succes.html', {'creneau': creneau})
+    return render(request, 'gestion/paiement_succes.html', {'creneau': creneaux[0]})

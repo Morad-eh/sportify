@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
-{% load i18n %}
+{% load i18n traduction %}
 
-{% block title %}Dashboard Admin — Sportify{% endblock %}
+{% block title %}{% trans "Dashboard Admin — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .admin-header {
@@ -233,12 +233,12 @@
 <div class="admin-header">
     <div class="admin-header-inner">
         <div>
-            <h1>📊 Dashboard Admin</h1>
-            <p>Sportify — {{ today|date:"l j F Y" }}</p>
+            <h1>📊 {% trans "Dashboard Admin" %}</h1>
+            <p>{% blocktrans with today=today|date:"l j F Y" %}Sportify — {{ today }}{% endblocktrans %}</p>
         </div>
         <div style="display:flex; gap:0.8rem;">
-            <a href="{% url 'admin_utilisateurs' %}" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3); color:white;">👥 Utilisateurs</a>
-            <a href="{% url 'admin_avis' %}" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3); color:white;">⭐ Avis</a>
+            <a href="{% url 'admin_utilisateurs' %}" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3); color:white;">👥 {% trans "Utilisateurs" %}</a>
+            <a href="{% url 'admin_avis' %}" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3); color:white;">⭐ {% trans "Avis" %}</a>
             <a href="/admin/" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3); color:white;">⚙️ Django Admin</a>
         </div>
     </div>
@@ -264,7 +264,7 @@
                 <div>
                     <div style="font-size:1.4rem; font-weight:800; color:#92620a; line-height:1;">{{ avis_en_attente }}</div>
                     <div style="font-size:0.83rem; font-weight:600; color:#b07d20; margin-top:1px;">
-                        avis {% if avis_en_attente > 1 %}en attente de modération{% else %}en attente de modération{% endif %}
+                        {% blocktrans count n=avis_en_attente %}avis en attente de modération{% plural %}avis en attente de modération{% endblocktrans %}
                     </div>
                 </div>
                 <div style="margin-left:auto; color:#f5a623; font-size:1.1rem;">→</div>
@@ -286,8 +286,7 @@
                 <div>
                     <div style="font-size:1.4rem; font-weight:800; color:#9b1c1c; line-height:1;">{{ comptes_desactives }}</div>
                     <div style="font-size:0.83rem; font-weight:600; color:#c53030; margin-top:1px;">
-                        compte{% if comptes_desactives > 1 %}s désactivés{% else %} désactivé{% endif %} (suppression en cours)
-                    </div>
+                        {% blocktrans count n=comptes_desactives %}compte désactivé (suppression en cours){% plural %}comptes désactivés (suppression en cours){% endblocktrans %}</div>
                 </div>
                 <div style="margin-left:auto; color:#e53e3e; font-size:1.1rem;">→</div>
             </div>
@@ -302,22 +301,22 @@
         <div class="stat-card highlight">
             <div class="stat-icon">📅</div>
             <div class="stat-value">{{ reservations_aujourd_hui }}</div>
-            <div class="stat-label">Réservations aujourd'hui</div>
+            <div class="stat-label">{% trans "Réservations aujourd'hui" %}</div>
         </div>
         <div class="stat-card">
             <div class="stat-icon">💰</div>
-            <div class="stat-value">{{ revenue_today }}€</div>
-            <div class="stat-label">CA du jour</div>
+            <div class="stat-value">{{ commission_today|floatformat:2 }}€</div>
+            <div class="stat-label">{% trans "Commissions Sportify aujourd'hui" %}</div>
         </div>
         <div class="stat-card">
             <div class="stat-icon">📈</div>
-            <div class="stat-value">{{ revenue_month }}€</div>
-            <div class="stat-label">CA du mois</div>
+            <div class="stat-value">{{ revenus_sportify.total|floatformat:2 }}€</div>
+            <div class="stat-label">{% trans "Revenus Sportify ce mois" %}</div>
         </div>
         <div class="stat-card">
             <div class="stat-icon">👥</div>
             <div class="stat-value">{{ total_users }}</div>
-            <div class="stat-label">Membres inscrits</div>
+            <div class="stat-label">{% trans "Membres inscrits" %}</div>
         </div>
     </div>
 
@@ -326,23 +325,23 @@
 
         <!-- Month reservations -->
         <div class="admin-card">
-            <h2>📅 Réservations du mois</h2>
+            <h2>📅 {% trans "Prochaines réservations du mois" %} <span style="font-weight:500; color:var(--gris); font-size:0.8rem;">({% blocktrans count n=nb_reservations_mois %}{{ n }} réservation ce mois-ci{% plural %}{{ n }} réservations ce mois-ci{% endblocktrans %})</span></h2>
             {% if reservations_du_mois %}
             <table class="admin-table">
                 <thead>
                     <tr>
-                        <th>Date</th>
-                        <th>Terrain</th>
-                        <th>Horaire</th>
-                        <th>Membre</th>
-                        <th>Montant</th>
-                        <th>Statut</th>
+                        <th>{% trans "Date" %}</th>
+                        <th>{% trans "Terrain" %}</th>
+                        <th>{% trans "Horaire" %}</th>
+                        <th>{% trans "Membre" %}</th>
+                        <th>{% trans "Montant" %}</th>
+                        <th>{% trans "Statut" %}</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for r in reservations_du_mois %}
                     <tr {% if r.statut == 'annulee' %}style="opacity:0.6;"{% endif %}>
-                        <td style="white-space:nowrap;">{{ r.creneau.date|date:"d/m" }}{% if r.creneau.date == today %} <span style="background:#e8f5ed;color:#1a5c35;font-size:0.7rem;font-weight:700;padding:1px 6px;border-radius:99px;">Aujourd'hui</span>{% endif %}</td>
+                        <td style="white-space:nowrap;">{{ r.creneau.date|date:"d/m" }}{% if r.creneau.date == today %} <span style="background:#e8f5ed;color:#1a5c35;font-size:0.7rem;font-weight:700;padding:1px 6px;border-radius:99px;">{% trans "Aujourd'hui" %}</span>{% endif %}</td>
                         <td>{{ r.creneau.terrain.nom }}</td>
                         <td>{{ r.creneau.heure_debut|time:"H:i" }} → {{ r.creneau.heure_fin|time:"H:i" }}</td>
                         <td>{{ r.utilisateur.username }}</td>
@@ -363,7 +362,7 @@
                 </tbody>
             </table>
             {% else %}
-            <div class="empty-sm">Aucune réservation ce mois-ci.</div>
+            <div class="empty-sm">{% trans "Aucune réservation ce mois-ci." %}</div>
             {% endif %}
         </div>
 
@@ -372,33 +371,33 @@
 
             <!-- Occupation -->
             <div class="admin-card">
-                <h2>🏟️ Taux d'occupation</h2>
+                <h2>🏟️ {% trans "Taux d'occupation" %}</h2>
                 <div class="occ-number">{{ taux_occupation }}%</div>
                 <div class="progress-track">
                     <div class="progress-fill" style="width: {{ taux_occupation }}%"></div>
                 </div>
-                <p class="occ-detail">{{ reserved_slots }} / {{ total_slots }} créneaux réservés aujourd'hui</p>
+                <p class="occ-detail">{% blocktrans %}{{ reserved_slots }} / {{ total_slots }} créneaux réservés aujourd'hui{% endblocktrans %}</p>
             </div>
 
             <!-- Top terrains -->
             <div class="admin-card">
-                <h2>🏆 Top terrains</h2>
+                <h2>🏆 {% trans "Top terrains" %}</h2>
                 {% for t in top_terrains %}
                 <div class="top-item">
                     <div class="top-rank {% if forloop.first %}gold{% endif %}">{{ forloop.counter }}</div>
                     <div class="top-name">{{ t.nom }}</div>
-                    <div class="top-count">{{ t.nb_resa }} rés.</div>
+                    <div class="top-count">{% blocktrans with nb_resa=t.nb_resa %}{{ nb_resa }} rés.{% endblocktrans %}</div>
                 </div>
                 {% endfor %}
             </div>
 
             <!-- Football vs Padel -->
             <div class="admin-card">
-                <h2>⚽ Football vs 🎾 Padel</h2>
+                <h2>⚽ {% trans "Football vs 🎾 Padel" %}</h2>
                 <div class="sport-row">
                     <div class="sport-header">
-                        <span>⚽ Football</span>
-                        <span>{{ resa_football }} rés. · {{ pct_football }}%</span>
+                        <span>⚽ {% trans "Football" %}</span>
+                        <span>{% blocktrans %}{{ resa_football }} rés. · {{ pct_football }}%{% endblocktrans %}</span>
                     </div>
                     <div class="progress-track">
                         <div class="progress-fill" style="width: {{ pct_football }}%"></div>
@@ -407,7 +406,7 @@
                 <div class="sport-row">
                     <div class="sport-header">
                         <span>🎾 Padel</span>
-                        <span>{{ resa_padel }} rés. · {{ pct_padel }}%</span>
+                        <span>{% blocktrans %}{{ resa_padel }} rés. · {{ pct_padel }}%{% endblocktrans %}</span>
                     </div>
                     <div class="progress-track">
                         <div class="progress-fill padel" style="width: {{ pct_padel }}%"></div>
@@ -421,25 +420,35 @@
     <!-- Bottom grid -->
     <div class="bottom-grid">
 
-        <!-- CA by commune -->
+        <!-- Revenus Sportify (modèle hybride : commission + abonnements) -->
         <div class="admin-card">
-            <h2>📍 CA par commune (ce mois)</h2>
-            {% for c in communes_data %}
+            <h2>💼 {% trans "Revenus Sportify (ce mois)" %}</h2>
             <div class="commune-item">
                 <div class="commune-header">
-                    <span class="commune-name">{{ c.nom }}</span>
-                    <span class="commune-total">{{ c.total }}€</span>
+                    <span class="commune-name">{% blocktrans with taux=revenus_sportify.taux_commission|floatformat:"-2" %}Commission {{ taux }} %{% endblocktrans %}</span>
+                    <span class="commune-total">{{ revenus_sportify.commission|floatformat:2 }}€</span>
                 </div>
-                <div class="progress-track">
-                    <div class="progress-fill" style="width: {{ c.pct }}%"></div>
+                <div style="font-size:0.75rem; color:var(--gris);">{% trans "sur les réservations payées" %}</div>
+            </div>
+            <div class="commune-item">
+                <div class="commune-header">
+                    <span class="commune-name">{% trans "Abonnements" %}</span>
+                    <span class="commune-total">{{ revenus_sportify.abonnements|floatformat:2 }}€</span>
+                </div>
+                <div style="font-size:0.75rem; color:var(--gris);">{% blocktrans with n=revenus_sportify.nb_complexes_abonnes a=revenus_sportify.abonnement_mensuel|floatformat:"-2" %}{{ n }} complexe(s) × {{ a }}€ / mois{% endblocktrans %}</div>
+            </div>
+            <div class="commune-item" style="border-top:1px solid #e5e7eb; padding-top:0.6rem;">
+                <div class="commune-header">
+                    <span class="commune-name" style="font-weight:800;">{% trans "Total revenus Sportify" %}</span>
+                    <span class="commune-total" style="font-weight:800;">{{ revenus_sportify.total|floatformat:2 }}€</span>
                 </div>
             </div>
-            {% endfor %}
+            <div style="font-size:0.72rem; color:var(--gris); margin-top:0.4rem;">{% trans "Les montants reversés aux complexes ne sont pas affichés : ils ne concernent que leurs propriétaires." %}</div>
         </div>
 
         <!-- Recent users -->
         <div class="admin-card">
-            <h2>👤 Derniers inscrits</h2>
+            <h2>👤 {% trans "Derniers inscrits" %}</h2>
             {% for u in recent_users %}
             <div class="user-item">
                 <div class="user-avatar">{{ u.username|first|upper }}</div>
@@ -449,13 +458,13 @@
                 </div>
             </div>
             {% empty %}
-            <div class="empty-sm">Aucun membre inscrit.</div>
+            <div class="empty-sm">{% trans "Aucun membre inscrit." %}</div>
             {% endfor %}
         </div>
 
         <!-- 7-day revenue chart -->
         <div class="admin-card">
-            <h2>📊 Revenus — 7 derniers jours</h2>
+            <h2>📊 {% trans "Commissions Sportify — 7 derniers jours" %}</h2>
             <div class="bar-chart">
                 {% for d in revenus_7j %}
                 <div class="bar-item">
@@ -475,13 +484,13 @@
 
         <!-- Heures de pointe -->
         <div class="admin-card">
-            <h2>⏰ Heures de pointe</h2>
+            <h2>⏰ {% trans "Heures de pointe" %}</h2>
             {% if heures_pointe %}
                 {% for h in heures_pointe %}
                 <div style="margin-bottom:0.55rem;">
                     <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.2rem;">
                         <span style="font-weight:600; color:var(--vert-nuit);">{{ h.heure }}</span>
-                        <span style="font-weight:700; color:var(--vert-gazon);">{{ h.nb }} rés.</span>
+                        <span style="font-weight:700; color:var(--vert-gazon);">{% blocktrans with nb=h.nb %}{{ nb }} rés.{% endblocktrans %}</span>
                     </div>
                     <div class="progress-track" style="height:7px;">
                         <div class="progress-fill" style="width:{{ h.pct }}%;"></div>
@@ -489,13 +498,13 @@
                 </div>
                 {% endfor %}
             {% else %}
-                <div class="empty-sm">Aucune donnée.</div>
+                <div class="empty-sm">{% trans "Aucune donnée." %}</div>
             {% endif %}
         </div>
 
         <!-- Réservations par jour -->
         <div class="admin-card">
-            <h2>📅 Activité par jour de la semaine</h2>
+            <h2>📅 {% trans "Activité par jour de la semaine" %}</h2>
             <div class="bar-chart" style="height:130px;">
                 {% for j in jours_semaine %}
                 <div class="bar-item">
@@ -509,25 +518,27 @@
             </div>
         </div>
 
-        <!-- CA par terrain ce mois -->
+        <!-- Activité par complexe ce mois -->
         <div class="admin-card">
-            <h2>💶 CA par terrain (ce mois)</h2>
-            {% if ca_terrains %}
-                {% for t in ca_terrains %}
+            <h2>🏢 {% trans "Activité par complexe (ce mois)" %}</h2>
+            {% if activite_complexes %}
+                {% for c in activite_complexes %}
                 <div style="margin-bottom:0.7rem;">
                     <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.2rem;">
-                        <span style="font-weight:600; color:var(--vert-nuit); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:65%;">{{ t.nom }}</span>
-                        <span style="font-weight:700; color:var(--vert-gazon);">{{ t.total }}€</span>
+                        <span style="font-weight:600; color:var(--vert-nuit); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:65%;">{{ c.nom }}</span>
+                        <span style="font-weight:700; color:var(--vert-gazon);">{% blocktrans count n=c.nb_reservations %}{{ n }} réservation{% plural %}{{ n }} réservations{% endblocktrans %} · {{ c.pct }}%</span>
                     </div>
                     <div class="progress-track" style="height:7px;">
-                        <div class="progress-fill" style="width:{{ t.pct }}%;"></div>
+                        <div class="progress-fill" style="width:{{ c.pct }}%;"></div>
                     </div>
                 </div>
                 {% endfor %}
             {% else %}
-                <div class="empty-sm">Aucune réservation ce mois.</div>
+                <div class="empty-sm">{% trans "Aucune réservation ce mois." %}</div>
             {% endif %}
         </div>
+
+    </div>
 
     </div>
 
