@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
-{% load i18n static %}
+{% load i18n static traduction %}
 
-{% block title %}{{ terrain.nom }} — Sportify{% endblock %}
+{% block title %}{% blocktrans with nom=terrain.nom %}{{ nom }} — Sportify{% endblocktrans %}{% endblock %}
 
 {% block extra_css %}
 .detail-header {
@@ -142,7 +142,9 @@
 <div class="detail-header">
     <div class="detail-header-inner">
         <div class="terrain-icon-large">
-            {% if "Royal Foot" in terrain.nom and "Padel" in terrain.nom %}
+            {% if terrain.photo %}
+                <img src="{{ terrain.photo.url }}" alt="{{ terrain.nom }}">
+            {% elif "Royal Foot" in terrain.nom and "Padel" in terrain.nom %}
                 <img src="{% static 'gestion/img/terrains/royalfoot_padel.webp' %}" alt="{{ terrain.nom }}">
             {% elif "Royal Foot" in terrain.nom %}
                 <img src="{% static 'gestion/img/terrains/royalfoot_football.webp' %}" alt="{{ terrain.nom }}">
@@ -162,8 +164,8 @@
         </div>
         <div>
             <h1>{{ terrain.nom }}</h1>
-            <p class="loc">📍 {{ terrain.localisation }}</p>
-            <span class="price-big">{{ terrain.prix_heure }}€ <small>/ heure</small></span>
+            <p class="loc">📍 {{ terrain.localisation|commune }}</p>
+            <span class="price-big">{{ terrain.prix_heure }}€ <small>/ {% trans "heure" %}</small></span>
         </div>
     </div>
 </div>
@@ -186,11 +188,11 @@
         <h3>{% trans "Infos terrain" %}</h3>
         <div class="info-row">
             <span class="label">{% trans "Sport" %}</span>
-            <span class="value">{% if "Padel" in terrain.nom %}🎾 Padel{% else %}⚽ Football{% endif %}</span>
+            <span class="value">{% if "Padel" in terrain.nom %}🎾 Padel{% else %}⚽ {% trans "Football" %}{% endif %}</span>
         </div>
         <div class="info-row">
             <span class="label">{% trans "Localisation" %}</span>
-            <span class="value">{{ terrain.localisation }}</span>
+            <span class="value">{{ terrain.localisation|commune }}</span>
         </div>
         <div class="info-row">
             <span class="label">{% trans "Prix" %}</span>
@@ -201,7 +203,7 @@
             <span class="badge badge-green">{% trans "Disponible" %}</span>
         </div>
         {% if terrain.description %}
-        <p style="margin-top:1rem; color:var(--gris); font-size:0.88rem; line-height:1.6;">{{ terrain.description }}</p>
+        <p style="margin-top:1rem; color:var(--gris); font-size:0.88rem; line-height:1.6;">{{ terrain.description|traduire }}</p>
         {% endif %}
         <button onclick="openModal()" class="btn btn-primary btn-reserve">
             📆 {% trans "Réserver" %}
@@ -212,14 +214,14 @@
 <!-- Avis -->
 <div class="avis-section">
     <div class="avis-header">
-        <h2>⭐ Avis clients</h2>
+        <h2>⭐ {% trans "Avis clients" %}</h2>
         {% if note_moyenne %}
         <div class="note-globale">
             <span class="note-stars">
                 {% for i in "12345" %}{% if forloop.counter <= note_moyenne|floatformat:"0" %}★{% else %}☆{% endif %}{% endfor %}
             </span>
             <span class="note-val">{{ note_moyenne|floatformat:1 }}</span>
-            <span class="note-count">({{ avis_list.count }} avis)</span>
+            <span class="note-count">{% blocktrans with count=avis_list.count %}({{ count }} avis){% endblocktrans %}</span>
         </div>
         {% endif %}
     </div>
@@ -228,20 +230,20 @@
         {% if mon_avis %}
         <div class="mon-avis-card">
             <div>
-                <strong style="font-size:0.88rem; color:var(--vert-nuit);">Votre avis</strong>
+                <strong style="font-size:0.88rem; color:var(--vert-nuit);">{% trans "Votre avis" %}</strong>
                 <div class="stars">{% for i in "12345" %}{% if forloop.counter <= mon_avis.note %}★{% else %}☆{% endif %}{% endfor %}</div>
                 {% if mon_avis.commentaire %}<p style="font-size:0.85rem; color:#2d3748; margin:0.3rem 0 0;">{{ mon_avis.commentaire }}</p>{% endif %}
                 {% if mon_avis.statut == 'en_attente' %}
-                    <p style="font-size:0.78rem; color:#7a5c00; background:#fff8e1; padding:0.25rem 0.6rem; border-radius:6px; margin-top:0.4rem; display:inline-block;">⏳ En attente de validation</p>
+                    <p style="font-size:0.78rem; color:#7a5c00; background:#fff8e1; padding:0.25rem 0.6rem; border-radius:6px; margin-top:0.4rem; display:inline-block;">⏳ {% trans "En attente de validation" %}</p>
                 {% elif mon_avis.statut == 'refuse' %}
-                    <p style="font-size:0.78rem; color:#c53030; background:#fff5f5; padding:0.25rem 0.6rem; border-radius:6px; margin-top:0.4rem; display:inline-block;">✕ Non publié par l'administration</p>
+                    <p style="font-size:0.78rem; color:#c53030; background:#fff5f5; padding:0.25rem 0.6rem; border-radius:6px; margin-top:0.4rem; display:inline-block;">✕ {% trans "Non publié par l'administration" %}</p>
                 {% endif %}
             </div>
-            <a href="{% url 'donner_avis' terrain.pk %}" class="btn btn-secondary" style="font-size:0.82rem; padding:0.4rem 0.9rem;">✏️ Modifier</a>
+            <a href="{% url 'donner_avis' terrain.pk %}" class="btn btn-secondary" style="font-size:0.82rem; padding:0.4rem 0.9rem;">✏️ {% trans "Modifier" %}</a>
         </div>
         {% else %}
         <div style="margin-bottom:1rem;">
-            <a href="{% url 'donner_avis' terrain.pk %}" class="btn btn-primary" style="font-size:0.88rem; padding:0.55rem 1.2rem;">⭐ Donner mon avis</a>
+            <a href="{% url 'donner_avis' terrain.pk %}" class="btn btn-primary" style="font-size:0.88rem; padding:0.55rem 1.2rem;">⭐ {% trans "Donner mon avis" %}</a>
         </div>
         {% endif %}
     {% endif %}
@@ -256,15 +258,14 @@
                 <span class="avis-date">{{ av.date_avis|date:"d/m/Y" }}</span>
             </div>
             {% if av.commentaire %}
-            <p class="avis-comment">{{ av.commentaire }}</p>
+            <p class="avis-comment">{{ av.commentaire|traduire }}</p>
             {% endif %}
         </div>
         {% endfor %}
     </div>
     {% else %}
     <div class="avis-empty">
-        Aucun avis pour l'instant. Soyez le premier à partager votre expérience !
-    </div>
+        {% trans "Aucun avis pour l'instant. Soyez le premier à partager votre expérience !" %}</div>
     {% endif %}
 </div>
 
@@ -274,7 +275,7 @@
         <div class="modal-head">
             <div class="modal-head-info">
                 <h2>{% if "Padel" in terrain.nom %}🎾{% else %}⚽{% endif %} {{ terrain.nom }}</h2>
-                <div class="modal-head-prix">{{ terrain.prix_heure }}€ / heure</div>
+                <div class="modal-head-prix">{% blocktrans with prix_heure=terrain.prix_heure %}{{ prix_heure }}€ / heure{% endblocktrans %}</div>
             </div>
             <button class="modal-close" onclick="closeModal()">✕</button>
         </div>
@@ -286,12 +287,12 @@
             </div>
             <div id="cal-body"></div>
             <div class="cal-legend">
-                <span><span class="leg-dot leg-green"></span>Disponible</span>
-                <span><span class="leg-dot leg-gray"></span>Complet</span>
+                <span><span class="leg-dot leg-green"></span>{% trans "Disponible" %}</span>
+                <span><span class="leg-dot leg-gray"></span>{% trans "Complet" %}</span>
             </div>
             <div class="slot-section" id="slot-section" style="display:none;">
                 <div class="slot-section-title" id="slot-section-title"></div>
-                <p style="font-size:0.78rem; color:var(--gris); margin-bottom:0.6rem;">Cliquez sur un ou plusieurs créneaux consécutifs pour les sélectionner.</p>
+                <p style="font-size:0.78rem; color:var(--gris); margin-bottom:0.6rem;">{% trans "Cliquez sur un ou plusieurs créneaux consécutifs pour les sélectionner." %}</p>
                 <div class="slot-grid" id="slot-grid"></div>
                 <div class="multi-recap" id="multi-recap">
                     <div class="multi-recap-row">
@@ -299,21 +300,33 @@
                         <span class="multi-recap-total" id="recap-total"></span>
                     </div>
                     <a href="#" id="btn-reserver" class="btn btn-gold btn-reserver-multi">
-                        📆 Réserver
-                    </a>
+                        📆 {% trans "Réserver" %}</a>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
+{% trans "Créneaux" as t_creneaux %}{% trans "Chargement…" as t_chargement %}{% trans "Erreur de chargement." as t_erreur %}{% trans "Aucun créneau pour cette date." as t_aucun %}{% trans "Aucun créneau disponible." as t_aucun_dispo %}{% trans "Connectez-vous" as t_connectez %}{% trans "pour réserver." as t_pour_reserver %}{% trans "créneau sélectionné" as t_sel1 %}{% trans "créneaux sélectionnés" as t_seln %}
 <script>
+const T = {
+    creneaux: '{{ t_creneaux|escapejs }}', chargement: '{{ t_chargement|escapejs }}',
+    erreur: '{{ t_erreur|escapejs }}', aucun: '{{ t_aucun|escapejs }}', aucunDispo: '{{ t_aucun_dispo|escapejs }}',
+    connectez: '{{ t_connectez|escapejs }}', pourReserver: '{{ t_pour_reserver|escapejs }}',
+    sel1: '{{ t_sel1|escapejs }}', selN: '{{ t_seln|escapejs }}',
+};
 const DISPO = {{ dispo_json|safe }};
 const TODAY = '{{ today }}';
 const IS_AUTH = {{ is_auth|yesno:"true,false" }};
 const TERRAIN_ID = {{ terrain.id }};
-const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-const DAYS_HDR = ['Lu','Ma','Me','Je','Ve','Sa','Di'];
+const LANG = '{{ LANGUAGE_CODE|default:"fr" }}';
+// Noms des mois et des jours dans la langue choisie (FR / EN / NL), fournis par le navigateur
+const MONTHS = Array.from({length: 12}, (_, i) => {
+    const n = new Date(2024, i, 1).toLocaleDateString(LANG, {month: 'long'});
+    return n.charAt(0).toUpperCase() + n.slice(1);
+});
+const DAYS_HDR = Array.from({length: 7}, (_, i) =>
+    new Date(2024, 0, 1 + i).toLocaleDateString(LANG, {weekday: 'short'}).replace('.', '').slice(0, 2));
 
 let curYear = 0, curMonth = 0, selDate = null;
 
@@ -371,14 +384,14 @@ function selectDate(dateStr) {
     selDate = dateStr;
     renderCal(curYear, curMonth);
     const [y, m, d] = dateStr.split('-');
-    document.getElementById('slot-section-title').textContent = `Créneaux — ${d} ${MONTHS[parseInt(m)-1]} ${y}`;
+    document.getElementById('slot-section-title').textContent = `${T.creneaux} — ${d} ${MONTHS[parseInt(m)-1]} ${y}`;
     selectedIds = [];
     document.getElementById('multi-recap').style.display = 'none';
-    document.getElementById('slot-grid').innerHTML = '<div class="slot-loading">Chargement…</div>';
+    document.getElementById('slot-grid').innerHTML = `<div class="slot-loading">${T.chargement}</div>`;
     document.getElementById('slot-section').style.display = 'block';
     fetch(`/api/creneaux/?terrain=${TERRAIN_ID}&date=${dateStr}`)
         .then(r => r.json()).then(data => renderSlots(data.slots))
-        .catch(() => { document.getElementById('slot-grid').innerHTML = '<div class="slot-empty-msg">Erreur.</div>'; });
+        .catch(() => { document.getElementById('slot-grid').innerHTML = `<div class="slot-empty-msg">${T.erreur}</div>`; });
 }
 
 let allSlots = [];
@@ -388,7 +401,7 @@ const PRIX_HEURE = parseFloat('{{ terrain.prix_heure }}');
 function renderSlots(slots) {
     allSlots = slots;
     selectedIds = [];
-    if (!slots.length) { document.getElementById('slot-grid').innerHTML = '<div class="slot-empty-msg">Aucun créneau pour cette date.</div>'; return; }
+    if (!slots.length) { document.getElementById('slot-grid').innerHTML = `<div class="slot-empty-msg">${T.aucun}</div>`; return; }
     buildSlotGrid();
     updateMultiRecap();
 }
@@ -403,7 +416,7 @@ function buildSlotGrid() {
             html += `<div class="slot-btn reserved">${s.label}</div>`;
         }
     });
-    document.getElementById('slot-grid').innerHTML = IS_AUTH ? html : html + `<div class="login-notice">⚠️ <a href="/connexion/">Connectez-vous</a> pour réserver.</div>`;
+    document.getElementById('slot-grid').innerHTML = IS_AUTH ? html : html + `<div class="login-notice">⚠️ <a href="/connexion/">${T.connectez}</a> ${T.pourReserver}</div>`;
 }
 
 function toggleSlot(id) {
@@ -428,7 +441,7 @@ function updateMultiRecap() {
     if (n === 0) { recap.style.display = 'none'; return; }
     recap.style.display = 'block';
     const total = (n * PRIX_HEURE).toFixed(2);
-    document.getElementById('recap-info').textContent = `${n} créneau${n > 1 ? 'x' : ''} sélectionné${n > 1 ? 's' : ''}`;
+    document.getElementById('recap-info').textContent = `${n} ${n > 1 ? T.selN : T.sel1}`;
     document.getElementById('recap-total').textContent = `${total}€`;
     const btn = document.getElementById('btn-reserver');
     if (n === 1) {

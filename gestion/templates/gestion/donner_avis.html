@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
-{% load i18n %}
+{% load i18n traduction %}
 
-{% block title %}{% if avis_existant %}Modifier mon avis{% else %}Donner mon avis{% endif %} — {{ terrain.nom }}{% endblock %}
+{% block title %}{% if avis_existant %}{% trans "Modifier mon avis" %}{% else %}{% trans "Donner mon avis" %}{% endif %} — {{ terrain.nom }}{% endblock %}
 
 {% block extra_css %}
 .avis-page {
@@ -77,8 +77,8 @@
 {% block content %}
 <div class="avis-page">
     <div class="avis-card">
-        <h1>{% if avis_existant %}✏️ Modifier mon avis{% else %}⭐ Donner mon avis{% endif %}</h1>
-        <p class="sub">{{ terrain.nom }} · {{ terrain.localisation }}</p>
+        <h1>{% if avis_existant %}✏️ {% trans "Modifier mon avis" %}{% else %}⭐ {% trans "Donner mon avis" %}{% endif %}</h1>
+        <p class="sub">{{ terrain.nom }} · {{ terrain.localisation|commune }}</p>
 
         <form method="post" id="avis-form">
             {% csrf_token %}
@@ -92,29 +92,29 @@
             </div>
             <div class="star-label" id="star-label">
                 {% if avis_existant %}
-                    {% if avis_existant.note == 1 %}Très mauvais{% elif avis_existant.note == 2 %}Décevant{% elif avis_existant.note == 3 %}Correct{% elif avis_existant.note == 4 %}Bien{% elif avis_existant.note == 5 %}Excellent !{% endif %}
+                    {% if avis_existant.note == 1 %}{% trans "Très mauvais" %}{% elif avis_existant.note == 2 %}{% trans "Décevant" %}{% elif avis_existant.note == 3 %}{% trans "Correct" %}{% elif avis_existant.note == 4 %}{% trans "Bien" %}{% elif avis_existant.note == 5 %}{% trans "Excellent !" %}{% endif %}
                 {% else %}
-                    Cliquez sur une étoile
-                {% endif %}
+                    {% trans "Cliquez sur une étoile" %}{% endif %}
             </div>
 
             <div class="form-group">
-                <label for="commentaire">Commentaire <span style="font-weight:400;color:var(--gris);">(optionnel)</span></label>
-                <textarea name="commentaire" id="commentaire" placeholder="Partagez votre expérience sur ce terrain…">{{ avis_existant.commentaire|default:"" }}</textarea>
+                <label for="commentaire">{% trans "Commentaire" %}<span style="font-weight:400;color:var(--gris);">{% trans "(optionnel)" %}</span></label>
+                <textarea name="commentaire" id="commentaire" placeholder="{% trans 'Partagez votre expérience sur ce terrain…' %}">{{ avis_existant.commentaire|default:"" }}</textarea>
             </div>
 
             <div class="avis-actions">
                 <button type="submit" class="btn btn-primary" id="submit-btn" {% if not avis_existant %}disabled{% endif %}>
-                    {% if avis_existant %}Mettre à jour{% else %}Publier mon avis{% endif %}
+                    {% if avis_existant %}{% trans "Mettre à jour" %}{% else %}{% trans "Publier mon avis" %}{% endif %}
                 </button>
-                <a href="{% url 'terrain_detail' terrain.pk %}" class="btn btn-secondary">Annuler</a>
+                <a href="{% url 'terrain_detail' terrain.pk %}" class="btn btn-secondary">{% trans "Annuler" %}</a>
             </div>
         </form>
     </div>
 </div>
 
+{% trans "Très mauvais" as n1 %}{% trans "Décevant" as n2 %}{% trans "Correct" as n3 %}{% trans "Bien" as n4 %}{% trans "Excellent !" as n5 %}{% trans "Cliquez sur une étoile" as t_clic %}{% trans "Veuillez sélectionner une note" as t_choisir %}
 <script>
-const LABELS = ['', 'Très mauvais', 'Décevant', 'Correct', 'Bien', 'Excellent !'];
+const LABELS = ['', '{{ n1|escapejs }}', '{{ n2|escapejs }}', '{{ n3|escapejs }}', '{{ n4|escapejs }}', '{{ n5|escapejs }}'];
 let currentNote = {{ avis_existant.note|default:0 }};
 
 function setNote(val) {
@@ -138,14 +138,14 @@ document.querySelectorAll('.star-btn').forEach((btn, i) => {
         document.querySelectorAll('.star-btn').forEach((b, j) => {
             b.classList.toggle('active', j < currentNote);
         });
-        document.getElementById('star-label').textContent = currentNote ? LABELS[currentNote] : 'Cliquez sur une étoile';
+        document.getElementById('star-label').textContent = currentNote ? LABELS[currentNote] : '{{ t_clic|escapejs }}';
     });
 });
 
 document.getElementById('avis-form').addEventListener('submit', function(e) {
     if (currentNote < 1) {
         e.preventDefault();
-        document.getElementById('star-label').textContent = '⚠️ Veuillez sélectionner une note';
+        document.getElementById('star-label').textContent = '⚠️ {{ t_choisir|escapejs }}';
         document.getElementById('star-label').style.color = '#e53e3e';
     }
 });

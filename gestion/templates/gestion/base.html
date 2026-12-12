@@ -228,7 +228,7 @@
                     <span class="logo-sport">Sport</span><span class="logo-ify">ify</span>
                 </span>
             </a>
-            <button class="hamburger" id="hamburger-btn" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">
+            <button class="hamburger" id="hamburger-btn" aria-label="{% trans 'Menu' %}" onclick="document.getElementById('nav-links').classList.toggle('open')">
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="nav-links">
@@ -238,7 +238,18 @@
                 {% endif %}
                 <li><a href="{% url 'contact' %}">{% trans "Contact" %}</a></li>
                 {% if user.is_authenticated %}
-                    {% if not user.is_staff %}
+                    {% if user.role == 'proprio' and not user.is_staff %}
+                        <li>
+                            <a href="{% url 'proprio_dashboard' %}" style="display:inline-flex; align-items:center; gap:0.4rem;">
+                                🏟️ {% trans "Espace propriétaire" %}
+                                {% if proprio_notifs_non_lues %}
+                                <span style="display:inline-flex; align-items:center; justify-content:center;
+                                    background:#e53e3e; color:#fff; font-size:0.68rem; font-weight:800;
+                                    min-width:18px; height:18px; border-radius:99px; padding:0 4px; line-height:1;">{{ proprio_notifs_non_lues }}</span>
+                                {% endif %}
+                            </a>
+                        </li>
+                    {% elif not user.is_staff %}
                         <li><a href="{% url 'dashboard' %}">{% trans "Mon espace" %}</a></li>
                     {% endif %}
                     <li>
@@ -251,15 +262,14 @@
                                 {{ user.get_full_name|first|upper|default:user.username|first|upper }}
                             </span>
                             <span style="color:#e2ead8; font-size:0.88rem; font-weight:600; max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-                                {% if user.get_full_name %}{{ user.get_full_name }}{% else %}{{ user.username }}{% endif %}{% if user.is_staff %} <span style="color:var(--or); font-size:0.75rem;">(Admin)</span>{% endif %}
+                                {% if user.get_full_name %}{{ user.get_full_name }}{% else %}{{ user.username }}{% endif %}{% if user.is_staff %} <span style="color:var(--or); font-size:0.75rem;">{% trans "(Admin)" %}</span>{% elif user.role == 'proprio' %} <span style="color:var(--or); font-size:0.75rem;">({% trans "Propriétaire" %})</span>{% endif %}
                             </span>
                         </a>
                     </li>
                     {% if user.is_staff %}
                         <li>
                             <a href="{% url 'admin_dashboard' %}" style="position:relative; display:inline-flex; align-items:center; gap:0.4rem;">
-                                📊 Dashboard
-                                {% if alerte_total > 0 %}
+                                📊 {% trans "Dashboard" %}{% if alerte_total > 0 %}
                                 <span style="display:inline-flex; align-items:center; justify-content:center;
                                     background:#e53e3e; color:#fff; font-size:0.68rem; font-weight:800;
                                     min-width:18px; height:18px; border-radius:99px; padding:0 4px; line-height:1;">
@@ -338,7 +348,7 @@
             <span style="color:#4a7a5a;">{% trans "RGPD — Belgique" %}</span>
         </div>
 
-        <p class="footer-legal">© 2026 Sportify — N° TVA : BE 0123.456.789 — Bruxelles, Belgique</p>
+        <p class="footer-legal">© 2026 {% trans "Sportify — N° TVA : BE 0123.456.789 — Bruxelles, Belgique" %}</p>
     </footer>
 
 <!-- Bannière cookies -->
@@ -348,20 +358,16 @@
     box-shadow:0 -4px 20px rgba(0,0,0,0.25);">
     <div style="flex:1; min-width:220px;">
         <p style="margin:0; font-size:0.88rem; line-height:1.5;">
-            🍪 <strong>Cookies</strong> — Sportify utilise uniquement des cookies strictement nécessaires
-            (session, sécurité). Aucun cookie publicitaire ou de suivi.
-            <a href="{% url 'confidentialite' %}#cookies" style="color:#f5a623; font-weight:600; margin-left:0.3rem;">En savoir plus</a>
+            🍪 <strong>{% trans "Cookies" %}</strong> — {% trans "Sportify utilise uniquement des cookies strictement nécessaires (session, sécurité). Aucun cookie publicitaire ou de suivi." %}<a href="{% url 'confidentialite' %}#cookies" style="color:#f5a623; font-weight:600; margin-left:0.3rem;">{% trans "En savoir plus" %}</a>
         </p>
     </div>
     <div style="display:flex; gap:0.7rem; flex-shrink:0;">
         <button onclick="acceptCookies()" style="background:#1a8c4e; color:#fff; border:none; padding:0.55rem 1.3rem;
             border-radius:8px; font-size:0.88rem; font-weight:700; cursor:pointer;">
-            ✓ Accepter
-        </button>
+            ✓ {% trans "Accepter" %}</button>
         <button onclick="refuserCookies()" style="background:transparent; color:#ccc; border:1.5px solid rgba(255,255,255,0.3);
             padding:0.55rem 1.1rem; border-radius:8px; font-size:0.88rem; cursor:pointer;">
-            Continuer sans accepter
-        </button>
+            {% trans "Continuer sans accepter" %}</button>
     </div>
 </div>
 

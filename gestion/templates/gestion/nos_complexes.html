@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
-{% load i18n static %}
+{% load i18n static traduction %}
 
-{% block title %}Nos complexes — Sportify{% endblock %}
+{% block title %}{% trans "Nos complexes — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .complexes-header {
@@ -85,8 +85,8 @@
 
 {% block content %}
 <div class="complexes-header">
-    <h1>🏟️ Nos complexes</h1>
-    <p>3 complexes sportifs à Bruxelles — Football en salle & Padel</p>
+    <h1>🏟️ {% trans "Nos complexes" %}</h1>
+    <p>{% trans "3 complexes sportifs à Bruxelles — Football en salle & Padel" %}</p>
 </div>
 
 <div class="complexes-body">
@@ -112,16 +112,16 @@
             <div>
                 <div class="complex-emoji">{{ c.emoji }}</div>
                 <div class="complex-name">{{ c.nom }}</div>
-                <div class="complex-commune">📍 {{ c.adresse }}</div>
+                <div class="complex-commune">📍 {{ c.adresse|commune }}</div>
             </div>
             <div class="complex-horaires">
-                <strong>Horaires d'ouverture</strong>
+                <strong>{% trans "Horaires d'ouverture" %}</strong>
                 {{ c.horaires }}
             </div>
         </div>
 
         <div class="complex-main">
-            <h3>Sports disponibles</h3>
+            <h3>{% trans "Sports disponibles" %}</h3>
             <div class="sports-tags">
                 {% for sport in c.sports %}
                     <span class="sport-tag {% if 'Padel' in sport %}padel{% endif %}">
@@ -130,7 +130,7 @@
                 {% endfor %}
             </div>
 
-            <h3>Équipements</h3>
+            <h3>{% trans "Équipements" %}</h3>
             <div class="equipements-grid">
                 {% for eq in c.equipements %}
                     <div class="equip-item">{{ eq }}</div>
@@ -138,13 +138,13 @@
             </div>
 
             {% if c.terrains %}
-            <h3>Terrains disponibles</h3>
+            <h3>{% trans "Terrains disponibles" %}</h3>
             <div class="terrains-list">
                 {% for t in c.terrains %}
                 <div class="terrain-row">
                     <span class="terrain-row-name">{{ t.nom }}</span>
                     <span class="terrain-row-price">{{ t.prix_heure }}€/h</span>
-                    <a href="{% url 'terrain_detail' t.pk %}" class="terrain-row-btn">Réserver</a>
+                    <a href="{% url 'terrain_detail' t.pk %}" class="terrain-row-btn">{% trans "Réserver" %}</a>
                 </div>
                 {% endfor %}
             </div>

@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
-{% load i18n static %}
+{% load i18n static traduction %}
 
-{% block title %}Terrains — Sportify{% endblock %}
+{% block title %}{% trans "Terrains — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .page-header {
@@ -235,7 +235,7 @@
             <label for="sport">{% trans "Type de sport" %}</label>
             <select name="sport" id="sport" onchange="this.form.submit()">
                 <option value="">{% trans "Tous les sports" %}</option>
-                <option value="Football" {% if sport_filtre == 'Football' %}selected{% endif %}>⚽ Football</option>
+                <option value="Football" {% if sport_filtre == 'Football' %}selected{% endif %}>⚽ {% trans "Football" %}</option>
                 <option value="Padel" {% if sport_filtre == 'Padel' %}selected{% endif %}>🎾 Padel</option>
             </select>
         </div>
@@ -244,8 +244,8 @@
             <select name="commune" id="commune" onchange="this.form.submit()">
                 <option value="">{% trans "Toutes les communes" %}</option>
                 <option value="Anderlecht" {% if commune_filtre == 'Anderlecht' %}selected{% endif %}>Anderlecht</option>
-                <option value="Forest" {% if commune_filtre == 'Forest' %}selected{% endif %}>Forest</option>
-                <option value="Molenbeek-Saint-Jean" {% if commune_filtre == 'Molenbeek-Saint-Jean' %}selected{% endif %}>Molenbeek-Saint-Jean</option>
+                <option value="Forest" {% if commune_filtre == 'Forest' %}selected{% endif %}>{{ "Forest"|commune }}</option>
+                <option value="Molenbeek-Saint-Jean" {% if commune_filtre == 'Molenbeek-Saint-Jean' %}selected{% endif %}>{{ "Molenbeek-Saint-Jean"|commune }}</option>
             </select>
         </div>
         <div class="search-actions">
@@ -257,7 +257,7 @@
     </form>
     {% if sport_filtre or commune_filtre %}
         <p class="search-results-info">
-            {{ terrains|length }} {% trans "résultat(s) pour votre recherche" %}
+            {% blocktrans count n=terrains|length %}{{ n }} résultat pour votre recherche{% plural %}{{ n }} résultats pour votre recherche{% endblocktrans %}
         </p>
     {% endif %}
 </div>
@@ -266,12 +266,14 @@
     {% if groupes %}
         {% for commune, liste in groupes.items %}
         <div class="commune-section">
-            <h2 class="commune-title">📍 {{ commune }}</h2>
+            <h2 class="commune-title">📍 {{ commune|commune }}</h2>
             <div class="terrains-grid">
                 {% for terrain in liste %}
                 <a href="{% url 'terrain_detail' terrain.pk %}" class="terrain-card">
                     <div class="terrain-thumb {% if 'Padel' in terrain.nom %}thumb-padel{% else %}thumb-foot{% endif %}">
-                        {% if "Royal Foot" in terrain.nom and "Padel" in terrain.nom %}
+                        {% if terrain.photo %}
+                            <img src="{{ terrain.photo.url }}" alt="{{ terrain.nom }}">
+                        {% elif "Royal Foot" in terrain.nom and "Padel" in terrain.nom %}
                             <img src="{% static 'gestion/img/terrains/royalfoot_padel.webp' %}" alt="{{ terrain.nom }}">
                         {% elif "Royal Foot" in terrain.nom %}
                             <img src="{% static 'gestion/img/terrains/royalfoot_football.webp' %}" alt="{{ terrain.nom }}">
@@ -294,13 +296,13 @@
                             {% if "Padel" in terrain.nom %}
                                 <span class="sport-badge badge-padel">🎾 Padel</span>
                             {% else %}
-                                <span class="sport-badge badge-foot">⚽ Football</span>
+                                <span class="sport-badge badge-foot">⚽ {% trans "Football" %}</span>
                             {% endif %}
                         </div>
                         <h3>{{ terrain.nom }}</h3>
-                        <p class="terrain-loc">📍 {{ terrain.localisation }}</p>
+                        <p class="terrain-loc">📍 {{ terrain.localisation|commune }}</p>
                         {% if terrain.description %}
-                            <p class="terrain-desc">{{ terrain.description|truncatechars:100 }}</p>
+                            <p class="terrain-desc">{{ terrain.description|traduire|truncatechars:100 }}</p>
                         {% endif %}
                         <div class="terrain-footer">
                             <span class="price-label">{{ terrain.prix_heure }}€ <small>{% trans "/ heure" %}</small></span>

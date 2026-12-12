@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
 {% load i18n %}
 
-{% block title %}Contact — Sportify{% endblock %}
+{% block title %}{% trans "Contact — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .contact-page {
@@ -55,106 +55,101 @@ textarea.form-input { resize: vertical; min-height: 150px; }
 
 {% block content %}
 <div style="background: linear-gradient(135deg, var(--vert-nuit), #1a4a2e); padding: 3rem 2rem; text-align:center; color:white; margin-bottom:0;">
-    <h1 style="font-size:2rem; font-weight:800; margin-bottom:0.4rem;">Contactez-nous</h1>
-    <p style="color:#8ab89a;">Une question ? Un problème ? On vous répond sous 48h.</p>
+    <h1 style="font-size:2rem; font-weight:800; margin-bottom:0.4rem;">{% trans "Contactez-nous" %}</h1>
+    <p style="color:#8ab89a;">{% trans "Une question ? Un problème ? On vous répond sous 48h." %}</p>
 </div>
 
 <div class="contact-page">
 
     <div class="contact-form-card">
-        <h1>Envoyer un message</h1>
-        <p class="subtitle">Remplissez le formulaire ci-dessous et nous vous répondrons rapidement.</p>
+        <h1>{% trans "Envoyer un message" %}</h1>
+        <p class="subtitle">{% trans "Remplissez le formulaire ci-dessous et nous vous répondrons rapidement." %}</p>
 
         <form method="post" novalidate>
             {% csrf_token %}
 
             <div class="form-row">
                 <div class="form-group">
-                    <label for="nom">Nom complet *</label>
-                    <input type="text" name="nom" id="nom" class="form-input" placeholder="Jean Dupont" required
+                    <label for="nom">{% trans "Nom complet *" %}</label>
+                    <input type="text" name="nom" id="nom" class="form-input" placeholder="{% trans 'Jean Dupont' %}" required
                         value="{% if user.is_authenticated %}{{ user.get_full_name }}{% endif %}">
                 </div>
                 <div class="form-group">
-                    <label for="email">Adresse e-mail *</label>
-                    <input type="email" name="email" id="email" class="form-input" placeholder="jean@exemple.be" required
+                    <label for="email">{% trans "Adresse e-mail *" %}</label>
+                    <input type="email" name="email" id="email" class="form-input" placeholder="{% trans 'jean@exemple.be' %}" required
                         value="{% if user.is_authenticated %}{{ user.email }}{% endif %}">
                 </div>
             </div>
 
             <div class="form-group">
-                <label for="sujet">Sujet *</label>
+                <label for="sujet">{% trans "Sujet *" %}</label>
                 <select name="sujet" id="sujet" class="form-input" required>
-                    <option value="">— Choisissez un sujet —</option>
-                    <option value="Réservation">Question sur une réservation</option>
-                    <option value="Remboursement">Demande de remboursement</option>
-                    <option value="Problème technique">Problème technique</option>
-                    <option value="Terrains">Information sur les terrains</option>
-                    <option value="Facturation">Facturation / paiement</option>
-                    <option value="Autre">Autre</option>
+                    <option value="">— {% trans "Choisissez un sujet" %} —</option>
+                    <option value="Réservation">{% trans "Question sur une réservation" %}</option>
+                    <option value="Remboursement">{% trans "Demande de remboursement" %}</option>
+                    <option value="Problème technique">{% trans "Problème technique" %}</option>
+                    <option value="Terrains">{% trans "Information sur les terrains" %}</option>
+                    <option value="Facturation">{% trans "Facturation / paiement" %}</option>
+                    <option value="Autre">{% trans "Autre" %}</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label for="message">Message *</label>
-                <textarea name="message" id="message" class="form-input" placeholder="Décrivez votre demande en détail…" required></textarea>
+                <label for="message">{% trans "Message *" %}</label>
+                <textarea name="message" id="message" class="form-input" placeholder="{% trans 'Décrivez votre demande en détail…' %}" required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width:100%; padding:0.9rem; font-size:1rem;">
-                ✉️ Envoyer le message
-            </button>
+                ✉️ {% trans "Envoyer le message" %}</button>
         </form>
     </div>
 
     <div>
         <div class="contact-info-card">
-            <h2>Informations de contact</h2>
+            <h2>{% trans "Informations de contact" %}</h2>
 
             <div class="info-item">
                 <div class="info-icon">✉️</div>
                 <div class="info-text">
-                    <strong>Email</strong>
-                    <span>contact@sportify.be</span>
+                    <strong>{% trans "Email" %}</strong>
+                    <span>{% trans "contact@sportify.be" %}</span>
                 </div>
             </div>
 
             <div class="info-item">
                 <div class="info-icon">⏱️</div>
                 <div class="info-text">
-                    <strong>Délai de réponse</strong>
-                    <span>Sous 48h ouvrables</span>
+                    <strong>{% trans "Délai de réponse" %}</strong>
+                    <span>{% trans "Sous 48h ouvrables" %}</span>
                 </div>
             </div>
 
             <div class="info-item">
                 <div class="info-icon">📍</div>
                 <div class="info-text">
-                    <strong>Présence</strong>
-                    <span>Bruxelles, Belgique</span>
+                    <strong>{% trans "Présence" %}</strong>
+                    <span>{% trans "Bruxelles, Belgique" %}</span>
                 </div>
             </div>
 
             <hr class="info-divider">
 
-            <h2>Nos complexes</h2>
+            <h2>{% trans "Nos complexes" %}</h2>
             <div class="complexes-links">
                 <a href="{% url 'nos_complexes' %}" class="complex-link">
-                    🏟️ Royal Foot Indoor — Anderlecht
-                </a>
+                    🏟️ {% trans "Royal Foot Indoor — Anderlecht" %}</a>
                 <a href="{% url 'nos_complexes' %}" class="complex-link">
-                    ⚽ Fitfive Forest — Forest
-                </a>
+                    ⚽ {% trans "Fitfive Forest — Forest" %}</a>
                 <a href="{% url 'nos_complexes' %}" class="complex-link">
-                    🎾 City Five — Molenbeek-Saint-Jean
-                </a>
+                    🎾 {% trans "City Five — Molenbeek-Saint-Jean" %}</a>
             </div>
 
             <hr class="info-divider">
 
             <div style="font-size:0.8rem; color:#6a9a7a;">
                 <strong style="color:#8ab89a;">Sportify</strong><br>
-                N° TVA : BE 0123.456.789<br>
-                Bruxelles, Belgique
-            </div>
+                {% trans "N° TVA : BE 0123.456.789" %}<br>
+                {% trans "Bruxelles, Belgique" %}</div>
         </div>
     </div>
 

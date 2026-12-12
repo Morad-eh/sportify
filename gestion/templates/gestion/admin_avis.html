@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
 {% load i18n %}
 
-{% block title %}Modération des avis — Sportify{% endblock %}
+{% block title %}{% trans "Modération des avis — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .page-header {
@@ -55,10 +55,10 @@
 <div class="page-header">
     <div class="page-header-inner">
         <div>
-            <h1>⭐ Modération des avis</h1>
-            <p>Approuvez ou refusez les avis laissés par les membres</p>
+            <h1>⭐ {% trans "Modération des avis" %}</h1>
+            <p>{% trans "Approuvez ou refusez les avis laissés par les membres" %}</p>
         </div>
-        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3); color:white;">← Tableau de bord</a>
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3); color:white;">← {% trans "Tableau de bord" %}</a>
     </div>
 </div>
 
@@ -67,8 +67,7 @@
     <!-- Avis en attente -->
     <div class="section-card">
         <div class="section-card-header">
-            <h2>⏳ En attente de validation
-                {% if avis_en_attente %}
+            <h2>⏳ {% trans "En attente de validation" %}{% if avis_en_attente %}
                     <span style="background:#e53e3e; color:white; font-size:0.75rem; padding:0.15rem 0.55rem; border-radius:99px; margin-left:0.5rem;">{{ avis_en_attente|length }}</span>
                 {% endif %}
             </h2>
@@ -77,12 +76,12 @@
         <table class="avis-table">
             <thead>
                 <tr>
-                    <th>Membre</th>
-                    <th>Terrain</th>
-                    <th>Note</th>
-                    <th>Commentaire</th>
-                    <th>Date</th>
-                    <th>Action</th>
+                    <th>{% trans "Membre" %}</th>
+                    <th>{% trans "Terrain" %}</th>
+                    <th>{% trans "Note" %}</th>
+                    <th>{% trans "Commentaire" %}</th>
+                    <th>{% trans "Date" %}</th>
+                    <th>{% trans "Action" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -97,7 +96,7 @@
                         {% if av.commentaire %}
                             {{ av.commentaire }}
                         {% else %}
-                            <span class="no-comment">Aucun commentaire</span>
+                            <span class="no-comment">{% trans "Aucun commentaire" %}</span>
                         {% endif %}
                     </td>
                     <td style="font-size:0.82rem; color:var(--gris);">{{ av.date_avis|date:"d/m/Y" }}</td>
@@ -106,12 +105,12 @@
                             <form method="post" action="{% url 'moderer_avis' av.pk %}">
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="approuver">
-                                <button type="submit" class="btn-approuver">✓ Approuver</button>
+                                <button type="submit" class="btn-approuver">✓ {% trans "Approuver" %}</button>
                             </form>
                             <form method="post" action="{% url 'moderer_avis' av.pk %}">
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="refuser">
-                                <button type="submit" class="btn-refuser">✕ Refuser</button>
+                                <button type="submit" class="btn-refuser">✕ {% trans "Refuser" %}</button>
                             </form>
                         </div>
                     </td>
@@ -120,26 +119,26 @@
             </tbody>
         </table>
         {% else %}
-        <div class="empty-msg">✅ Aucun avis en attente de validation.</div>
+        <div class="empty-msg">✅ {% trans "Aucun avis en attente de validation." %}</div>
         {% endif %}
     </div>
 
     <!-- Avis traités -->
     <div class="section-card">
         <div class="section-card-header">
-            <h2>📋 Avis traités</h2>
+            <h2>📋 {% trans "Avis traités" %}</h2>
         </div>
         {% if avis_traites %}
         <table class="avis-table">
             <thead>
                 <tr>
-                    <th>Membre</th>
-                    <th>Terrain</th>
-                    <th>Note</th>
-                    <th>Commentaire</th>
-                    <th>Date</th>
-                    <th>Statut</th>
-                    <th>Action</th>
+                    <th>{% trans "Membre" %}</th>
+                    <th>{% trans "Terrain" %}</th>
+                    <th>{% trans "Note" %}</th>
+                    <th>{% trans "Commentaire" %}</th>
+                    <th>{% trans "Date" %}</th>
+                    <th>{% trans "Statut" %}</th>
+                    <th>{% trans "Action" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -151,14 +150,14 @@
                         <span class="stars-display">{% for i in "12345" %}{% if forloop.counter <= av.note %}★{% else %}☆{% endif %}{% endfor %}</span>
                     </td>
                     <td class="commentaire-cell">
-                        {% if av.commentaire %}{{ av.commentaire }}{% else %}<span class="no-comment">Aucun commentaire</span>{% endif %}
+                        {% if av.commentaire %}{{ av.commentaire }}{% else %}<span class="no-comment">{% trans "Aucun commentaire" %}</span>{% endif %}
                     </td>
                     <td style="font-size:0.82rem; color:var(--gris);">{{ av.date_avis|date:"d/m/Y" }}</td>
                     <td>
                         {% if av.statut == 'approuve' %}
-                            <span class="badge-approuve">✓ Approuvé</span>
+                            <span class="badge-approuve">✓ {% trans "Approuvé" %}</span>
                         {% else %}
-                            <span class="badge-refuse">✕ Refusé</span>
+                            <span class="badge-refuse">✕ {% trans "Refusé" %}</span>
                         {% endif %}
                     </td>
                     <td>
@@ -166,13 +165,13 @@
                         <form method="post" action="{% url 'moderer_avis' av.pk %}">
                             {% csrf_token %}
                             <input type="hidden" name="action" value="refuser">
-                            <button type="submit" class="btn-refuser" style="font-size:0.75rem; padding:0.3rem 0.7rem;">✕ Retirer</button>
+                            <button type="submit" class="btn-refuser" style="font-size:0.75rem; padding:0.3rem 0.7rem;">✕ {% trans "Retirer" %}</button>
                         </form>
                         {% else %}
                         <form method="post" action="{% url 'moderer_avis' av.pk %}">
                             {% csrf_token %}
                             <input type="hidden" name="action" value="approuver">
-                            <button type="submit" class="btn-approuver" style="font-size:0.75rem; padding:0.3rem 0.7rem;">✓ Publier</button>
+                            <button type="submit" class="btn-approuver" style="font-size:0.75rem; padding:0.3rem 0.7rem;">✓ {% trans "Publier" %}</button>
                         </form>
                         {% endif %}
                     </td>
@@ -181,7 +180,7 @@
             </tbody>
         </table>
         {% else %}
-        <div class="empty-msg">Aucun avis traité pour l'instant.</div>
+        <div class="empty-msg">{% trans "Aucun avis traité pour l'instant." %}</div>
         {% endif %}
     </div>
 

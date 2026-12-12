@@ -1,6 +1,2913 @@
-# French translations for Sportify (default language — no translations needed)
 msgid ""
 msgstr ""
+"Project-Id-Version: Sportify\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: gestion/templates/gestion/_proprio_entete.html
+msgid "Espace propriétaire"
+msgstr ""
+
+#: gestion/templates/gestion/_proprio_entete.html
+msgid "Tableau de bord"
+msgstr ""
+
+#: gestion/templates/gestion/_proprio_entete.html
+msgid "Mes terrains"
+msgstr ""
+
+#: gestion/templates/gestion/_proprio_entete.html
+msgid "Réservations"
+msgstr ""
+
+#: gestion/templates/gestion/_proprio_entete.html
+msgid "Notifications"
+msgstr ""
+
+#: gestion/templates/gestion/_proprio_entete.html
+msgid "Espace propriétaire de %(nom)s"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Modération des avis — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Modération des avis"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Approuvez ou refusez les avis laissés par les membres"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "En attente de validation"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Membre"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Terrain"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Note"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Commentaire"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Date"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Action"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Aucun commentaire"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Approuver"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Refuser"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Aucun avis en attente de validation."
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Avis traités"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Statut"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Approuvé"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Refusé"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Retirer"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Publier"
+msgstr ""
+
+#: gestion/templates/gestion/admin_avis.html
+msgid "Aucun avis traité pour l'instant."
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Dashboard Admin — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Dashboard Admin"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Utilisateurs"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Avis"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Réservations aujourd'hui"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Commissions Sportify aujourd'hui"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Revenus Sportify ce mois"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Membres inscrits"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Prochaines réservations du mois"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Horaire"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Montant"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Aujourd'hui"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Aucune réservation ce mois-ci."
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Taux d'occupation"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Top terrains"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Football vs 🎾 Padel"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Football"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Revenus Sportify (ce mois)"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "sur les réservations payées"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Abonnements"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Total revenus Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Les montants reversés aux complexes ne sont pas affichés : ils ne concernent que leurs propriétaires."
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Derniers inscrits"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Aucun membre inscrit."
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Commissions Sportify — 7 derniers jours"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Heures de pointe"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Aucune donnée."
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Activité par jour de la semaine"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Activité par complexe (ce mois)"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Aucune réservation ce mois."
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Sportify — %(today)s"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "avis en attente de modération"
+msgid_plural "avis en attente de modération"
+msgstr[0] "avis en attente de modération"
+msgstr[1] "avis en attente de modération"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "compte désactivé (suppression en cours)"
+msgid_plural "comptes désactivés (suppression en cours)"
+msgstr[0] "compte désactivé (suppression en cours)"
+msgstr[1] "comptes désactivés (suppression en cours)"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(n)s réservation ce mois-ci"
+msgid_plural "%(n)s réservations ce mois-ci"
+msgstr[0] "%(n)s réservation ce mois-ci"
+msgstr[1] "%(n)s réservations ce mois-ci"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(reserved_slots)s / %(total_slots)s créneaux réservés aujourd'hui"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(nb_resa)s rés."
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(resa_football)s rés. · %(pct_football)s%%"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(resa_padel)s rés. · %(pct_padel)s%%"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Commission %(taux)s %%"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(n)s complexe(s) × %(a)s€ / mois"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(nb)s rés."
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(n)s réservation"
+msgid_plural "%(n)s réservations"
+msgstr[0] "%(n)s réservation"
+msgstr[1] "%(n)s réservations"
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Gestion des utilisateurs — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Gestion des utilisateurs"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Dashboard"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Total membres"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Actifs"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Bloqués"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Liste des membres"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Rechercher par nom, email ou username…"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Email"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Téléphone"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Inscrit le"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "rés."
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Actif"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Bloqué"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Bloquer"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "Débloquer"
+msgstr ""
+
+#: gestion/templates/gestion/admin_utilisateurs.html
+msgid "%(n)s membre inscrit"
+msgid_plural "%(n)s membres inscrits"
+msgstr[0] "%(n)s membre inscrit"
+msgstr[1] "%(n)s membres inscrits"
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Annuler la réservation — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Annuler cette réservation ?"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Cette action est irréversible. Le créneau sera remis en ligne."
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Montant payé"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Remboursement intégral"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Vous serez remboursé(e) de"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "(100%%) sous 5 à 10 jours ouvrables."
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Annulation effectuée plus de 48h avant le créneau."
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Remboursement partiel (50%%)"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Aucun remboursement"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "POLITIQUE D'ANNULATION SPORTIFY"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "+48h avant → 100 %% remboursé"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "24h–48h → 50 %%"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "moins de 24h → aucun remboursement"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Retour"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Confirmer l'annulation"
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "sur %(montant_total)s€ sous 5 à 10 jours ouvrables."
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Annulation entre 24h et 48h avant le créneau (délai restant : ~%(heures_avant)sh)."
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "L'annulation moins de 24h avant le créneau ne donne pas droit au remboursement (délai restant : ~%(heures_avant)sh)."
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Menu"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Terrains"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Nos complexes"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Contact"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Mon espace"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "(Admin)"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Propriétaire"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Administration"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Déconnexion"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Connexion"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "S'inscrire"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Réserve ton match. Joue. Profite."
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Conditions d'utilisation"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Politique de confidentialité"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "RGPD — Belgique"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Sportify — N° TVA : BE 0123.456.789 — Bruxelles, Belgique"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Cookies"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Sportify utilise uniquement des cookies strictement nécessaires (session, sécurité). Aucun cookie publicitaire ou de suivi."
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "En savoir plus"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Accepter"
+msgstr ""
+
+#: gestion/templates/gestion/base.html
+msgid "Continuer sans accepter"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Réserver un terrain — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Réserver un terrain"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Choisissez un terrain pour voir ses disponibilités"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Voir les créneaux"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Disponible"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Complet / indisponible"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Créneaux disponibles"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Connectez-vous pour réserver"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Se connecter"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Créneaux"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Chargement…"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Erreur de chargement."
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Aucun créneau pour cette date."
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Aucun créneau disponible."
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "Connectez-vous"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "pour réserver."
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "créneau sélectionné"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "créneaux sélectionnés"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "€ / heure"
+msgstr ""
+
+#: gestion/templates/gestion/calendrier.html
+msgid "%(prix_heure)s€ / heure"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Conditions d'utilisation — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Dernière mise à jour : 10 août 2026 — Sportify, Bruxelles (Belgique)"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "En créant un compte et en utilisant la plateforme Sportify, vous acceptez pleinement et sans réserve les présentes conditions d'utilisation. Veuillez les lire attentivement avant toute inscription."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Identification de l'éditeur"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "La plateforme Sportify est éditée par"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "société basée à Bruxelles, Belgique — N° TVA : BE 0123.456.789. Pour toute question :"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "contact@sportify.be"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Description du service"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Sportify est une plateforme de réservation en ligne de terrains de sport en intérieur à Bruxelles. Elle permet aux utilisateurs inscrits de :"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Consulter les disponibilités des terrains (football en salle, padel)"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Réserver un créneau horaire et procéder au paiement en ligne"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Gérer, modifier ou annuler leurs réservations selon les conditions prévues"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Télécharger leurs factures"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Conditions d'accès"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "L'utilisation du service est réservée aux personnes physiques majeures (18 ans ou plus) ou aux mineurs agissant sous la responsabilité d'un parent ou tuteur légal. L'inscription est gratuite. Le paiement est requis pour confirmer toute réservation."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Création de compte"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "L'utilisateur s'engage à fournir des informations exactes, complètes et à jour lors de son inscription. Il est responsable de la confidentialité de ses identifiants de connexion et de toute activité effectuée depuis son compte."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Réservations et paiements"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Toute réservation est soumise au paiement intégral du montant du créneau via notre prestataire de paiement sécurisé"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Stripe"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "La réservation est confirmée dès réception du paiement. Les prix sont affichés toutes taxes comprises (TTC)."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Politique d'annulation et de remboursement"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Annulation plus de 48h avant le créneau :"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "remboursement intégral (100%%)"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Annulation entre 24h et 48h avant le créneau :"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "remboursement partiel (50%%)"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Annulation moins de 24h avant le créneau :"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "aucun remboursement"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Les remboursements sont effectués automatiquement sur le moyen de paiement utilisé lors de la réservation, dans un délai de 5 à 10 jours ouvrables. Le créneau annulé est immédiatement remis en ligne."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Modification de réservation"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "La modification d'une réservation n'est possible que jusqu'à 24h avant le créneau réservé. Au-delà de ce délai, aucune modification n'est acceptée."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Obligations de l'utilisateur"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "En accédant aux installations, l'utilisateur s'engage à respecter les règles suivantes :"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Comportement général"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Se présenter à l'heure du créneau réservé. Tout retard n'entraîne pas de prolongation."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Adopter un comportement respectueux envers le personnel, les autres joueurs et les tiers."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Toute forme de violence physique ou verbale, d'insulte, de harcèlement ou de discrimination entraîne l'expulsion immédiate sans remboursement et peut faire l'objet de poursuites judiciaires."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Ne pas sous-louer ou céder sa réservation à un tiers sans accord préalable de Sportify."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Alcool, drogues et substances interdites"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Il est"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "strictement interdit"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "d'accéder aux terrains sous l'emprise de l'alcool, de drogues ou de toute substance psychoactive."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "La consommation d'alcool ou de substances illicites est interdite dans l'enceinte des complexes sportifs."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Tout utilisateur présentant des signes d'ivresse ou d'intoxication se verra refuser l'accès au terrain, sans droit au remboursement."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Le tabac et les cigarettes électroniques sont interdits à l'intérieur des installations."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Respect du matériel et des installations"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "L'utilisateur est tenu de manipuler le matériel mis à disposition (buts, filets, ballons, éclairage) avec soin."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Toute dégradation volontaire ou par négligence grave des équipements, revêtements de sol, vestiaires ou locaux communs engage la responsabilité financière de l'utilisateur."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Les dommages constatés seront facturés au titulaire de la réservation sur base des tarifs de réparation en vigueur."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Il est interdit de déplacer ou de modifier l'installation des équipements sans autorisation du gestionnaire."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Les chaussures à crampons vissés sont interdites sur les terrains synthétiques. Des chaussures indoor propres et adaptées sont obligatoires."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Hygiène et tenue"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Une tenue sportive appropriée est obligatoire. L'accès en jeans, chaussures de ville ou pieds nus est interdit sur les terrains."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Les vestiaires et douches doivent être laissés propres après utilisation."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Il est interdit d'introduire de la nourriture sur les terrains. Les boissons sont autorisées uniquement dans des contenants fermés."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Sécurité"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "L'utilisateur joue sous sa propre responsabilité. Il est conseillé de réaliser un échauffement avant toute activité physique."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Tout accident ou incident doit être immédiatement signalé au personnel sur place."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Les personnes souffrant de contre-indications médicales pratiquent le sport sous leur entière responsabilité."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Sportify décline toute responsabilité pour les blessures survenant lors de l'utilisation des terrains, sauf faute grave prouvée de sa part."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Responsabilité"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Sportify agit en qualité d'intermédiaire entre les utilisateurs et les gestionnaires de terrains. Sportify ne peut être tenu responsable des dommages corporels ou matériels survenus lors de l'utilisation des terrains, ni des interruptions de service liées à des causes extérieures (force majeure, maintenance)."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Propriété intellectuelle"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "L'ensemble des éléments de la plateforme (logo, design, code, textes) est la propriété exclusive de Sportify et est protégé par le droit belge et européen de la propriété intellectuelle. Toute reproduction sans autorisation est interdite."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Suspension et suppression de compte"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Sportify se réserve le droit de suspendre ou supprimer tout compte en cas de non-respect des présentes conditions, sans préavis ni indemnité. L'utilisateur peut supprimer son compte à tout moment depuis son espace profil."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Modification des conditions"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Sportify se réserve le droit de modifier les présentes conditions à tout moment. Les utilisateurs seront informés par email en cas de modification substantielle. L'utilisation continue du service après notification vaut acceptation des nouvelles conditions."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Droit applicable et juridiction"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Les présentes conditions sont régies par le"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "droit belge"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Tout litige relatif à leur interprétation ou exécution relève de la compétence exclusive des"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "tribunaux de l'arrondissement de Bruxelles"
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "En cas de litige, une solution amiable sera recherchée en priorité."
+msgstr ""
+
+#: gestion/templates/gestion/conditions.html
+msgid "Consulter notre politique de confidentialité (RGPD)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Politique de confidentialité — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Dernière mise à jour : 10 août 2026 — Conforme au RGPD (Règlement UE 2016/679) et à la loi belge du 30 juillet 2018"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Sportify s'engage à protéger vos données personnelles conformément au Règlement Général sur la Protection des Données (RGPD) et à la législation belge en vigueur. Cette politique vous explique quelles données nous collectons, pourquoi, et quels sont vos droits."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Responsable du traitement"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Bruxelles, Belgique"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "N° TVA : BE 0123.456.789"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Email :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "privacy@sportify.be"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Données collectées"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Dans le cadre de votre utilisation de Sportify, nous collectons les données suivantes :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Données d'identification :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "prénom, nom, nom d'utilisateur"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Données de contact :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "adresse e-mail, numéro de téléphone (optionnel)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Données de réservation :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "terrains réservés, créneaux, dates, montants"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Données de paiement :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "traitées exclusivement par Stripe (nous ne stockons pas vos coordonnées bancaires)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Données de connexion :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "date et heure de création du compte, historique des connexions"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Nous ne collectons aucune donnée dite sensible (santé, origine ethnique, opinions politiques, etc.) au sens de l'article 9 du RGPD."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Finalités et bases juridiques des traitements"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Exécution du contrat (Art. 6.1.b RGPD) :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "gestion des comptes, réservations, paiements, remboursements, facturation"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Obligation légale (Art. 6.1.c RGPD) :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "conservation des factures conformément au Code TVA belge (7 ans)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Consentement (Art. 6.1.a RGPD) :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "envoi d'e-mails transactionnels (confirmation, annulation, remboursement)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Intérêt légitime (Art. 6.1.f RGPD) :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "amélioration du service, sécurité de la plateforme"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Destinataires des données"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Vos données sont accessibles uniquement aux personnes habilitées au sein de Sportify. Elles peuvent être transmises aux sous-traitants suivants, dans le strict cadre de leurs missions :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Stripe Inc."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "traitement des paiements (conforme PCI-DSS, Privacy Shield / SCC)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Google LLC"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "envoi d'e-mails via Gmail SMTP"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "PythonAnywhere"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "hébergement de l'application"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Vos données ne sont jamais vendues à des tiers ni utilisées à des fins publicitaires."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Transferts hors Union européenne"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Stripe et Google peuvent traiter des données en dehors de l'UE. Ces transferts sont encadrés par des clauses contractuelles types (CCT) approuvées par la Commission européenne, conformément à l'article 46 du RGPD."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Durée de conservation"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Données de compte :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "durée d'activité du compte + 3 ans après la dernière connexion"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Données de réservation et factures :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "ans (obligation légale belge — Code TVA, art. 60)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "conformément à la politique de Stripe"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "En cas de suppression de compte, vos données sont anonymisées sous 30 jours, sauf obligations légales contraires."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Vos droits"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Conformément au RGPD et à la loi belge du 30 juillet 2018, vous disposez des droits suivants :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Droit d'accès (Art. 15)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Obtenir une copie de vos données personnelles traitées par Sportify."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Droit de rectification (Art. 16)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Corriger vos données inexactes ou incomplètes depuis votre profil."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Droit à l'effacement (Art. 17)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Demander la suppression de vos données (sous réserve d'obligations légales)."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Droit à la portabilité (Art. 20)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Recevoir vos données dans un format structuré et lisible par machine."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Droit d'opposition (Art. 21)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Vous opposer à certains traitements basés sur l'intérêt légitime."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Droit de limitation (Art. 18)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Demander la suspension temporaire du traitement de vos données."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Pour exercer vos droits, envoyez un email à"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Nous répondrons dans un délai maximum de"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "jours"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "conformément à l'article 12 du RGPD."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Droit de réclamation"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Si vous estimez que le traitement de vos données viole le RGPD, vous avez le droit d'introduire une réclamation auprès de l'"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Autorité de Protection des Données (APD)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "l'autorité de contrôle belge :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Autorité de Protection des Données"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Rue de la Presse 35, 1000 Bruxelles"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Tél. : +32 2 274 48 00"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Site :"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "www.autoriteprotectiondonnees.be"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Conformément à la directive ePrivacy (2002/58/CE) et au RGPD, Sportify vous informe de l'utilisation des cookies sur cette plateforme."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Cookies strictement nécessaires (aucun consentement requis)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Nom"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Finalité"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Durée"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Émetteur"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "sessionid"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Maintien de la session utilisateur (connexion)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Session / 2 semaines"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "csrftoken"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Protection contre les attaques CSRF (sécurité des formulaires)"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "sportify_cookie_consent"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Mémorisation de votre choix concernant les cookies"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "django_language"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Mémorisation de la langue sélectionnée"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Session"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Cookies tiers"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Sportify n'utilise"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "aucun cookie publicitaire, analytique ou de suivi tiers"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Les paiements sont traités par"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "qui peut déposer ses propres cookies lors du processus de paiement, conformément à sa"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "politique de confidentialité"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Gestion de vos préférences"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Vous pouvez à tout moment supprimer les cookies via les paramètres de votre navigateur. La suppression du cookie"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "entraînera votre déconnexion automatique."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Sportify met en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, perte ou altération : connexion HTTPS, hachage des mots de passe (PBKDF2), accès restreint aux données, paiements traités exclusivement par Stripe (certifié PCI-DSS niveau 1)."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Modifications"
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Cette politique peut être mise à jour. En cas de modification substantielle, vous serez informé(e) par email. La version en vigueur est toujours disponible sur cette page."
+msgstr ""
+
+#: gestion/templates/gestion/confidentialite.html
+msgid "Consulter les conditions d'utilisation"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Contact — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Contactez-nous"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Une question ? Un problème ? On vous répond sous 48h."
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Envoyer un message"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Remplissez le formulaire ci-dessous et nous vous répondrons rapidement."
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Nom complet *"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Jean Dupont"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Adresse e-mail *"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "jean@exemple.be"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Sujet *"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Choisissez un sujet"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Question sur une réservation"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Demande de remboursement"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Problème technique"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Information sur les terrains"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Facturation / paiement"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Autre"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Message *"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Décrivez votre demande en détail…"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Envoyer le message"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Informations de contact"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Délai de réponse"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Sous 48h ouvrables"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Présence"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Royal Foot Indoor — Anderlecht"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "Fitfive Forest — Forest"
+msgstr ""
+
+#: gestion/templates/gestion/contact.html
+msgid "City Five — Molenbeek-Saint-Jean"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Mon espace — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Bienvenue dans ton espace membre Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Demain"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Réservations au total"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Réservations confirmées"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Membre depuis"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Mes réservations"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Nouvelle réservation"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Actions"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Confirmée"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "En attente"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Annulée"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Modifier"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Annuler"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Télécharger la facture PDF"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Facture"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Ajouter au calendrier"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Modifier mon avis"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Mon avis"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Donner mon avis"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Aucune réservation pour l'instant"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Réserve ton premier terrain et profite du jeu !"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Voir les terrains"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Bonjour, %(name)s 👋"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
+msgid "Dans %(jours_restants)s jours"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Très mauvais"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Décevant"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Correct"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Bien"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Excellent !"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Cliquez sur une étoile"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "(optionnel)"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Partagez votre expérience sur ce terrain…"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Mettre à jour"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Publier mon avis"
+msgstr ""
+
+#: gestion/templates/gestion/donner_avis.html
+msgid "Veuillez sélectionner une note"
+msgstr ""
+
+#: gestion/templates/gestion/home.html
+msgid "Sportify — Réservation de terrains sportifs indoor"
+msgstr ""
+
+#: gestion/templates/gestion/home.html
+msgid "Réserve ton terrain."
+msgstr ""
+
+#: gestion/templates/gestion/home.html
+msgid "Joue quand tu veux."
+msgstr ""
+
+#: gestion/templates/gestion/home.html
+msgid "Trouve un terrain de sport indoor disponible près de chez toi et réserve en ligne."
+msgstr ""
+
+#: gestion/templates/gestion/home.html
+msgid "Créer un compte"
+msgstr ""
+
+#: gestion/templates/gestion/home.html
+msgid "Terrains disponibles"
+msgstr ""
+
+#: gestion/templates/gestion/home.html
+msgid "Voir tout"
+msgstr ""
+
+#: gestion/templates/gestion/home.html
+msgid "/ heure"
+msgstr ""
+
+#: gestion/templates/gestion/login.html
+msgid "Connexion — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/login.html
+msgid "Connecte-toi pour réserver tes créneaux"
+msgstr ""
+
+#: gestion/templates/gestion/login.html
+msgid "Afficher/masquer le mot de passe"
+msgstr ""
+
+#: gestion/templates/gestion/login.html
+msgid "Mot de passe oublié ?"
+msgstr ""
+
+#: gestion/templates/gestion/login.html
+msgid "Pas encore de compte ?"
+msgstr ""
+
+#: gestion/templates/gestion/login.html
+msgid "S'inscrire gratuitement"
+msgstr ""
+
+#: gestion/templates/gestion/nos_complexes.html
+msgid "Nos complexes — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/nos_complexes.html
+msgid "3 complexes sportifs à Bruxelles — Football en salle & Padel"
+msgstr ""
+
+#: gestion/templates/gestion/nos_complexes.html
+msgid "Horaires d'ouverture"
+msgstr ""
+
+#: gestion/templates/gestion/nos_complexes.html
+msgid "Sports disponibles"
+msgstr ""
+
+#: gestion/templates/gestion/nos_complexes.html
+msgid "Équipements"
+msgstr ""
+
+#: gestion/templates/gestion/nos_complexes.html
+msgid "Réserver"
+msgstr ""
+
+#: gestion/templates/gestion/paiement_succes.html
+msgid "Paiement confirmé — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/paiement_succes.html
+msgid "Paiement confirmé !"
+msgstr ""
+
+#: gestion/templates/gestion/paiement_succes.html
+msgid "Votre réservation est confirmée !"
+msgstr ""
+
+#: gestion/templates/gestion/paiement_succes.html
+msgid "Voir mes réservations"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset.html
+msgid "Mot de passe oublié — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset.html
+msgid "Mot de passe oublié"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset.html
+msgid "On t'envoie un lien de réinitialisation"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset.html
+msgid "Saisis ton adresse e-mail et nous t'enverrons un lien pour choisir un nouveau mot de passe."
+msgstr ""
+
+#: gestion/templates/gestion/password_reset.html
+msgid "Adresse e-mail"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset.html
+msgid "ton@email.com"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset.html
+msgid "Envoyer le lien"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset.html
+msgid "Retour à la connexion"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_complete.html
+msgid "Mot de passe modifié — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_complete.html
+msgid "Mot de passe modifié !"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_complete.html
+msgid "Ton mot de passe a été mis à jour avec succès. Tu peux maintenant te connecter."
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_confirm.html
+msgid "Nouveau mot de passe — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_confirm.html
+msgid "Nouveau mot de passe"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_confirm.html
+msgid "Enregistrer le nouveau mot de passe"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_confirm.html
+msgid "Ce lien est invalide ou a expiré."
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_confirm.html
+msgid "Recommencer"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_done.html
+msgid "Email envoyé — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_done.html
+msgid "Email envoyé !"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_done.html
+msgid "Si un compte existe avec cette adresse, tu recevras un lien pour réinitialiser ton mot de passe dans quelques minutes."
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_done.html
+msgid "Vérifie aussi ton dossier"
+msgstr ""
+
+#: gestion/templates/gestion/password_reset_done.html
+msgid "spam"
+msgstr ""
+
+#: gestion/templates/gestion/profil.html
+msgid "Mon profil — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/profil.html
+msgid "Mon profil"
+msgstr ""
+
+#: gestion/templates/gestion/profil.html
+msgid "Gérez vos informations personnelles"
+msgstr ""
+
+#: gestion/templates/gestion/profil.html
+msgid "Informations personnelles"
+msgstr ""
+
+#: gestion/templates/gestion/profil.html
+msgid "Enregistrer les modifications"
+msgstr ""
+
+#: gestion/templates/gestion/profil.html
+msgid "Zone dangereuse"
+msgstr ""
+
+#: gestion/templates/gestion/profil.html
+msgid "La suppression de votre compte est irréversible. Toutes vos données seront perdues."
+msgstr ""
+
+#: gestion/templates/gestion/profil.html
+msgid "Supprimer mon compte"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Créneaux et disponibilités"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Terrain désactivé"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Veille"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Lendemain"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Terminée"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Disponible à la réservation"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Bloqué (non réservable)"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Bloquer ce créneau"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Rouvrir"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Supprimer ce créneau ?"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Supprimer"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Aucun créneau ce jour-là. Utilisez le formulaire « Définir les créneaux » pour en créer."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Définir les créneaux"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Créez des créneaux d'une heure sur une période. Les créneaux qui existent déjà ne sont pas modifiés."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "Créer les créneaux"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "— %(nom)s — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "%(n)s libre"
+msgid_plural "%(n)s libres"
+msgstr[0] "%(n)s libre"
+msgstr[1] "%(n)s libres"
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "%(n)s réservé"
+msgid_plural "%(n)s réservés"
+msgstr[0] "%(n)s réservé"
+msgstr[1] "%(n)s réservés"
+
+#: gestion/templates/gestion/proprio_creneaux.html
+msgid "%(n)s bloqué"
+msgid_plural "%(n)s bloqués"
+msgstr[0] "%(n)s bloqué"
+msgstr[1] "%(n)s bloqués"
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "+ Ajouter un terrain"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Vous n'avez encore aucun terrain"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Ajoutez votre premier terrain pour commencer à recevoir des réservations."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Ajouter un terrain"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Chiffre d'affaires du mois"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "par rapport au mois dernier"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Réservations à venir"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Occupation des 7 prochains jours"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Note moyenne"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "terrains gérés"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "clients différents ce mois-ci"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Relevé du mois"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Montant brut encaissé par Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Net reversé"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Abonnement mensuel Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Net après abonnement"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Prochaines réservations"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Tout voir →"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Client"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Aucune réservation à venir."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Aucune nouvelle notification."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Heures de pointe (90 jours)"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Revenus des 6 derniers mois"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "En orange : mois en cours (réservations déjà payées incluses)."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Revenus des 14 derniers jours"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Survolez une barre pour voir le montant du jour."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Derniers avis"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Aucun avis pour l'instant."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Performance de mes terrains (ce mois-ci)"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Gérer →"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Tarif"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "À venir"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Chiffre d'affaires"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Désactivé"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "dont %(net)s € reversés après commission"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "dont %(n)s aujourd'hui"
+msgid_plural "dont %(n)s aujourd'hui"
+msgstr[0] "dont %(n)s aujourd'hui"
+msgstr[1] "dont %(n)s aujourd'hui"
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "%(r)s créneaux réservés sur %(t)s"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "%(n)s avis publié"
+msgid_plural "%(n)s avis publiés"
+msgstr[0] "%(n)s avis publié"
+msgstr[1] "%(n)s avis publiés"
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "taux d'annulation ce mois (%(n)s annulation)"
+msgid_plural "taux d'annulation ce mois (%(n)s annulations)"
+msgstr[0] "taux d'annulation ce mois (%(n)s annulation)"
+msgstr[1] "taux d'annulation ce mois (%(n)s annulations)"
+
+#: gestion/templates/gestion/proprio_dashboard.html
+msgid "Commission Sportify (%(taux)s %%)"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_notifications.html
+msgid "Activité de mes terrains"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_notifications.html
+msgid "Tout marquer comme lu"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_notifications.html
+msgid "Nouveau"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_notifications.html
+msgid "Aucune notification pour l'instant."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_notifications.html
+msgid "Précédent"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_notifications.html
+msgid "Suivant"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_notifications.html
+msgid "Page %(p)s sur %(t)s"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Réservations de mes terrains"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Tous mes terrains"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Période"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Passées"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Toutes"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Tous les statuts"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Filtrer"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Montant encaissé :"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Réservé le"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "Aucune réservation ne correspond à ces filtres."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_reservations.html
+msgid "<strong>%(n)s</strong> réservation"
+msgid_plural "<strong>%(n)s</strong> réservations"
+msgstr[0] "<strong>%(n)s</strong> réservation"
+msgstr[1] "<strong>%(n)s</strong> réservations"
+
+#: gestion/templates/gestion/proprio_terrain_form.html
+msgid "Modifier le terrain"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrain_form.html
+msgid "Nouveau terrain"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrain_form.html
+msgid "Exemple : Royal Foot Indoor — Football 3"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrain_form.html
+msgid "Le nouveau tarif s'applique aux prochaines réservations uniquement."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrain_form.html
+msgid "Écrivez en français : la description est traduite automatiquement en anglais et en néerlandais."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrain_form.html
+msgid "Supprimer la photo actuelle"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrain_form.html
+msgid "JPG, PNG ou WebP, 5 Mo maximum. Sans photo, l'image par défaut du complexe est utilisée."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrain_form.html
+msgid "Enregistrer"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrains.html
+msgid "Désactiver"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrains.html
+msgid "Activer"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrains.html
+msgid "Voir"
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrains.html
+msgid "Supprimer ce terrain ? Il ne sera plus visible, mais son historique sera conservé."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrains.html
+msgid "Vous n'avez encore aucun terrain."
+msgstr ""
+
+#: gestion/templates/gestion/proprio_terrains.html
+msgid "%(n)s réservation à venir"
+msgid_plural "%(n)s réservations à venir"
+msgstr[0] "%(n)s réservation à venir"
+msgstr[1] "%(n)s réservations à venir"
+
+#: gestion/templates/gestion/proprio_terrains.html
+msgid "%(n)s créneau libre"
+msgid_plural "%(n)s créneaux libres"
+msgstr[0] "%(n)s créneau libre"
+msgstr[1] "%(n)s créneaux libres"
+
+#: gestion/templates/gestion/register.html
+msgid "Inscription — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/register.html
+msgid "Inscription gratuite, réservation instantanée"
+msgstr ""
+
+#: gestion/templates/gestion/register.html
+msgid "Afficher le mot de passe"
+msgstr ""
+
+#: gestion/templates/gestion/register.html
+msgid "Afficher la confirmation"
+msgstr ""
+
+#: gestion/templates/gestion/register.html
+msgid "J'ai lu et j'accepte les"
+msgstr ""
+
+#: gestion/templates/gestion/register.html
+msgid "conditions d'utilisation"
+msgstr ""
+
+#: gestion/templates/gestion/register.html
+msgid "et la"
+msgstr ""
+
+#: gestion/templates/gestion/register.html
+msgid "de Sportify."
+msgstr ""
+
+#: gestion/templates/gestion/register.html
+msgid "Créer mon compte"
+msgstr ""
+
+#: gestion/templates/gestion/register.html
+msgid "Déjà un compte ?"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_confirm.html
+msgid "Confirmer la réservation — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_confirm.html
+msgid "Confirmer la réservation"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_confirm.html
+msgid "Vérifie les détails avant de confirmer"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_confirm.html
+msgid "Récapitulatif"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_confirm.html
+msgid "Localisation"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_confirm.html
+msgid "Réservé par"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_confirm.html
+msgid "Total à payer"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_confirm.html
+msgid "Payer avec Stripe"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_modifier.html
+msgid "Modifier la réservation — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_modifier.html
+msgid "Modifier ma réservation"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_modifier.html
+msgid "Choisissez un nouveau créneau pour le même terrain."
+msgstr ""
+
+#: gestion/templates/gestion/reservation_modifier.html
+msgid "Réservation actuelle"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_modifier.html
+msgid "Sélectionnez une nouvelle date et un créneau disponible pour ce terrain."
+msgstr ""
+
+#: gestion/templates/gestion/reservation_modifier.html
+msgid "Choisir un nouveau créneau"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_modifier.html
+msgid "Confirmer la modification"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_modifier.html
+msgid "Choisissez une nouvelle date"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_modifier.html
+msgid "Complet"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_multi_confirm.html
+msgid "Créneaux réservés"
+msgstr ""
+
+#: gestion/templates/gestion/reservation_multi_confirm.html
+msgid "%(n)s créneau sélectionné"
+msgid_plural "%(n)s créneaux sélectionnés"
+msgstr[0] "%(n)s créneau sélectionné"
+msgstr[1] "%(n)s créneaux sélectionnés"
+
+#: gestion/templates/gestion/reservation_multi_confirm.html
+msgid "Payer %(montant_total)s€ avec Stripe"
+msgstr ""
+
+#: gestion/templates/gestion/supprimer_compte.html
+msgid "Supprimer mon compte — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/supprimer_compte.html
+msgid "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible et toutes vos données seront perdues."
+msgstr ""
+
+#: gestion/templates/gestion/supprimer_compte.html
+msgid "Oui, supprimer"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "heure"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Disponibilités"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Sélectionnez une date dans le calendrier pour voir et réserver les créneaux disponibles."
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Voir les créneaux disponibles"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "✅ Réservation instantanée · Confirmation par e-mail · Annulation possible"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Infos terrain"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Sport"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Prix"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Disponibilité"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Avis clients"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Votre avis"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Non publié par l'administration"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Aucun avis pour l'instant. Soyez le premier à partager votre expérience !"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "Cliquez sur un ou plusieurs créneaux consécutifs pour les sélectionner."
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "%(nom)s — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/terrain_detail.html
+msgid "(%(count)s avis)"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Terrains — Sportify"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Nos terrains"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Retrouvez tous les terrains disponibles et réservez votre créneau."
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Type de sport"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Tous les sports"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Commune"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Toutes les communes"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Rechercher"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Réinitialiser"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Aucun terrain ne correspond à votre recherche."
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Réinitialiser la recherche"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Aucun terrain disponible"
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "Revenez prochainement, de nouveaux terrains arrivent bientôt."
+msgstr ""
+
+#: gestion/templates/gestion/terrains.html
+msgid "%(n)s résultat pour votre recherche"
+msgid_plural "%(n)s résultats pour votre recherche"
+msgstr[0] "%(n)s résultat pour votre recherche"
+msgstr[1] "%(n)s résultats pour votre recherche"
+
+#: gestion/forms.py
+msgid "Lundi"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Mardi"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Mercredi"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Jeudi"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Vendredi"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Samedi"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Dimanche"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Prénom"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Nom d'utilisateur"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Mot de passe"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Nom du terrain"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Description"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Tarif horaire (€)"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Photo du terrain"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Terrain actif (visible et réservable)"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Du"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Au"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Ouverture"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Fermeture"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Une fermeture plus tôt que l'ouverture signifie après minuit (ex. 09:00 → 02:00)."
+msgstr ""
+
+#: gestion/forms.py
+msgid "Jours"
+msgstr ""
+
+#: gestion/forms.py
+msgid "Vous devez accepter les conditions d'utilisation et la politique de confidentialité."
+msgstr ""
+
+#: gestion/forms.py
+msgid "Le tarif doit être supérieur à 0 €."
+msgstr ""
+
+#: gestion/forms.py
+msgid "Le tarif ne peut pas dépasser 500 € de l'heure."
+msgstr ""
+
+#: gestion/forms.py
+msgid "La photo ne doit pas dépasser 5 Mo."
+msgstr ""
+
+#: gestion/forms.py
+msgid "L'heure de fermeture doit être différente de l'heure d'ouverture."
+msgstr ""
+
+#: gestion/forms.py
+msgid "La date de début ne peut pas être dans le passé."
+msgstr ""
+
+#: gestion/forms.py
+msgid "La date de fin doit être après la date de début."
+msgstr ""
+
+#: gestion/forms.py
+msgid "La période ne peut pas dépasser 3 mois."
+msgstr ""
+
+#: gestion/modele_economique.py
+msgid "Sans propriétaire"
+msgstr ""
+
+#: gestion/models.py
+msgid "téléphone"
+msgstr ""
+
+#: gestion/models.py
+msgid "rôle"
+msgstr ""
+
+#: gestion/models.py
+msgid "suppression demandée le"
+msgstr ""
+
+#: gestion/models.py
+msgid "prix par heure"
+msgstr ""
+
+#: gestion/models.py
+msgid "supprimé le"
+msgstr ""
+
+#: gestion/models.py
+msgid "heure de début"
+msgstr ""
+
+#: gestion/models.py
+msgid "heure de fin"
+msgstr ""
+
+#: gestion/models.py
+msgid "créneau"
+msgstr ""
+
+#: gestion/models.py
+msgid "créneaux"
+msgstr ""
+
+#: gestion/models.py
+msgid "date de réservation"
+msgstr ""
+
+#: gestion/models.py
+msgid "identifiant de groupe"
+msgstr ""
+
+#: gestion/models.py
+msgid "réservation"
+msgstr ""
+
+#: gestion/models.py
+msgid "réservations"
+msgstr ""
+
+#: gestion/models.py
+msgid "mode de paiement"
+msgstr ""
+
+#: gestion/models.py
+msgid "date de paiement"
+msgstr ""
+
+#: gestion/models.py
+msgid "identifiant de paiement Stripe"
+msgstr ""
+
+#: gestion/models.py
+msgid "date de l'avis"
+msgstr ""
+
+#: gestion/models.py
+msgid "avis"
+msgstr ""
+
+#: gestion/models.py
+msgid "type de notification"
+msgstr ""
+
+#: gestion/models.py
+msgid "date d'envoi"
+msgstr ""
+
+#: gestion/models.py
+msgid "date de création"
+msgstr ""
+
+#: gestion/models.py
+msgid "traduction en cache"
+msgstr ""
+
+#: gestion/models.py
+msgid "traductions en cache"
+msgstr ""
+
+#: gestion/models.py
+msgid "Administrateur"
+msgstr ""
+
+#: gestion/models.py
+msgid "Propriétaire de terrain"
+msgstr ""
+
+#: gestion/models.py
+msgid "propriétaire"
+msgstr ""
+
+#: gestion/models.py
+msgid "Payé"
+msgstr ""
+
+#: gestion/models.py
+msgid "Remboursé"
+msgstr ""
+
+#: gestion/models.py
+msgid "Échoué"
+msgstr ""
+
+#: gestion/models.py
+msgid "Réservation"
+msgstr ""
+
+#: gestion/models.py
+msgid "Paiement"
+msgstr ""
+
+#: gestion/models.py
+msgid "Rappel"
+msgstr ""
+
+#: gestion/models.py
+msgid "Système"
+msgstr ""
+
+#: gestion/views.py
+msgid "Vous avez été déconnecté."
+msgstr ""
+
+#: gestion/views.py
+msgid "Les propriétaires de terrain ne peuvent pas effectuer de réservations."
+msgstr ""
+
+#: gestion/views.py
+msgid "Les administrateurs ne peuvent pas effectuer de réservations."
+msgstr ""
+
+#: gestion/views.py
+msgid "Vous devez avoir effectué une réservation confirmée et passée sur ce terrain pour laisser un avis."
+msgstr ""
+
+#: gestion/views.py
+msgid "Votre compte a été désactivé. Vous pouvez le réactiver en vous reconnectant dans les 30 jours."
+msgstr ""
+
+#: gestion/views.py
+msgid "Un ou plusieurs créneaux ne sont plus disponibles."
+msgstr ""
+
+#: gestion/views.py
+msgid "Cette réservation ne peut pas être annulée."
+msgstr ""
+
+#: gestion/views.py
+msgid "Annulation confirmée. Un email de confirmation vous a été envoyé."
+msgstr ""
+
+#: gestion/views.py
+msgid "Tous les jours : 9h – 2h du matin"
+msgstr ""
+
+#: gestion/views.py
+msgid "Cette réservation ne peut pas être modifiée."
+msgstr ""
+
+#: gestion/views.py
+msgid "La modification n'est plus possible moins de 24h avant votre créneau."
+msgstr ""
+
+#: gestion/views.py
+msgid "Inscription réussie ! Bienvenue sur Sportify."
+msgstr ""
+
+#: gestion/views.py
+msgid "La note doit être entre 1 et 5 étoiles."
+msgstr ""
+
+#: gestion/views.py
+msgid "Votre avis a été mis à jour et sera visible après validation."
+msgstr ""
+
+#: gestion/views.py
+msgid "Merci pour votre avis ! Il sera visible après validation par notre équipe."
+msgstr ""
+
+#: gestion/views.py
+msgid "Profil mis à jour avec succès."
+msgstr ""
+
+#: gestion/views.py
+msgid "Avis approuvé et publié."
+msgstr ""
+
+#: gestion/views.py
+msgid "Football en salle"
+msgstr ""
+
+#: gestion/views.py
+msgid "Padel"
+msgstr ""
+
+#: gestion/views.py
+msgid "Vestiaires & douches"
+msgstr ""
+
+#: gestion/views.py
+msgid "Parking gratuit"
+msgstr ""
+
+#: gestion/views.py
+msgid "Bar & buvette"
+msgstr ""
+
+#: gestion/views.py
+msgid "Éclairage LED"
+msgstr ""
+
+#: gestion/views.py
+msgid "Accès PMR"
+msgstr ""
+
+#: gestion/views.py
+msgid "Cafétéria"
+msgstr ""
+
+#: gestion/views.py
+msgid "Wi-Fi gratuit"
+msgstr ""
+
+#: gestion/views.py
+msgid "Location de matériel"
+msgstr ""
+
+#: gestion/views.py
+msgid "Snack bar"
+msgstr ""
+
+#: gestion/views.py
+msgid "Parking"
+msgstr ""
+
+#: gestion/views.py
+msgid "Veuillez remplir tous les champs."
+msgstr ""
+
+#: gestion/views.py
+msgid "Réservation modifiée : %(date)s de %(debut)s à %(fin)s."
+msgstr ""
+
+#: gestion/views.py
+msgid "Un créneau a été réservé par quelqu'un d'autre pendant votre paiement : %(montant)s € vous ont été remboursés."
+msgstr ""
+
+#: gestion/views.py
+msgid "Identifiants incorrects. Veuillez réessayer."
+msgstr ""
+
+#: gestion/views.py
+msgid "Avis refusé."
+msgstr ""
+
+#: gestion/views.py
+msgid "L'utilisateur %(nom)s a été débloqué."
+msgstr ""
+
+#: gestion/views.py
+msgid "L'utilisateur %(nom)s a été bloqué."
+msgstr ""
+
+#: gestion/views.py
+msgid "Votre message a bien été envoyé. Nous vous répondrons sous 48h."
+msgstr ""
+
+#: gestion/views.py
+msgid "Paiement confirmé ! %(terrain)s — %(date)s de %(debut)s à %(fin)s."
+msgstr ""
+
+#: gestion/views.py
+msgid "Paiement confirmé ! Terrain : %(terrain)s, le %(date)s."
+msgstr ""
+
+#: gestion/views.py
+msgid "Une erreur est survenue. Veuillez réessayer ou nous contacter directement par email."
+msgstr ""
+
+#: gestion/views.py
+msgid "Votre compte a été réactivé avec succès. Bienvenue !"
+msgstr ""
+
+#: gestion/views.py
+msgid "Le délai de réactivation de 30 jours est dépassé. Votre compte est définitivement clôturé."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Terrain « %(nom)s » supprimé. Son historique (réservations, factures) est conservé."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Ce créneau est réservé par un client : il ne peut pas être modifié."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Toutes les notifications sont marquées comme lues."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Cet espace est réservé aux propriétaires de terrains."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "« %(nom)s » est de nouveau visible et réservable."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "« %(nom)s » est désactivé : il n'apparaît plus sur le site. Les réservations existantes sont conservées."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Impossible de supprimer « %(nom)s » : %(n)s réservation(s) de clients sont encore à venir. Désactivez-le plutôt."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Terrain « %(nom)s » ajouté. Définissez maintenant ses créneaux."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Terrain « %(nom)s » mis à jour."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "%(nb)s créneaux créés (%(deja)s existaient déjà et n'ont pas été modifiés)."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Créneau de %(h)s bloqué (plus réservable)."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Nouveau tarif : %(prix)s €/h. Il s'applique aux nouvelles réservations ; les réservations déjà payées gardent leur prix."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Créneau de %(h)s de nouveau disponible."
+msgstr ""
+
+#: gestion/views_proprio.py
+msgid "Créneau de %(h)s supprimé."
+msgstr ""
+
+#: sportify/settings.py
+msgid "Français"
+msgstr ""
+
+#: sportify/settings.py
+msgid "English"
+msgstr ""
+
+#: sportify/settings.py
+msgid "Nederlands"
+msgstr ""
+

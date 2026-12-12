@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
 {% load i18n %}
 
-{% block title %}Gestion des utilisateurs — Sportify{% endblock %}
+{% block title %}{% trans "Gestion des utilisateurs — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .admin-header {
@@ -114,10 +114,10 @@
 <div class="admin-header">
     <div class="admin-header-inner">
         <div>
-            <h1>👥 Gestion des utilisateurs</h1>
-            <p>Sportify — {{ utilisateurs.count }} membre{% if utilisateurs.count > 1 %}s{% endif %} inscrits</p>
+            <h1>👥 {% trans "Gestion des utilisateurs" %}</h1>
+            <p>Sportify — {% blocktrans count n=utilisateurs.count %}{{ n }} membre inscrit{% plural %}{{ n }} membres inscrits{% endblocktrans %}</p>
         </div>
-        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3); color:white;">← Dashboard</a>
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3); color:white;">← {% trans "Dashboard" %}</a>
     </div>
 </div>
 
@@ -127,11 +127,11 @@
     <div class="stats-row">
         <div class="stat-mini">
             <div class="stat-mini-val">{{ utilisateurs.count }}</div>
-            <div class="stat-mini-lbl">Total membres</div>
+            <div class="stat-mini-lbl">{% trans "Total membres" %}</div>
         </div>
         <div class="stat-mini">
             <div class="stat-mini-val" style="color:var(--vert-gazon);">{{ utilisateurs|length }}</div>
-            <div class="stat-mini-lbl">Actifs</div>
+            <div class="stat-mini-lbl">{% trans "Actifs" %}</div>
         </div>
         <div class="stat-mini">
             <div class="stat-mini-val" style="color:#dc3545;">
@@ -140,28 +140,28 @@
                 {% endwith %}
                 {{ utilisateurs|length }}
             </div>
-            <div class="stat-mini-lbl">Bloqués</div>
+            <div class="stat-mini-lbl">{% trans "Bloqués" %}</div>
         </div>
     </div>
     {% endwith %}
 
     <div class="admin-card">
-        <h2>👥 Liste des membres</h2>
+        <h2>👥 {% trans "Liste des membres" %}</h2>
 
         <div class="search-bar">
-            <input type="text" class="search-input" id="search-users" placeholder="Rechercher par nom, email ou username…" oninput="filterUsers()">
+            <input type="text" class="search-input" id="search-users" placeholder="{% trans 'Rechercher par nom, email ou username…' %}" oninput="filterUsers()">
         </div>
 
         <table class="admin-table" id="users-table">
             <thead>
                 <tr>
-                    <th>Membre</th>
-                    <th>Email</th>
-                    <th>Téléphone</th>
-                    <th>Inscrit le</th>
-                    <th>Réservations</th>
-                    <th>Statut</th>
-                    <th>Action</th>
+                    <th>{% trans "Membre" %}</th>
+                    <th>{% trans "Email" %}</th>
+                    <th>{% trans "Téléphone" %}</th>
+                    <th>{% trans "Inscrit le" %}</th>
+                    <th>{% trans "Réservations" %}</th>
+                    <th>{% trans "Statut" %}</th>
+                    <th>{% trans "Action" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -182,13 +182,13 @@
                     <td>{{ u.date_joined|date:"d/m/Y" }}</td>
                     <td>
                         <strong>{{ u.reservations.count }}</strong>
-                        <span style="font-size:0.78rem; color:var(--gris);">rés.</span>
+                        <span style="font-size:0.78rem; color:var(--gris);">{% trans "rés." %}</span>
                     </td>
                     <td>
                         {% if u.is_active %}
-                            <span class="badge badge-green">Actif</span>
+                            <span class="badge badge-green">{% trans "Actif" %}</span>
                         {% else %}
-                            <span class="badge badge-red">Bloqué</span>
+                            <span class="badge badge-red">{% trans "Bloqué" %}</span>
                         {% endif %}
                     </td>
                     <td>
@@ -197,19 +197,17 @@
                             {% if u.is_active %}
                                 <button type="submit" class="btn-sm btn-block-user"
                                     onclick="return confirm('Bloquer {{ u.username }} ? Il ne pourra plus se connecter.')">
-                                    🚫 Bloquer
-                                </button>
+                                    🚫 {% trans "Bloquer" %}</button>
                             {% else %}
                                 <button type="submit" class="btn-sm btn-unblock-user">
-                                    ✅ Débloquer
-                                </button>
+                                    ✅ {% trans "Débloquer" %}</button>
                             {% endif %}
                         </form>
                     </td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="7" style="text-align:center; color:var(--gris); padding:2rem;">Aucun membre inscrit.</td>
+                    <td colspan="7" style="text-align:center; color:var(--gris); padding:2rem;">{% trans "Aucun membre inscrit." %}</td>
                 </tr>
                 {% endfor %}
             </tbody>

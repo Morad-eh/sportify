@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
-{% load i18n %}
+{% load i18n traduction %}
 
-{% block title %}Mon espace — Sportify{% endblock %}
+{% block title %}{% trans "Mon espace — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .dashboard-header {
@@ -169,15 +169,15 @@
     <div class="prochain-card">
         <div>
             {% if jours_restants == 0 %}
-                <div class="prochain-badge">⚡ Aujourd'hui</div>
+                <div class="prochain-badge">⚡ {% trans "Aujourd'hui" %}</div>
             {% elif jours_restants == 1 %}
-                <div class="prochain-badge">🔜 Demain</div>
+                <div class="prochain-badge">🔜 {% trans "Demain" %}</div>
             {% else %}
-                <div class="prochain-badge">📅 Dans {{ jours_restants }} jours</div>
+                <div class="prochain-badge">📅 {% blocktrans %}Dans {{ jours_restants }} jours{% endblocktrans %}</div>
             {% endif %}
             <div class="prochain-titre">{{ prochaine.creneau.terrain.nom }}</div>
             <div class="prochain-detail">
-                <span>📍 {{ prochaine.creneau.terrain.localisation }}</span>
+                <span>📍 {{ prochaine.creneau.terrain.localisation|commune }}</span>
                 <span>🗓️ {{ prochaine.creneau.date|date:"d/m/Y" }}</span>
                 <span>🕐 {{ prochaine.creneau.heure_debut|time:"H:i" }} – {{ prochaine.creneau.heure_fin|time:"H:i" }}</span>
                 <span>💶 {{ prochaine.montant_total }}€</span>
@@ -260,16 +260,16 @@
                                 <a href="{% url 'annuler_reservation' res.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#e53e3e; color:#fff;">{% trans "Annuler" %}</a>
                             {% endif %}
                             {% if res.statut == 'confirmee' %}
-                                <a href="{% url 'telecharger_facture' res.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#f5a623; color:#0d2e1a;" title="Télécharger la facture PDF">🧾 {% trans "Facture" %}</a>
+                                <a href="{% url 'telecharger_facture' res.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#f5a623; color:#0d2e1a;" title="{% trans 'Télécharger la facture PDF' %}">🧾 {% trans "Facture" %}</a>
                             {% endif %}
                             {% if res.statut == 'confirmee' and res.creneau.date >= today %}
-                                <a href="{% url 'telecharger_ics' res.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#e8f5ed; color:#1a5c35;" title="Ajouter au calendrier">📆</a>
+                                <a href="{% url 'telecharger_ics' res.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#e8f5ed; color:#1a5c35;" title="{% trans 'Ajouter au calendrier' %}">📆</a>
                             {% endif %}
                             {% if res.statut == 'confirmee' and res.creneau.date < today %}
                                 {% if res.creneau.terrain.id in terrains_notes %}
-                                    <a href="{% url 'donner_avis' res.creneau.terrain.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#fff8e1; color:#7a5c00; border:1.5px solid #ffd54f;" title="Modifier mon avis">✏️ Mon avis</a>
+                                    <a href="{% url 'donner_avis' res.creneau.terrain.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#fff8e1; color:#7a5c00; border:1.5px solid #ffd54f;" title="{% trans 'Modifier mon avis' %}">✏️ {% trans "Mon avis" %}</a>
                                 {% else %}
-                                    <a href="{% url 'donner_avis' res.creneau.terrain.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#fff8e1; color:#7a5c00; border:1.5px solid #ffd54f;" title="Donner mon avis">⭐ Avis</a>
+                                    <a href="{% url 'donner_avis' res.creneau.terrain.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#fff8e1; color:#7a5c00; border:1.5px solid #ffd54f;" title="{% trans 'Donner mon avis' %}">⭐ {% trans "Avis" %}</a>
                                 {% endif %}
                             {% endif %}
                             {% if res.statut != 'confirmee' and res.creneau.date < today %}

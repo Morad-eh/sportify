@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
-{% load i18n %}
+{% load i18n traduction %}
 
-{% block title %}Réserver un terrain — Sportify{% endblock %}
+{% block title %}{% trans "Réserver un terrain — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 /* ── Page header ─────────────────────────── */
@@ -231,7 +231,7 @@
     <div class="complex-section">
         <div class="complex-title">
             🏟️ {{ group.complexe }}
-            <span>📍 {{ group.commune }}</span>
+            <span>📍 {{ group.commune|commune }}</span>
         </div>
         <div class="terrain-cards">
             {% for terrain in group.terrains %}
@@ -246,11 +246,11 @@
                 <div class="card-nom">{{ terrain.nom }}</div>
                 <div>
                     <span class="card-sport {% if "Padel" in terrain.nom %}sport-padel{% else %}sport-foot{% endif %}">
-                        {% if "Padel" in terrain.nom %}Padel{% else %}Football{% endif %}
+                        {% if "Padel" in terrain.nom %}Padel{% else %}{% trans "Football" %}{% endif %}
                     </span>
                 </div>
-                <div class="card-prix">{{ terrain.prix_heure }}€ / heure</div>
-                <div class="card-cta">📆 Voir les créneaux →</div>
+                <div class="card-prix">{% blocktrans with prix_heure=terrain.prix_heure %}{{ prix_heure }}€ / heure{% endblocktrans %}</div>
+                <div class="card-cta">📆 {% trans "Voir les créneaux" %} →</div>
             </div>
             {% endfor %}
         </div>
@@ -277,17 +277,17 @@
             </div>
             <div id="cal-body"></div>
             <div class="cal-legend">
-                <span><span class="leg-dot leg-green"></span>Disponible</span>
-                <span><span class="leg-dot leg-gray"></span>Complet / indisponible</span>
+                <span><span class="leg-dot leg-green"></span>{% trans "Disponible" %}</span>
+                <span><span class="leg-dot leg-gray"></span>{% trans "Complet / indisponible" %}</span>
             </div>
 
             <!-- Slots (hidden until date selected) -->
             <div class="slot-section" id="slot-section" style="display:none;">
-                <div class="slot-section-title" id="slot-section-title">Créneaux disponibles</div>
+                <div class="slot-section-title" id="slot-section-title">{% trans "Créneaux disponibles" %}</div>
                 <div class="slot-grid" id="slot-grid"></div>
                 {% if not is_auth %}
                 <div class="login-notice">
-                    ⚠️ <span>Connectez-vous pour réserver — <a href="{% url 'connexion' %}">Se connecter</a></span>
+                    ⚠️ <span>{% trans "Connectez-vous pour réserver" %} — <a href="{% url 'connexion' %}">{% trans "Se connecter" %}</a></span>
                 </div>
                 {% endif %}
             </div>
@@ -295,13 +295,25 @@
     </div>
 </div>
 
+{% trans "Créneaux" as t_creneaux %}{% trans "Chargement…" as t_chargement %}{% trans "Erreur de chargement." as t_erreur %}{% trans "Aucun créneau pour cette date." as t_aucun %}{% trans "Aucun créneau disponible." as t_aucun_dispo %}{% trans "Connectez-vous" as t_connectez %}{% trans "pour réserver." as t_pour_reserver %}{% trans "créneau sélectionné" as t_sel1 %}{% trans "créneaux sélectionnés" as t_seln %}{% trans "€ / heure" as t_par_heure %}
 <script>
+const T = {
+    creneaux: '{{ t_creneaux|escapejs }}', chargement: '{{ t_chargement|escapejs }}',
+    erreur: '{{ t_erreur|escapejs }}', aucun: '{{ t_aucun|escapejs }}', aucunDispo: '{{ t_aucun_dispo|escapejs }}',
+    connectez: '{{ t_connectez|escapejs }}', pourReserver: '{{ t_pour_reserver|escapejs }}',
+    sel1: '{{ t_sel1|escapejs }}', selN: '{{ t_seln|escapejs }}', parHeure: '{{ t_par_heure|escapejs }}',
+};
 const DISPO = {{ dispo_json|safe }};
 const TODAY = '{{ today }}';
 const IS_AUTH = {{ is_auth|yesno:"true,false" }};
-const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin',
-                'Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-const DAYS_HDR = ['Lu','Ma','Me','Je','Ve','Sa','Di'];
+const LANG = '{{ LANGUAGE_CODE|default:"fr" }}';
+// Noms des mois et des jours dans la langue choisie (FR / EN / NL), fournis par le navigateur
+const MONTHS = Array.from({length: 12}, (_, i) => {
+    const n = new Date(2024, i, 1).toLocaleDateString(LANG, {month: 'long'});
+    return n.charAt(0).toUpperCase() + n.slice(1);
+});
+const DAYS_HDR = Array.from({length: 7}, (_, i) =>
+    new Date(2024, 0, 1 + i).toLocaleDateString(LANG, {weekday: 'short'}).replace('.', '').slice(0, 2));
 
 let activeTerrain = null;
 let curYear = 0, curMonth = 0, selDate = null;
@@ -314,7 +326,7 @@ function openModal(id, nom, sport, prix) {
     selDate = null;
 
     document.getElementById('modal-title').textContent = (sport === 'Padel' ? '🎾 ' : '⚽ ') + nom;
-    document.getElementById('modal-prix').textContent = prix + '€ / heure';
+    document.getElementById('modal-prix').textContent = prix + T.parHeure;
     document.getElementById('slot-section').style.display = 'none';
     document.getElementById('slot-grid').innerHTML = '';
 
@@ -391,22 +403,22 @@ function selectDate(dateStr) {
 
     // Format date for display
     const [y, m, d] = dateStr.split('-');
-    title.textContent = `Créneaux — ${d} ${MONTHS[parseInt(m) - 1]} ${y}`;
-    grid.innerHTML = '<div class="slot-loading">Chargement…</div>';
+    title.textContent = `${T.creneaux} — ${d} ${MONTHS[parseInt(m) - 1]} ${y}`;
+    grid.innerHTML = `<div class="slot-loading">${T.chargement}</div>`;
     section.style.display = 'block';
 
     fetch(`/api/creneaux/?terrain=${activeTerrain.id}&date=${dateStr}`)
         .then(r => r.json())
         .then(data => renderSlots(data.slots))
         .catch(() => {
-            grid.innerHTML = '<div class="slot-empty-msg">Erreur de chargement.</div>';
+            grid.innerHTML = `<div class="slot-empty-msg">${T.erreur}</div>`;
         });
 }
 
 function renderSlots(slots) {
     const grid = document.getElementById('slot-grid');
     if (!slots.length) {
-        grid.innerHTML = '<div class="slot-empty-msg">Aucun créneau pour cette date.</div>';
+        grid.innerHTML = `<div class="slot-empty-msg">${T.aucun}</div>`;
         return;
     }
     let html = '';
