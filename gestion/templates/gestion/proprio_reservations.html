@@ -1,0 +1,88 @@
+{% extends 'gestion/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Réservations" %} — {% trans "Espace propriétaire" %} — Sportify{% endblock %}
+
+{% block extra_css %}
+{% include 'gestion/_proprio_css.html' %}
+.filtres { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 1.2rem; }
+.filtres .champ { margin: 0; min-width: 170px; }
+.totaux { display: flex; gap: 1.5rem; font-size: 0.88rem; color: var(--gris); margin-bottom: 1rem; flex-wrap: wrap; }
+.totaux strong { color: var(--vert-nuit); }
+.pagination { display: flex; gap: 0.4rem; justify-content: center; margin-top: 1.2rem; align-items: center; font-size: 0.85rem; }
+{% endblock %}
+
+{% block content %}
+{% trans "Réservations de mes terrains" as titre %}
+{% include 'gestion/_proprio_entete.html' with titre=titre onglet='reservations' %}
+
+<div class="pro-body">
+    <div class="pro-card">
+        <form method="get" class="filtres">
+            <div class="champ">
+                <label for="f-terrain">{% trans "Terrain" %}</label>
+                <select name="terrain" id="f-terrain" class="form-input">
+                    <option value="">{% trans "Tous mes terrains" %}</option>
+                    {% for t in terrains %}<option value="{{ t.pk }}" {% if terrain_id == t.pk|stringformat:"s" %}selected{% endif %}>{{ t.nom }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="champ">
+                <label for="f-periode">{% trans "Période" %}</label>
+                <select name="periode" id="f-periode" class="form-input">
+                    <option value="a_venir" {% if periode == 'a_venir' %}selected{% endif %}>{% trans "À venir" %}</option>
+                    <option value="passees" {% if periode == 'passees' %}selected{% endif %}>{% trans "Passées" %}</option>
+                    <option value="toutes" {% if periode == 'toutes' %}selected{% endif %}>{% trans "Toutes" %}</option>
+                </select>
+            </div>
+            <div class="champ">
+                <label for="f-statut">{% trans "Statut" %}</label>
+                <select name="statut" id="f-statut" class="form-input">
+                    <option value="">{% trans "Tous les statuts" %}</option>
+                    {% for code, libelle in statuts %}<option value="{{ code }}" {% if statut == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">{% trans "Filtrer" %}</button>
+        </form>
+
+        <div class="totaux">
+            <span>{% blocktrans count n=totaux.nb %}<strong>{{ n }}</strong> réservation{% plural %}<strong>{{ n }}</strong> réservations{% endblocktrans %}</span>
+            <span>{% trans "Montant encaissé :" %} <strong>{{ totaux.ca|default:0|floatformat:2 }} €</strong></span>
+        </div>
+
+        {% if page.object_list %}
+        <div style="overflow-x:auto;">
+        <table class="pro-table">
+            <thead><tr>
+                <th>N°</th><th>{% trans "Date" %}</th><th>{% trans "Horaire" %}</th><th>{% trans "Terrain" %}</th>
+                <th>{% trans "Client" %}</th><th>{% trans "Montant" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Réservé le" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for r in page.object_list %}
+            <tr {% if r.statut == 'annulee' %}style="opacity:0.6;"{% endif %}>
+                <td style="color:var(--gris);">#{{ r.id }}</td>
+                <td style="white-space:nowrap;">{{ r.creneau.date|date:"D d/m/Y" }}{% if r.creneau.date == aujourd_hui %} <span class="badge badge-green">{% trans "Aujourd'hui" %}</span>{% endif %}</td>
+                <td style="white-space:nowrap;">{{ r.creneau.heure_debut|time:"H:i" }} → {{ r.creneau.heure_fin|time:"H:i" }}</td>
+                <td>{{ r.creneau.terrain.nom }}</td>
+                <td>{{ r.utilisateur.get_full_name|default:r.utilisateur.username }}</td>
+                <td>{% if r.statut == 'annulee' %}<s>{{ r.montant_total }} €</s>{% else %}<strong>{{ r.montant_total }} €</strong>{% endif %}</td>
+                <td><span class="badge {% if r.statut == 'confirmee' %}badge-green{% elif r.statut == 'annulee' %}badge-red{% elif r.statut == 'terminee' %}badge-blue{% else %}badge-yellow{% endif %}">{{ r.get_statut_display }}</span></td>
+                <td style="white-space:nowrap; color:var(--gris);">{{ r.date_reservation|date:"d/m/Y H:i" }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+
+        {% if page.has_other_pages %}
+        <div class="pagination">
+            {% if page.has_previous %}<a class="btn btn-outline btn-sm" href="?{{ filtres }}&page={{ page.previous_page_number }}">← {% trans "Précédent" %}</a>{% endif %}
+            <span>{% blocktrans with p=page.number t=page.paginator.num_pages %}Page {{ p }} sur {{ t }}{% endblocktrans %}</span>
+            {% if page.has_next %}<a class="btn btn-outline btn-sm" href="?{{ filtres }}&page={{ page.next_page_number }}">{% trans "Suivant" %} →</a>{% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="empty-sm">{% trans "Aucune réservation ne correspond à ces filtres." %}</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

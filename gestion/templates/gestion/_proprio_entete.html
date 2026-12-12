@@ -1,0 +1,18 @@
+{% load i18n %}
+<div class="pro-header">
+    <div class="pro-header-inner">
+        <div class="pro-header-top">
+            <div>
+                <h1>{{ titre }}</h1>
+                <p>{% blocktrans with nom=user.get_full_name|default:user.username %}Espace propriétaire de {{ nom }}{% endblocktrans %}</p>
+            </div>
+            {% if bouton_url %}<a href="{{ bouton_url }}" class="btn btn-gold">{{ bouton_texte }}</a>{% endif %}
+        </div>
+        <nav class="pro-tabs" aria-label="{% trans 'Espace propriétaire' %}">
+            <a href="{% url 'proprio_dashboard' %}" {% if onglet == 'dashboard' %}class="actif"{% endif %}>📊 {% trans "Tableau de bord" %}</a>
+            <a href="{% url 'proprio_terrains' %}" {% if onglet == 'terrains' %}class="actif"{% endif %}>🏟️ {% trans "Mes terrains" %}</a>
+            <a href="{% url 'proprio_reservations' %}" {% if onglet == 'reservations' %}class="actif"{% endif %}>📅 {% trans "Réservations" %}</a>
+            <a href="{% url 'proprio_notifications' %}" {% if onglet == 'notifications' %}class="actif"{% endif %}>🔔 {% trans "Notifications" %}{% if proprio_notifs_non_lues %}<span class="pro-pastille">{{ proprio_notifs_non_lues }}</span>{% endif %}</a>
+        </nav>
+    </div>
+</div>

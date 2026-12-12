@@ -1,0 +1,133 @@
+{% extends 'gestion/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Créneaux" %} {% blocktrans with nom=terrain.nom %}— {{ nom }} — Sportify{% endblocktrans %}{% endblock %}
+
+{% block extra_css %}
+{% include 'gestion/_proprio_css.html' %}
+.grille-creneaux { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; align-items: start; }
+.nav-jour { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+.nav-jour form { display: flex; gap: 0.4rem; }
+.nav-jour .jour-titre { font-weight: 800; color: var(--vert-nuit); font-size: 1.05rem; margin-right: auto; text-transform: capitalize; }
+.resume { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.resume span { font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 99px; }
+.r-libre { background: #e6f6ec; color: #1a5c35; }
+.r-reserve { background: #fff3d6; color: #8a5a00; }
+.r-bloque { background: #eef0ef; color: #4b5563; }
+.creneau-ligne { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0.8rem; border-radius: 10px; margin-bottom: 0.4rem;
+                 border: 1.5px solid #eef2ef; }
+.creneau-ligne.libre { background: #f7fcf9; }
+.creneau-ligne.reserve { background: #fffaf0; border-color: #f7e2b5; }
+.creneau-ligne.bloque { background: #f6f7f6; }
+.creneau-heure { font-weight: 800; color: var(--vert-nuit); width: 110px; font-size: 0.9rem; }
+.creneau-info { flex: 1; font-size: 0.85rem; color: #374151; }
+.creneau-actions { display: flex; gap: 0.35rem; }
+.creneau-actions form { display: inline; }
+.jours-cases ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.jours-cases li label { display: flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; font-weight: 500;
+                        background: #f4f6f4; padding: 0.3rem 0.6rem; border-radius: 7px; cursor: pointer; }
+.deux-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
+@media (max-width: 1000px) { .grille-creneaux { grid-template-columns: 1fr; } }
+{% endblock %}
+
+{% block content %}
+{% trans "Créneaux et disponibilités" as titre %}
+{% include 'gestion/_proprio_entete.html' with titre=titre onglet='terrains' %}
+
+<div class="pro-body">
+    <p style="margin-bottom:1rem;"><a href="{% url 'proprio_terrains' %}" style="color:var(--vert-gazon); font-weight:600; text-decoration:none;">← {% trans "Mes terrains" %}</a>
+       · <strong>{{ terrain.nom }}</strong> · {{ terrain.prix_heure }} €/h
+       {% if not terrain.disponible %}<span class="badge badge-yellow">{% trans "Terrain désactivé" %}</span>{% endif %}</p>
+
+    <div class="grille-creneaux">
+        <div class="pro-card">
+            <div class="nav-jour">
+                <span class="jour-titre">📅 {{ jour|date:"l j F Y" }}</span>
+                <a href="?date={{ veille|date:'Y-m-d' }}" class="btn btn-outline btn-sm">← {% trans "Veille" %}</a>
+                <a href="?date={{ aujourd_hui|date:'Y-m-d' }}" class="btn btn-outline btn-sm">{% trans "Aujourd'hui" %}</a>
+                <a href="?date={{ lendemain|date:'Y-m-d' }}" class="btn btn-outline btn-sm">{% trans "Lendemain" %} →</a>
+                <form method="get">
+                    <input type="date" name="date" value="{{ jour|date:'Y-m-d' }}" class="form-input" style="padding:0.35rem 0.5rem; width:auto;" onchange="this.form.submit()">
+                </form>
+            </div>
+
+            <div class="resume">
+                <span class="r-libre">🟢 {% blocktrans count n=resume.libres %}{{ n }} libre{% plural %}{{ n }} libres{% endblocktrans %}</span>
+                <span class="r-reserve">🟠 {% blocktrans count n=resume.reserves %}{{ n }} réservé{% plural %}{{ n }} réservés{% endblocktrans %}</span>
+                <span class="r-bloque">⚪ {% blocktrans count n=resume.bloques %}{{ n }} bloqué{% plural %}{{ n }} bloqués{% endblocktrans %}</span>
+            </div>
+
+            {% for p in planning %}
+            <div class="creneau-ligne {{ p.etat }}">
+                <div class="creneau-heure">{{ p.creneau.heure_debut|time:"H:i" }} → {{ p.creneau.heure_fin|time:"H:i" }}</div>
+                <div class="creneau-info">
+                    {% if p.etat == 'reserve' %}
+                        👤 <strong>{{ p.reservation.utilisateur.get_full_name|default:p.reservation.utilisateur.username }}</strong>
+                        · {{ p.reservation.montant_total }} €
+                        {% if p.reservation.statut == 'terminee' %}<span class="badge badge-blue">{% trans "Terminée" %}</span>{% endif %}
+                    {% elif p.etat == 'libre' %}
+                        {% trans "Disponible à la réservation" %}
+                    {% else %}
+                        {% trans "Bloqué (non réservable)" %}
+                    {% endif %}
+                </div>
+                <div class="creneau-actions">
+                    {% if p.etat == 'libre' %}
+                    <form method="post" action="{% url 'proprio_creneau_action' p.creneau.pk %}">{% csrf_token %}
+                        <button name="action" value="bloquer" class="btn btn-outline btn-sm" title="{% trans 'Bloquer ce créneau' %}">⛔ {% trans "Bloquer" %}</button>
+                    </form>
+                    {% elif p.etat == 'bloque' %}
+                    <form method="post" action="{% url 'proprio_creneau_action' p.creneau.pk %}">{% csrf_token %}
+                        <button name="action" value="debloquer" class="btn btn-outline btn-sm">✅ {% trans "Rouvrir" %}</button>
+                    </form>
+                    {% endif %}
+                    {% if p.supprimable %}
+                    <form method="post" action="{% url 'proprio_creneau_action' p.creneau.pk %}"
+                          onsubmit="return confirm('{% trans "Supprimer ce créneau ?" as q %}{{ q|escapejs }}');">{% csrf_token %}
+                        <button name="action" value="supprimer" class="btn btn-outline btn-sm" style="color:#c53030;" title="{% trans 'Supprimer' %}">🗑️</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-sm">{% trans "Aucun créneau ce jour-là. Utilisez le formulaire « Définir les créneaux » pour en créer." %}</div>
+            {% endfor %}
+        </div>
+
+        <div class="pro-card">
+            <h2>➕ {% trans "Définir les créneaux" %}</h2>
+            <p style="font-size:0.84rem; color:var(--gris); margin-bottom:1rem;">
+                {% trans "Créez des créneaux d'une heure sur une période. Les créneaux qui existent déjà ne sont pas modifiés." %}
+            </p>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+                <div class="deux-col">
+                    <div class="champ">
+                        <label for="{{ form.date_debut.id_for_label }}">{{ form.date_debut.label }}</label>{{ form.date_debut }}
+                        {% for e in form.date_debut.errors %}<div class="erreur">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="champ">
+                        <label for="{{ form.date_fin.id_for_label }}">{{ form.date_fin.label }}</label>{{ form.date_fin }}
+                        {% for e in form.date_fin.errors %}<div class="erreur">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="champ">
+                        <label for="{{ form.heure_ouverture.id_for_label }}">{{ form.heure_ouverture.label }}</label>{{ form.heure_ouverture }}
+                    </div>
+                    <div class="champ">
+                        <label for="{{ form.heure_fermeture.id_for_label }}">{{ form.heure_fermeture.label }}</label>{{ form.heure_fermeture }}
+                        {% for e in form.heure_fermeture.errors %}<div class="erreur">{{ e }}</div>{% endfor %}
+                    </div>
+                </div>
+                <div class="champ" style="margin-top:-0.4rem;"><div class="aide">{{ form.heure_fermeture.help_text }}</div></div>
+                <div class="champ jours-cases">
+                    <label>{{ form.jours.label }}</label>
+                    {{ form.jours }}
+                    {% for e in form.jours.errors %}<div class="erreur">{{ e }}</div>{% endfor %}
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">🗓️ {% trans "Créer les créneaux" %}</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'gestion/base.html' %}
+{% load i18n traduction %}
+
+{% block title %}{% trans "Notifications" %} — Sportify{% endblock %}
+
+{% block extra_css %}
+{% include 'gestion/_proprio_css.html' %}
+.notif { display: flex; gap: 0.9rem; padding: 0.9rem 0.6rem; border-bottom: 1px solid #f2f2f2; border-radius: 8px; }
+.notif:last-child { border-bottom: none; }
+.notif.non-lue { background: #f3faf6; }
+.notif-icone { width: 38px; height: 38px; border-radius: 50%; background: #e6f6ec; display: flex; align-items: center;
+               justify-content: center; flex-shrink: 0; }
+.notif-titre { font-weight: 700; color: var(--vert-nuit); font-size: 0.92rem; }
+.notif-msg { font-size: 0.86rem; color: #374151; margin-top: 2px; }
+.notif-date { font-size: 0.76rem; color: var(--gris); margin-top: 3px; }
+.pagination { display: flex; gap: 0.4rem; justify-content: center; margin-top: 1.2rem; align-items: center; font-size: 0.85rem; }
+{% endblock %}
+
+{% block content %}
+{% trans "Notifications" as titre %}
+{% include 'gestion/_proprio_entete.html' with titre=titre onglet='notifications' %}
+
+<div class="pro-body" style="max-width:900px;">
+    <div class="pro-card">
+        <h2>🔔 {% trans "Activité de mes terrains" %}
+            {% if proprio_notifs_non_lues %}
+            <form method="post" style="display:inline;">{% csrf_token %}
+                <button type="submit" class="btn btn-outline btn-sm">✓ {% trans "Tout marquer comme lu" %}</button>
+            </form>
+            {% endif %}
+        </h2>
+        {% for n in page.object_list %}
+        <div class="notif {% if not n.lu %}non-lue{% endif %}">
+            <div class="notif-icone">{% if n.type_notification == 'reservation' %}📅{% elif n.type_notification == 'paiement' %}💶{% elif n.type_notification == 'rappel' %}⏰{% else %}⭐{% endif %}</div>
+            <div>
+                <div class="notif-titre">{{ n.titre|traduire }}{% if not n.lu %} <span class="badge badge-green">{% trans "Nouveau" %}</span>{% endif %}</div>
+                <div class="notif-msg">{{ n.message|traduire }}</div>
+                <div class="notif-date">{{ n.date_envoi|date:"d/m/Y H:i" }}</div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-sm">{% trans "Aucune notification pour l'instant." %}</div>
+        {% endfor %}
+
+        {% if page.has_other_pages %}
+        <div class="pagination">
+            {% if page.has_previous %}<a class="btn btn-outline btn-sm" href="?page={{ page.previous_page_number }}">← {% trans "Précédent" %}</a>{% endif %}
+            <span>{% blocktrans with p=page.number t=page.paginator.num_pages %}Page {{ p }} sur {{ t }}{% endblocktrans %}</span>
+            {% if page.has_next %}<a class="btn btn-outline btn-sm" href="?page={{ page.next_page_number }}">{% trans "Suivant" %} →</a>{% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

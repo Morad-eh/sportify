@@ -1,0 +1,73 @@
+{% extends 'gestion/base.html' %}
+{% load i18n %}
+
+{% block title %}{% if terrain %}{% trans "Modifier le terrain" %}{% else %}{% trans "Ajouter un terrain" %}{% endif %} — Sportify{% endblock %}
+
+{% block extra_css %}
+{% include 'gestion/_proprio_css.html' %}
+.form-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+.form-grille .plein { grid-column: 1 / -1; }
+.case { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 0.9rem; color: var(--vert-nuit); }
+.case input { width: 18px; height: 18px; accent-color: var(--vert-gazon); }
+.photo-actuelle { width: 100%; max-height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 0.5rem; }
+@media (max-width: 700px) { .form-grille { grid-template-columns: 1fr; } }
+{% endblock %}
+
+{% block content %}
+{% if terrain %}{% trans "Modifier le terrain" as titre %}{% else %}{% trans "Ajouter un terrain" as titre %}{% endif %}
+{% include 'gestion/_proprio_entete.html' with titre=titre onglet='terrains' %}
+
+<div class="pro-body" style="max-width:820px;">
+    <div class="pro-card">
+        <h2>{% if terrain %}✏️ {{ terrain.nom }}{% else %}🏟️ {% trans "Nouveau terrain" %}{% endif %}</h2>
+
+        {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <div class="form-grille">
+                <div class="champ plein">
+                    <label for="{{ form.nom.id_for_label }}">{{ form.nom.label }}</label>
+                    {{ form.nom }}
+                    <div class="aide">{% trans "Exemple : Royal Foot Indoor — Football 3" %}</div>
+                    {% for e in form.nom.errors %}<div class="erreur">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="champ">
+                    <label for="{{ form.localisation.id_for_label }}">{{ form.localisation.label }}</label>
+                    {{ form.localisation }}
+                    {% for e in form.localisation.errors %}<div class="erreur">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="champ">
+                    <label for="{{ form.prix_heure.id_for_label }}">{{ form.prix_heure.label }}</label>
+                    {{ form.prix_heure }}
+                    <div class="aide">{% trans "Le nouveau tarif s'applique aux prochaines réservations uniquement." %}</div>
+                    {% for e in form.prix_heure.errors %}<div class="erreur">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="champ plein">
+                    <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                    {{ form.description }}
+                    <div class="aide">{% trans "Écrivez en français : la description est traduite automatiquement en anglais et en néerlandais." %}</div>
+                    {% for e in form.description.errors %}<div class="erreur">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="champ plein">
+                    <label for="{{ form.photo.id_for_label }}">{{ form.photo.label }}</label>
+                    {% if terrain and terrain.photo %}<img src="{{ terrain.photo.url }}" alt="{{ terrain.nom }}" class="photo-actuelle">{% endif %}
+                    <input type="file" name="photo" id="{{ form.photo.id_for_label }}" accept="image/*" class="form-input">
+                    {% if terrain and terrain.photo %}
+                    <label class="case" style="font-weight:500; margin-top:0.4rem;"><input type="checkbox" name="photo-clear"> {% trans "Supprimer la photo actuelle" %}</label>
+                    {% endif %}
+                    <div class="aide">{% trans "JPG, PNG ou WebP, 5 Mo maximum. Sans photo, l'image par défaut du complexe est utilisée." %}</div>
+                    {% for e in form.photo.errors %}<div class="erreur">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="champ plein">
+                    <label class="case">{{ form.disponible }} {{ form.disponible.label }}</label>
+                </div>
+            </div>
+            <div style="display:flex; gap:0.7rem; margin-top:0.5rem;">
+                <button type="submit" class="btn btn-primary">💾 {% trans "Enregistrer" %}</button>
+                <a href="{% url 'proprio_terrains' %}" class="btn btn-outline">{% trans "Annuler" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

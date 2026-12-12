@@ -1,0 +1,249 @@
+{% extends 'gestion/base.html' %}
+{% load i18n traduction %}
+
+{% block title %}{% trans "Espace propriétaire" %} — Sportify{% endblock %}
+
+{% block extra_css %}
+{% include 'gestion/_proprio_css.html' %}
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.stat-card {
+    background: var(--blanc); border-radius: 14px; padding: 1.3rem 1.4rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 0.25rem;
+}
+.stat-card.highlight { background: var(--vert-gazon); }
+.stat-card.highlight .stat-value, .stat-card.highlight .stat-label, .stat-card.highlight .stat-sub { color: #fff; }
+.stat-icon { font-size: 1.5rem; }
+.stat-value { font-size: 1.9rem; font-weight: 800; color: var(--vert-nuit); line-height: 1.1; }
+.stat-label { font-size: 0.82rem; color: var(--gris); font-weight: 500; }
+.stat-sub { font-size: 0.76rem; color: var(--gris); }
+.hausse { color: #1a7f43; font-weight: 700; }
+.baisse { color: #c53030; font-weight: 700; }
+.stat-card.highlight .hausse, .stat-card.highlight .baisse { color: #fff; }
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.mini { background: #fff; border-radius: 12px; padding: 0.9rem 1.1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        display: flex; align-items: center; gap: 0.8rem; }
+.mini b { font-size: 1.25rem; color: var(--vert-nuit); }
+.mini span { font-size: 0.8rem; color: var(--gris); display: block; }
+.grille-2 { display: grid; grid-template-columns: 1fr 360px; gap: 1.5rem; margin-bottom: 1.5rem; }
+.grille-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.col { display: flex; flex-direction: column; gap: 1.5rem; }
+.bar-chart { display: flex; align-items: flex-end; gap: 0.45rem; height: 150px; }
+.bar-item { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; min-width: 0; }
+.bar-val { font-size: 0.66rem; color: var(--gris); margin-bottom: 2px; white-space: nowrap; }
+.bar-wrap { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.bar { width: 100%; background: var(--vert-gazon); border-radius: 4px 4px 0 0; min-height: 3px; }
+.bar.en-cours { background: var(--or); }
+.bar-label { font-size: 0.7rem; color: var(--gris); margin-top: 0.3rem; text-transform: capitalize; white-space: nowrap; }
+.etoiles { color: var(--or); letter-spacing: 1px; }
+.avis-item, .notif-item { padding: 0.65rem 0; border-bottom: 1px solid #f2f2f2; font-size: 0.86rem; }
+.avis-item:last-child, .notif-item:last-child { border-bottom: none; }
+.avis-meta, .notif-date { font-size: 0.76rem; color: var(--gris); margin-top: 2px; }
+.badge-gris { background: #eef0ef; color: #4b5563; }
+.statut-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+@media (max-width: 1100px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .grille-2, .grille-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) { .mini-stats { grid-template-columns: 1fr; } }
+{% endblock %}
+
+{% block content %}
+{% trans "Tableau de bord" as titre %}{% url 'proprio_terrain_ajouter' as url_ajout %}{% trans "+ Ajouter un terrain" as texte_ajout %}
+{% include 'gestion/_proprio_entete.html' with titre=titre onglet='dashboard' bouton_url=url_ajout bouton_texte=texte_ajout %}
+
+<div class="pro-body">
+
+    {% if not terrains %}
+    <div class="pro-card" style="text-align:center; padding:3rem;">
+        <div style="font-size:2.5rem;">🏟️</div>
+        <h2 style="border:none; justify-content:center;">{% trans "Vous n'avez encore aucun terrain" %}</h2>
+        <p style="color:var(--gris); margin-bottom:1.2rem;">{% trans "Ajoutez votre premier terrain pour commencer à recevoir des réservations." %}</p>
+        <a href="{% url 'proprio_terrain_ajouter' %}" class="btn btn-primary">{% trans "Ajouter un terrain" %}</a>
+    </div>
+    {% else %}
+
+    <div class="stats-grid">
+        <div class="stat-card highlight">
+            <div class="stat-icon">💶</div>
+            <div class="stat-value">{{ ca_mois|floatformat:0 }} €</div>
+            <div class="stat-label">{% trans "Chiffre d'affaires du mois" %}</div>
+            <div class="stat-sub">{% blocktrans with net=releve.net|floatformat:2 %}dont {{ net }} € reversés après commission{% endblocktrans %}</div>
+            {% if evolution is not None %}
+            <div class="stat-sub">
+                {% if evolution >= 0 %}<span class="hausse">▲ +{{ evolution }} %</span>{% else %}<span class="baisse">▼ {{ evolution }} %</span>{% endif %}
+                {% trans "par rapport au mois dernier" %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-value">{{ resa_a_venir }}</div>
+            <div class="stat-label">{% trans "Réservations à venir" %}</div>
+            <div class="stat-sub">{% blocktrans count n=resa_aujourd_hui %}dont {{ n }} aujourd'hui{% plural %}dont {{ n }} aujourd'hui{% endblocktrans %}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value">{{ taux_occupation }} %</div>
+            <div class="stat-label">{% trans "Occupation des 7 prochains jours" %}</div>
+            <div class="stat-sub">{% blocktrans with r=reserves_7j t=total_7j %}{{ r }} créneaux réservés sur {{ t }}{% endblocktrans %}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-value">{% if note_moyenne %}{{ note_moyenne|floatformat:1 }}<small style="font-size:1rem; color:var(--gris);">/5</small>{% else %}—{% endif %}</div>
+            <div class="stat-label">{% trans "Note moyenne" %}</div>
+            <div class="stat-sub">{% blocktrans count n=nb_avis %}{{ n }} avis publié{% plural %}{{ n }} avis publiés{% endblocktrans %}</div>
+        </div>
+    </div>
+
+    <div class="mini-stats">
+        <div class="mini"><div style="font-size:1.4rem;">🏟️</div><div><b>{{ terrains|length }}</b><span>{% trans "terrains gérés" %}</span></div></div>
+        <div class="mini"><div style="font-size:1.4rem;">👥</div><div><b>{{ clients_mois }}</b><span>{% trans "clients différents ce mois-ci" %}</span></div></div>
+        <div class="mini"><div style="font-size:1.4rem;">↩️</div><div><b>{{ taux_annulation }} %</b><span>{% blocktrans count n=nb_annulees_mois %}taux d'annulation ce mois ({{ n }} annulation){% plural %}taux d'annulation ce mois ({{ n }} annulations){% endblocktrans %}</span></div></div>
+    </div>
+
+    <div class="pro-card" style="margin-bottom:1.5rem;">
+        <h2>🧾 {% trans "Relevé du mois" %}</h2>
+        <table class="pro-table">
+            <tbody>
+            <tr><td>{% trans "Montant brut encaissé par Sportify" %}</td><td style="text-align:right;"><strong>{{ releve.brut|floatformat:2 }} €</strong></td></tr>
+            <tr><td>{% blocktrans with taux=releve.taux_commission|floatformat:"-2" %}Commission Sportify ({{ taux }} %){% endblocktrans %}</td><td style="text-align:right; color:#b91c1c;">− {{ releve.commission|floatformat:2 }} €</td></tr>
+            <tr><td><strong>{% trans "Net reversé" %}</strong></td><td style="text-align:right;"><strong>{{ releve.net|floatformat:2 }} €</strong></td></tr>
+            <tr><td>{% trans "Abonnement mensuel Sportify" %}</td><td style="text-align:right; color:#b91c1c;">− {{ releve.abonnement|floatformat:2 }} €</td></tr>
+            <tr><td><strong>{% trans "Net après abonnement" %}</strong></td><td style="text-align:right;"><strong style="color:var(--vert-gazon);">{{ releve.net_apres_abonnement|floatformat:2 }} €</strong></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grille-2">
+        <div class="pro-card">
+            <h2>📅 {% trans "Prochaines réservations" %} <a href="{% url 'proprio_reservations' %}">{% trans "Tout voir →" %}</a></h2>
+            {% if prochaines %}
+            <div style="overflow-x:auto;">
+            <table class="pro-table">
+                <thead><tr>
+                    <th>{% trans "Date" %}</th><th>{% trans "Horaire" %}</th><th>{% trans "Terrain" %}</th>
+                    <th>{% trans "Client" %}</th><th>{% trans "Montant" %}</th>
+                </tr></thead>
+                <tbody>
+                {% for r in prochaines %}
+                <tr>
+                    <td style="white-space:nowrap;">{{ r.creneau.date|date:"D d/m" }}{% if r.creneau.date == aujourd_hui %} <span class="badge badge-green">{% trans "Aujourd'hui" %}</span>{% endif %}</td>
+                    <td style="white-space:nowrap;">{{ r.creneau.heure_debut|time:"H:i" }} → {{ r.creneau.heure_fin|time:"H:i" }}</td>
+                    <td>{{ r.creneau.terrain.nom }}</td>
+                    <td>{{ r.utilisateur.get_full_name|default:r.utilisateur.username }}</td>
+                    <td><strong>{{ r.montant_total }} €</strong></td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+            {% else %}
+            <div class="empty-sm">{% trans "Aucune réservation à venir." %}</div>
+            {% endif %}
+        </div>
+
+        <div class="col">
+            <div class="pro-card">
+                <h2>🔔 {% trans "Notifications" %} <a href="{% url 'proprio_notifications' %}">{% trans "Tout voir →" %}</a></h2>
+                {% for n in notifications %}
+                <div class="notif-item">
+                    <strong>{{ n.titre|traduire }}</strong>
+                    <div style="color:#374151; margin-top:2px;">{{ n.message|traduire|truncatechars:120 }}</div>
+                    <div class="notif-date">{{ n.date_envoi|timesince }}</div>
+                </div>
+                {% empty %}
+                <div class="empty-sm">{% trans "Aucune nouvelle notification." %}</div>
+                {% endfor %}
+            </div>
+            <div class="pro-card">
+                <h2>⏰ {% trans "Heures de pointe (90 jours)" %}</h2>
+                {% for h in heures_pointe %}
+                <div style="display:flex; align-items:center; gap:0.6rem; font-size:0.8rem; margin-bottom:0.25rem;">
+                    <span style="width:42px; font-weight:600; color:var(--vert-nuit);">{{ h.heure|time:"H" }}h</span>
+                    <div class="progress-track" style="flex:1; height:7px; margin:0;"><div class="progress-fill" style="width:{{ h.pct }}%;{% if h.pct == 100 %} background:var(--or);{% endif %}"></div></div>
+                    <span style="width:34px; text-align:right; color:var(--gris);">{{ h.nb }}</span>
+                </div>
+                {% empty %}
+                <div class="empty-sm">{% trans "Aucune donnée." %}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="grille-3">
+        <div class="pro-card">
+            <h2>📊 {% trans "Revenus des 6 derniers mois" %}</h2>
+            <div class="bar-chart">
+                {% for m in revenus_mois %}
+                <div class="bar-item">
+                    <div class="bar-val">{{ m.total|floatformat:0 }} €</div>
+                    <div class="bar-wrap"><div class="bar {% if m.en_cours %}en-cours{% endif %}" style="height:{{ m.pct }}%"></div></div>
+                    <div class="bar-label">{{ m.mois|date:"M" }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            <p style="font-size:0.75rem; color:var(--gris); margin-top:0.6rem;">{% trans "En orange : mois en cours (réservations déjà payées incluses)." %}</p>
+        </div>
+        <div class="pro-card">
+            <h2>💶 {% trans "Revenus des 14 derniers jours" %}</h2>
+            <div class="bar-chart">
+                {% for j in revenus_14j %}
+                <div class="bar-item" title="{{ j.date|date:'l d/m' }} : {{ j.total|floatformat:0 }} €">
+                    <div class="bar-wrap"><div class="bar {% if forloop.last %}en-cours{% endif %}" style="height:{{ j.pct }}%"></div></div>
+                    <div class="bar-label">{{ j.date|date:"d" }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            <p style="font-size:0.75rem; color:var(--gris); margin-top:0.6rem;">{% trans "Survolez une barre pour voir le montant du jour." %}</p>
+        </div>
+        <div class="pro-card">
+            <h2>⭐ {% trans "Derniers avis" %}</h2>
+            {% for a in derniers_avis %}
+            <div class="avis-item">
+                <span class="etoiles">{% for i in "12345" %}{% if forloop.counter <= a.note %}★{% else %}☆{% endif %}{% endfor %}</span>
+                {% if a.statut == 'en_attente' %}<span class="badge badge-yellow">{% trans "En attente" %}</span>{% elif a.statut == 'refuse' %}<span class="badge badge-red">{% trans "Refusé" %}</span>{% endif %}
+                {% if a.commentaire %}<div style="color:#374151; margin-top:3px;">« {{ a.commentaire|traduire|truncatechars:110 }} »</div>{% endif %}
+                <div class="avis-meta">{{ a.utilisateur.get_full_name|default:a.utilisateur.username }} · {{ a.terrain.nom }} · {{ a.date_avis|date:"d/m/Y" }}</div>
+            </div>
+            {% empty %}
+            <div class="empty-sm">{% trans "Aucun avis pour l'instant." %}</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="pro-card">
+        <h2>🏟️ {% trans "Performance de mes terrains (ce mois-ci)" %} <a href="{% url 'proprio_terrains' %}">{% trans "Gérer →" %}</a></h2>
+        <div style="overflow-x:auto;">
+        <table class="pro-table">
+            <thead><tr>
+                <th>{% trans "Terrain" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Tarif" %}</th>
+                <th>{% trans "Réservations" %}</th><th>{% trans "À venir" %}</th><th>{% trans "Note" %}</th>
+                <th style="min-width:180px;">{% trans "Chiffre d'affaires" %}</th><th></th>
+            </tr></thead>
+            <tbody>
+            {% for l in lignes_terrains %}
+            <tr>
+                <td><strong>{{ l.terrain.nom }}</strong><div style="font-size:0.76rem; color:var(--gris);">📍 {{ l.terrain.localisation|commune }}</div></td>
+                <td>{% if l.terrain.disponible %}<span class="badge badge-green">{% trans "Actif" %}</span>{% else %}<span class="badge badge-gris">{% trans "Désactivé" %}</span>{% endif %}</td>
+                <td>{{ l.terrain.prix_heure }} €/h</td>
+                <td>{{ l.resa_mois }}</td>
+                <td>{{ l.a_venir }}</td>
+                <td>{% if l.note %}<span class="etoiles">★</span> {{ l.note|floatformat:1 }}{% else %}—{% endif %}</td>
+                <td>
+                    <strong>{{ l.ca_mois|floatformat:0 }} €</strong>
+                    <div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:{{ l.pct }}%"></div></div>
+                </td>
+                <td style="white-space:nowrap;">
+                    <a href="{% url 'proprio_creneaux' l.terrain.pk %}" class="btn btn-outline btn-sm">🗓️ {% trans "Créneaux" %}</a>
+                    <a href="{% url 'proprio_terrain_modifier' l.terrain.pk %}" class="btn btn-outline btn-sm">✏️</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    {% endif %}
+</div>
+{% endblock %}

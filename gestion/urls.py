@@ -1,7 +1,19 @@
 from django.urls import path
-from . import views
+from . import views, views_proprio
 
 urlpatterns = [
+    # Espace propriétaire de terrain
+    path('proprietaire/', views_proprio.proprio_dashboard, name='proprio_dashboard'),
+    path('proprietaire/terrains/', views_proprio.proprio_terrains, name='proprio_terrains'),
+    path('proprietaire/terrains/ajouter/', views_proprio.proprio_terrain_ajouter, name='proprio_terrain_ajouter'),
+    path('proprietaire/terrains/<int:pk>/modifier/', views_proprio.proprio_terrain_modifier, name='proprio_terrain_modifier'),
+    path('proprietaire/terrains/<int:pk>/activer-desactiver/', views_proprio.proprio_terrain_basculer, name='proprio_terrain_basculer'),
+    path('proprietaire/terrains/<int:pk>/supprimer/', views_proprio.proprio_terrain_supprimer, name='proprio_terrain_supprimer'),
+    path('proprietaire/terrains/<int:pk>/creneaux/', views_proprio.proprio_creneaux, name='proprio_creneaux'),
+    path('proprietaire/creneaux/<int:creneau_id>/action/', views_proprio.proprio_creneau_action, name='proprio_creneau_action'),
+    path('proprietaire/reservations/', views_proprio.proprio_reservations, name='proprio_reservations'),
+    path('proprietaire/notifications/', views_proprio.proprio_notifications, name='proprio_notifications'),
+
     path('', views.home, name='home'),
     path('terrains/', views.liste_terrains, name='terrains'),
     path('terrains/<int:pk>/', views.detail_terrain, name='terrain_detail'),

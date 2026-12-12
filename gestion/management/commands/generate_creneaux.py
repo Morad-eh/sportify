@@ -3,14 +3,12 @@ from django.utils import timezone
 from datetime import timedelta, time
 from gestion.models import Terrain, Creneau
 
-SLOTS = [
-    (12, 13), (13, 14), (14, 15), (15, 16), (16, 17), (17, 18),
-    (18, 19), (19, 20), (20, 21), (21, 22), (22, 23), (23, 0), (0, 1),
-]
+# De 9h à 2h du matin (les créneaux 00h et 01h sont affichés à la fin de la journée)
+SLOTS = [(h, (h + 1) % 24) for h in list(range(9, 24)) + [0, 1]]
 
 
 class Command(BaseCommand):
-    help = 'Génère les créneaux 12h-01h pour tous les terrains (30 jours par défaut)'
+    help = 'Génère les créneaux 9h-02h pour tous les terrains (30 jours par défaut)'
 
     def add_arguments(self, parser):
         parser.add_argument('--days', type=int, default=30)
