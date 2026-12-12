@@ -176,3 +176,6 @@ marimo/_lsp/
 __marimo__/
 # Streamlit
 .streamlit/secrets.toml
+
+# Photos uploadees par les proprietaires
+media/
