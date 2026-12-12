@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
-{% load i18n %}
+{% load i18n traduction %}
 
-{% block title %}Confirmer la réservation — Sportify{% endblock %}
+{% block title %}{% trans "Confirmer la réservation — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .confirm-page {
@@ -110,7 +110,7 @@
             </div>
             <div class="recap-item">
                 <span class="label">{% trans "Localisation" %}</span>
-                <span class="value">{{ creneau.terrain.localisation }}</span>
+                <span class="value">{{ creneau.terrain.localisation|commune }}</span>
             </div>
             <div class="recap-item">
                 <span class="label">{% trans "Date" %}</span>

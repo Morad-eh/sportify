@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
 {% load i18n %}
 
-{% block title %}Modifier la réservation — Sportify{% endblock %}
+{% block title %}{% trans "Modifier la réservation — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .modifier-page { max-width: 680px; margin: 2.5rem auto; padding: 0 1.5rem; }
@@ -111,7 +111,7 @@
         <div class="modal-head">
             <div class="modal-head-info">
                 <h2>{% if "Padel" in terrain.nom %}🎾{% else %}⚽{% endif %} {{ terrain.nom }}</h2>
-                <div class="modal-head-sub">Choisissez une nouvelle date</div>
+                <div class="modal-head-sub">{% trans "Choisissez une nouvelle date" %}</div>
             </div>
             <button class="modal-close" onclick="closeModal()">✕</button>
         </div>
@@ -123,8 +123,8 @@
             </div>
             <div id="cal-body"></div>
             <div class="cal-legend">
-                <span><span class="leg-dot leg-green"></span>Disponible</span>
-                <span><span class="leg-dot leg-gray"></span>Complet</span>
+                <span><span class="leg-dot leg-green"></span>{% trans "Disponible" %}</span>
+                <span><span class="leg-dot leg-gray"></span>{% trans "Complet" %}</span>
             </div>
             <div class="slot-section" id="slot-section" style="display:none;">
                 <div class="slot-section-title" id="slot-section-title"></div>
@@ -134,13 +134,26 @@
     </div>
 </div>
 
+{% trans "Créneaux" as t_creneaux %}{% trans "Chargement…" as t_chargement %}{% trans "Erreur de chargement." as t_erreur %}{% trans "Aucun créneau pour cette date." as t_aucun %}{% trans "Aucun créneau disponible." as t_aucun_dispo %}{% trans "Connectez-vous" as t_connectez %}{% trans "pour réserver." as t_pour_reserver %}{% trans "créneau sélectionné" as t_sel1 %}{% trans "créneaux sélectionnés" as t_seln %}
 <script>
+const T = {
+    creneaux: '{{ t_creneaux|escapejs }}', chargement: '{{ t_chargement|escapejs }}',
+    erreur: '{{ t_erreur|escapejs }}', aucun: '{{ t_aucun|escapejs }}', aucunDispo: '{{ t_aucun_dispo|escapejs }}',
+    connectez: '{{ t_connectez|escapejs }}', pourReserver: '{{ t_pour_reserver|escapejs }}',
+    sel1: '{{ t_sel1|escapejs }}', selN: '{{ t_seln|escapejs }}',
+};
 const DISPO = {{ dispo_json|safe }};
 const TODAY = '{{ today }}';
 const TERRAIN_ID = {{ terrain.id }};
 const EXCLUDE_ID = {{ exclude_id }};
-const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-const DAYS_HDR = ['Lu','Ma','Me','Je','Ve','Sa','Di'];
+const LANG = '{{ LANGUAGE_CODE|default:"fr" }}';
+// Noms des mois et des jours dans la langue choisie (FR / EN / NL), fournis par le navigateur
+const MONTHS = Array.from({length: 12}, (_, i) => {
+    const n = new Date(2024, i, 1).toLocaleDateString(LANG, {month: 'long'});
+    return n.charAt(0).toUpperCase() + n.slice(1);
+});
+const DAYS_HDR = Array.from({length: 7}, (_, i) =>
+    new Date(2024, 0, 1 + i).toLocaleDateString(LANG, {weekday: 'short'}).replace('.', '').slice(0, 2));
 
 let curYear = 0, curMonth = 0, selDate = null, selSlotId = null;
 
@@ -198,16 +211,16 @@ function selectDate(dateStr) {
     selDate = dateStr;
     renderCal(curYear, curMonth);
     const [y, m, d] = dateStr.split('-');
-    document.getElementById('slot-section-title').textContent = `Créneaux — ${d} ${MONTHS[parseInt(m)-1]} ${y}`;
-    document.getElementById('slot-grid').innerHTML = '<div class="slot-loading">Chargement…</div>';
+    document.getElementById('slot-section-title').textContent = `${T.creneaux} — ${d} ${MONTHS[parseInt(m)-1]} ${y}`;
+    document.getElementById('slot-grid').innerHTML = `<div class="slot-loading">${T.chargement}</div>`;
     document.getElementById('slot-section').style.display = 'block';
     fetch(`/api/creneaux/?terrain=${TERRAIN_ID}&date=${dateStr}&exclude=${EXCLUDE_ID}&only=1`)
         .then(r => r.json()).then(data => renderSlots(data.slots, dateStr))
-        .catch(() => { document.getElementById('slot-grid').innerHTML = '<div class="slot-empty-msg">Erreur.</div>'; });
+        .catch(() => { document.getElementById('slot-grid').innerHTML = `<div class="slot-empty-msg">${T.erreur}</div>`; });
 }
 
 function renderSlots(slots, dateStr) {
-    if (!slots.length) { document.getElementById('slot-grid').innerHTML = '<div class="slot-empty-msg">Aucun créneau disponible.</div>'; return; }
+    if (!slots.length) { document.getElementById('slot-grid').innerHTML = `<div class="slot-empty-msg">${T.aucunDispo}</div>`; return; }
     const [y, m, d] = dateStr.split('-');
     let html = '';
     slots.forEach(s => {

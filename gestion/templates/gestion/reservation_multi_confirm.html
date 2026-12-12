@@ -1,7 +1,7 @@
 {% extends 'gestion/base.html' %}
-{% load i18n %}
+{% load i18n traduction %}
 
-{% block title %}Confirmer la réservation — Sportify{% endblock %}
+{% block title %}{% trans "Confirmer la réservation — Sportify" %}{% endblock %}
 
 {% block extra_css %}
 .confirm-page {
@@ -69,27 +69,27 @@
     <div class="confirm-card">
         <div class="confirm-header">
             <div class="confirm-icon">📋</div>
-            <h1>Confirmer la réservation</h1>
-            <p>{{ creneaux|length }} créneau{{ creneaux|length|pluralize:"x" }} sélectionné{{ creneaux|length|pluralize:"s" }}</p>
+            <h1>{% trans "Confirmer la réservation" %}</h1>
+            <p>{% blocktrans count n=creneaux|length %}{{ n }} créneau sélectionné{% plural %}{{ n }} créneaux sélectionnés{% endblocktrans %}</p>
         </div>
 
         <div class="confirm-body">
-            <p class="recap-title">Récapitulatif</p>
+            <p class="recap-title">{% trans "Récapitulatif" %}</p>
 
             <div class="recap-item">
-                <span class="label">Terrain</span>
+                <span class="label">{% trans "Terrain" %}</span>
                 <span class="value">{{ creneaux.0.terrain.nom }}</span>
             </div>
             <div class="recap-item">
-                <span class="label">Localisation</span>
-                <span class="value">{{ creneaux.0.terrain.localisation }}</span>
+                <span class="label">{% trans "Localisation" %}</span>
+                <span class="value">{{ creneaux.0.terrain.localisation|commune }}</span>
             </div>
             <div class="recap-item">
-                <span class="label">Date</span>
+                <span class="label">{% trans "Date" %}</span>
                 <span class="value">{{ creneaux.0.date|date:"l j F Y" }}</span>
             </div>
             <div class="recap-item">
-                <span class="label">Créneaux réservés</span>
+                <span class="label">{% trans "Créneaux réservés" %}</span>
                 <span class="value">{{ creneaux.0.heure_debut|time:"H:i" }} → {{ creneaux|last|truncatechars:0 }}{{ creneaux|last }}{% with last=creneaux|last %}{{ last.heure_fin|time:"H:i" }}{% endwith %}</span>
             </div>
             <div class="creneaux-list">
@@ -101,23 +101,22 @@
                 {% endfor %}
             </div>
             <div class="recap-item">
-                <span class="label">Réservé par</span>
+                <span class="label">{% trans "Réservé par" %}</span>
                 <span class="value">{{ user.get_full_name|default:user.username }}</span>
             </div>
 
             <div class="price-total">
-                <span class="label">Total à payer</span>
+                <span class="label">{% trans "Total à payer" %}</span>
                 <span class="amount">{{ montant_total }}€</span>
             </div>
 
             <div class="confirm-actions">
-                <a href="{% url 'terrain_detail' creneaux.0.terrain.pk %}" class="btn btn-outline-cancel">Annuler</a>
+                <a href="{% url 'terrain_detail' creneaux.0.terrain.pk %}" class="btn btn-outline-cancel">{% trans "Annuler" %}</a>
                 <form method="post" action="{% url 'creer_paiement_multi' %}" style="flex:1;">
                     {% csrf_token %}
                     <input type="hidden" name="creneaux" value="{{ ids_raw }}">
                     <button type="submit" class="btn btn-gold" style="width:100%;">
-                        💳 Payer {{ montant_total }}€ avec Stripe
-                    </button>
+                        💳 {% blocktrans %}Payer {{ montant_total }}€ avec Stripe{% endblocktrans %}</button>
                 </form>
             </div>
         </div>
