@@ -93,6 +93,26 @@
 .admin-table tr:last-child td { border-bottom: none; }
 .admin-table tr:hover td { background: #fafafa; }
 
+/* Liste des réservations : filtres, tri, pagination */
+.filtres-resa { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+.filtres-resa select, .filtres-resa input[type=search] {
+    padding: 0.45rem 0.6rem; border: 1px solid var(--gris-clair); border-radius: 8px;
+    font-size: 0.82rem; background: #fff; color: var(--vert-nuit);
+}
+.filtres-resa input[type=search] { flex: 1; min-width: 160px; }
+.filtres-resa button {
+    padding: 0.45rem 0.9rem; border: none; border-radius: 8px; background: var(--vert-gazon);
+    color: #fff; font-weight: 600; font-size: 0.82rem; cursor: pointer;
+}
+.filtres-resa .reinit { align-self: center; font-size: 0.8rem; color: var(--gris); }
+.resultats-resa { font-size: 0.78rem; color: var(--gris); margin-bottom: 0.4rem; }
+.admin-table th a.tri { color: inherit; text-decoration: none; white-space: nowrap; }
+.admin-table th a.tri:hover, .admin-table th a.tri.actif { color: var(--vert-gazon); }
+.admin-table th .fleche { font-size: 0.7rem; opacity: 0.6; }
+.admin-table th a.actif .fleche { opacity: 1; }
+.pagination-resa { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; font-size: 0.82rem; color: var(--gris); }
+.pagination-resa a { color: var(--vert-gazon); font-weight: 600; text-decoration: none; }
+
 /* Progress bar */
 .progress-track {
     background: #f0f0f0;
@@ -323,19 +343,50 @@
     <!-- Main grid -->
     <div class="main-grid">
 
-        <!-- Month reservations -->
-        <div class="admin-card">
-            <h2>📅 {% trans "Prochaines réservations du mois" %} <span style="font-weight:500; color:var(--gris); font-size:0.8rem;">({% blocktrans count n=nb_reservations_mois %}{{ n }} réservation ce mois-ci{% plural %}{{ n }} réservations ce mois-ci{% endblocktrans %})</span></h2>
+        <!-- Month reservations : filtres + tri -->
+        <div class="admin-card" id="reservations">
+            <h2>📅 {% trans "Réservations du mois" %} <span style="font-weight:500; color:var(--gris); font-size:0.8rem;">({% blocktrans count n=nb_reservations_mois %}{{ n }} réservation ce mois-ci{% plural %}{{ n }} réservations ce mois-ci{% endblocktrans %})</span></h2>
+
+            <form method="get" action="#reservations" class="filtres-resa">
+                {% if liste.tri %}<input type="hidden" name="tri" value="{{ liste.tri }}">{% endif %}
+                <select name="periode" onchange="this.form.submit()" aria-label="{% trans 'Période' %}">
+                    <option value="a_venir" {% if liste.periode == 'a_venir' %}selected{% endif %}>{% trans "À venir" %}</option>
+                    <option value="aujourdhui" {% if liste.periode == 'aujourdhui' %}selected{% endif %}>{% trans "Aujourd'hui" %}</option>
+                    <option value="passees" {% if liste.periode == 'passees' %}selected{% endif %}>{% trans "Passées" %}</option>
+                    <option value="mois" {% if liste.periode == 'mois' %}selected{% endif %}>{% trans "Tout le mois" %}</option>
+                </select>
+                <select name="statut" onchange="this.form.submit()" aria-label="{% trans 'Statut' %}">
+                    <option value="">{% trans "Tous les statuts" %}</option>
+                    {% for code, libelle in liste.statuts %}
+                    <option value="{{ code }}" {% if liste.statut == code %}selected{% endif %}>{{ libelle }}</option>
+                    {% endfor %}
+                </select>
+                <select name="complexe" onchange="this.form.submit()" aria-label="{% trans 'Complexe' %}">
+                    <option value="">{% trans "Tous les complexes" %}</option>
+                    {% for pid, nom in liste.complexes %}
+                    <option value="{{ pid }}" {% if liste.complexe == pid|stringformat:'s' %}selected{% endif %}>{{ nom }}</option>
+                    {% endfor %}
+                </select>
+                <select name="sport" onchange="this.form.submit()" aria-label="{% trans 'Sport' %}">
+                    <option value="">{% trans "Tous les sports" %}</option>
+                    <option value="football" {% if liste.sport == 'football' %}selected{% endif %}>⚽ {% trans "Football" %}</option>
+                    <option value="padel" {% if liste.sport == 'padel' %}selected{% endif %}>🎾 {% trans "Padel" %}</option>
+                </select>
+                <input type="search" name="q" value="{{ liste.q }}" placeholder="{% trans 'Membre ou terrain…' %}" aria-label="{% trans 'Rechercher' %}">
+                <button type="submit">{% trans "Filtrer" %}</button>
+                {% if liste.filtres_actifs or liste.tri %}<a href="{% url 'admin_dashboard' %}#reservations" class="reinit">{% trans "Réinitialiser" %}</a>{% endif %}
+            </form>
+
+            <div class="resultats-resa">{% blocktrans count n=liste.page.paginator.count %}{{ n }} résultat{% plural %}{{ n }} résultats{% endblocktrans %}</div>
+
             {% if reservations_du_mois %}
+            <div style="overflow-x:auto;">
             <table class="admin-table">
                 <thead>
                     <tr>
-                        <th>{% trans "Date" %}</th>
-                        <th>{% trans "Terrain" %}</th>
-                        <th>{% trans "Horaire" %}</th>
-                        <th>{% trans "Membre" %}</th>
-                        <th>{% trans "Montant" %}</th>
-                        <th>{% trans "Statut" %}</th>
+                        {% for c in liste.colonnes %}
+                        <th><a href="{{ c.url }}" class="tri{% if c.actif %} actif{% endif %}" title="{% trans 'Trier' %}">{{ c.libelle }} <span class="fleche">{% if c.actif %}{% if c.desc %}▼{% else %}▲{% endif %}{% else %}↕{% endif %}</span></a></th>
+                        {% endfor %}
                     </tr>
                 </thead>
                 <tbody>
@@ -343,7 +394,7 @@
                     <tr {% if r.statut == 'annulee' %}style="opacity:0.6;"{% endif %}>
                         <td style="white-space:nowrap;">{{ r.creneau.date|date:"d/m" }}{% if r.creneau.date == today %} <span style="background:#e8f5ed;color:#1a5c35;font-size:0.7rem;font-weight:700;padding:1px 6px;border-radius:99px;">{% trans "Aujourd'hui" %}</span>{% endif %}</td>
                         <td>{{ r.creneau.terrain.nom }}</td>
-                        <td>{{ r.creneau.heure_debut|time:"H:i" }} → {{ r.creneau.heure_fin|time:"H:i" }}</td>
+                        <td style="white-space:nowrap;">{{ r.creneau.heure_debut|time:"H:i" }} → {{ r.creneau.heure_fin|time:"H:i" }}</td>
                         <td>{{ r.utilisateur.username }}</td>
                         <td>
                             {% if r.statut == 'annulee' %}
@@ -361,8 +412,16 @@
                     {% endfor %}
                 </tbody>
             </table>
+            </div>
+            {% if liste.page.paginator.num_pages > 1 %}
+            <div class="pagination-resa">
+                {% if liste.url_precedente %}<a href="{{ liste.url_precedente }}">← {% trans "Précédent" %}</a>{% else %}<span></span>{% endif %}
+                <span>{% blocktrans with n=liste.page.number t=liste.page.paginator.num_pages %}Page {{ n }} sur {{ t }}{% endblocktrans %}</span>
+                {% if liste.url_suivante %}<a href="{{ liste.url_suivante }}">{% trans "Suivant" %} →</a>{% else %}<span></span>{% endif %}
+            </div>
+            {% endif %}
             {% else %}
-            <div class="empty-sm">{% trans "Aucune réservation ce mois-ci." %}</div>
+            <div class="empty-sm">{% trans "Aucune réservation ne correspond à ces filtres." %}</div>
             {% endif %}
         </div>
 

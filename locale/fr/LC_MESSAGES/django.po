@@ -148,15 +148,15 @@ msgid "Membres inscrits"
 msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Prochaines réservations du mois"
+msgid "Réservations du mois"
 msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Horaire"
+msgid "Période"
 msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Montant"
+msgid "À venir"
 msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
@@ -164,7 +164,71 @@ msgid "Aujourd'hui"
 msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Aucune réservation ce mois-ci."
+msgid "Passées"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Tout le mois"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Tous les statuts"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Complexe"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Tous les complexes"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Sport"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Tous les sports"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Football"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Padel"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Membre ou terrain…"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Rechercher"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Filtrer"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Réinitialiser"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Trier"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Précédent"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Suivant"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Aucune réservation ne correspond à ces filtres."
 msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
@@ -177,10 +241,6 @@ msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Football vs 🎾 Padel"
-msgstr ""
-
-#: gestion/templates/gestion/admin_dashboard.html
-msgid "Football"
 msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
@@ -256,6 +316,16 @@ msgid "%(n)s réservation ce mois-ci"
 msgid_plural "%(n)s réservations ce mois-ci"
 msgstr[0] "%(n)s réservation ce mois-ci"
 msgstr[1] "%(n)s réservations ce mois-ci"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(n)s résultat"
+msgid_plural "%(n)s résultats"
+msgstr[0] "%(n)s résultat"
+msgstr[1] "%(n)s résultats"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Page %(n)s sur %(t)s"
+msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "%(reserved_slots)s / %(total_slots)s créneaux réservés aujourd'hui"
@@ -371,6 +441,10 @@ msgstr ""
 
 #: gestion/templates/gestion/annuler_reservation.html
 msgid "Cette action est irréversible. Le créneau sera remis en ligne."
+msgstr ""
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Horaire"
 msgstr ""
 
 #: gestion/templates/gestion/annuler_reservation.html
@@ -1458,6 +1532,10 @@ msgid "Nouvelle réservation"
 msgstr ""
 
 #: gestion/templates/gestion/dashboard.html
+msgid "Montant"
+msgstr ""
+
+#: gestion/templates/gestion/dashboard.html
 msgid "Actions"
 msgstr ""
 
@@ -1988,10 +2066,6 @@ msgid "Tarif"
 msgstr ""
 
 #: gestion/templates/gestion/proprio_dashboard.html
-msgid "À venir"
-msgstr ""
-
-#: gestion/templates/gestion/proprio_dashboard.html
 msgid "Chiffre d'affaires"
 msgstr ""
 
@@ -2046,14 +2120,6 @@ msgid "Aucune notification pour l'instant."
 msgstr ""
 
 #: gestion/templates/gestion/proprio_notifications.html
-msgid "Précédent"
-msgstr ""
-
-#: gestion/templates/gestion/proprio_notifications.html
-msgid "Suivant"
-msgstr ""
-
-#: gestion/templates/gestion/proprio_notifications.html
 msgid "Page %(p)s sur %(t)s"
 msgstr ""
 
@@ -2066,23 +2132,7 @@ msgid "Tous mes terrains"
 msgstr ""
 
 #: gestion/templates/gestion/proprio_reservations.html
-msgid "Période"
-msgstr ""
-
-#: gestion/templates/gestion/proprio_reservations.html
-msgid "Passées"
-msgstr ""
-
-#: gestion/templates/gestion/proprio_reservations.html
 msgid "Toutes"
-msgstr ""
-
-#: gestion/templates/gestion/proprio_reservations.html
-msgid "Tous les statuts"
-msgstr ""
-
-#: gestion/templates/gestion/proprio_reservations.html
-msgid "Filtrer"
 msgstr ""
 
 #: gestion/templates/gestion/proprio_reservations.html
@@ -2091,10 +2141,6 @@ msgstr ""
 
 #: gestion/templates/gestion/proprio_reservations.html
 msgid "Réservé le"
-msgstr ""
-
-#: gestion/templates/gestion/proprio_reservations.html
-msgid "Aucune réservation ne correspond à ces filtres."
 msgstr ""
 
 #: gestion/templates/gestion/proprio_reservations.html
@@ -2326,10 +2372,6 @@ msgid "Infos terrain"
 msgstr ""
 
 #: gestion/templates/gestion/terrain_detail.html
-msgid "Sport"
-msgstr ""
-
-#: gestion/templates/gestion/terrain_detail.html
 msgid "Prix"
 msgstr ""
 
@@ -2382,23 +2424,11 @@ msgid "Type de sport"
 msgstr ""
 
 #: gestion/templates/gestion/terrains.html
-msgid "Tous les sports"
-msgstr ""
-
-#: gestion/templates/gestion/terrains.html
 msgid "Commune"
 msgstr ""
 
 #: gestion/templates/gestion/terrains.html
 msgid "Toutes les communes"
-msgstr ""
-
-#: gestion/templates/gestion/terrains.html
-msgid "Rechercher"
-msgstr ""
-
-#: gestion/templates/gestion/terrains.html
-msgid "Réinitialiser"
 msgstr ""
 
 #: gestion/templates/gestion/terrains.html
@@ -2745,10 +2775,6 @@ msgstr ""
 
 #: gestion/views.py
 msgid "Football en salle"
-msgstr ""
-
-#: gestion/views.py
-msgid "Padel"
 msgstr ""
 
 #: gestion/views.py

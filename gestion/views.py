@@ -624,6 +624,109 @@ def api_creneaux(request):
     return JsonResponse({'slots': slots})
 
 
+# Colonnes triables de la liste admin : clé du paramètre ?tri= -> champs de tri
+TRIS_RESERVATIONS = {
+    'date': ('creneau__date', 'creneau__heure_debut'),
+    'terrain': ('creneau__terrain__nom', 'creneau__date', 'creneau__heure_debut'),
+    'horaire': ('creneau__heure_debut', 'creneau__date'),
+    'membre': ('utilisateur__username', 'creneau__date'),
+    'montant': ('montant_total', 'creneau__date'),
+    'statut': ('statut', 'creneau__date', 'creneau__heure_debut'),
+}
+
+
+def liste_reservations_admin(request, qs, today):
+    """Applique les filtres et le tri demandés dans l'URL, puis pagine (25 par page)."""
+    from urllib.parse import urlencode
+    from django.core.paginator import Paginator
+
+    g = request.GET
+    periode = g.get('periode', 'a_venir')
+    if periode == 'a_venir':
+        qs = qs.filter(creneau__date__gte=today)
+    elif periode == 'aujourdhui':
+        qs = qs.filter(creneau__date=today)
+    elif periode == 'passees':
+        qs = qs.filter(creneau__date__lt=today)
+    else:
+        periode = 'mois'
+
+    statut = g.get('statut', '')
+    if statut in dict(Reservation.STATUT_CHOICES):
+        qs = qs.filter(statut=statut)
+    else:
+        statut = ''
+
+    complexe = g.get('complexe', '')
+    if complexe.isdigit():
+        qs = qs.filter(creneau__terrain__proprietaire_id=int(complexe))
+    else:
+        complexe = ''
+
+    sport = g.get('sport', '')
+    if sport in ('football', 'padel'):
+        qs = qs.filter(creneau__terrain__nom__icontains=sport)
+    else:
+        sport = ''
+
+    recherche = g.get('q', '').strip()[:100]
+    if recherche:
+        qs = qs.filter(
+            Q(utilisateur__username__icontains=recherche) | Q(utilisateur__first_name__icontains=recherche)
+            | Q(utilisateur__last_name__icontains=recherche) | Q(utilisateur__email__icontains=recherche)
+            | Q(creneau__terrain__nom__icontains=recherche)
+        )
+
+    tri = g.get('tri', 'date')
+    cle_tri = tri.lstrip('-')
+    if cle_tri not in TRIS_RESERVATIONS:
+        tri, cle_tri = 'date', 'date'
+    desc = tri.startswith('-')
+    ordre = [('-' + c if desc else c) for c in TRIS_RESERVATIONS[cle_tri]]
+    qs = qs.select_related('creneau__terrain', 'utilisateur').order_by(*ordre, 'id')
+
+    page = Paginator(qs, 25).get_page(g.get('page'))
+
+    # Paramètres à conserver dans les liens (tri, pages)
+    base = {k: v for k, v in (('periode', periode), ('statut', statut), ('complexe', complexe),
+                              ('sport', sport), ('q', recherche)) if v and not (k == 'periode' and v == 'a_venir')}
+
+    def url(**extra):
+        params = dict(base, **extra)
+        return '?' + urlencode({k: v for k, v in params.items() if v}) + '#reservations'
+
+    libelles = [('date', _('Date')), ('terrain', _('Terrain')), ('horaire', _('Horaire')),
+                ('membre', _('Membre')), ('montant', _('Montant')), ('statut', _('Statut'))]
+    colonnes = []
+    for cle, libelle in libelles:
+        actif = cle == cle_tri
+        prochain = ('-' + cle) if (actif and not desc) else cle
+        colonnes.append({'libelle': libelle, 'url': url(tri=prochain if prochain != 'date' else ''),
+                         'actif': actif, 'desc': actif and desc})
+
+    complexes = {}
+    for t in Terrain.objects.select_related('proprietaire').order_by('localisation'):
+        if t.proprietaire_id and t.proprietaire_id not in complexes:
+            complexes[t.proprietaire_id] = paiements.COMPLEXES.get(t.localisation) or str(t.proprietaire)
+
+    tri_url = '' if tri == 'date' else tri
+    return {
+        'page': page,
+        'colonnes': colonnes,
+        'periode': periode,
+        'statut': statut,
+        'complexe': complexe,
+        'sport': sport,
+        'q': recherche,
+        'tri': tri_url,
+        'filtres_actifs': bool(base),
+        'statuts': Reservation.STATUT_CHOICES,
+        'complexes': sorted(complexes.items(), key=lambda c: c[1]),
+        'url_precedente': url(tri=tri_url, page=page.previous_page_number()) if page.has_previous() else '',
+        'url_suivante': url(tri=tri_url, page=page.next_page_number()) if page.has_next() else '',
+    }
+
+
 @login_required
 def admin_dashboard(request):
     from datetime import timedelta
@@ -661,14 +764,12 @@ def admin_dashboard(request):
     reserved_slots = Creneau.objects.filter(date=today, disponible=False).count()
     taux_occupation = round(reserved_slots / total_slots * 100) if total_slots > 0 else 0
 
-    # Avec beaucoup de données, on affiche seulement les 50 prochaines réservations du mois
+    # Réservations du mois : filtres + tri + pagination (paramètres GET)
     reservations_mois_qs = Reservation.objects.filter(
-        creneau__date__gte=month_start, utilisateur__is_staff=False
+        creneau__date__gte=month_start, creneau__date__lt=next_month, utilisateur__is_staff=False
     )
     nb_reservations_mois = reservations_mois_qs.count()
-    reservations_du_mois = reservations_mois_qs.filter(
-        creneau__date__gte=today
-    ).select_related('creneau__terrain', 'utilisateur').order_by('creneau__date', 'creneau__heure_debut')[:50]
+    liste = liste_reservations_admin(request, reservations_mois_qs, today)
 
     top_terrains = Terrain.objects.annotate(
         nb_resa=Count('creneaux__reservations', filter=Q(creneaux__reservations__statut__in=payees))
@@ -747,7 +848,8 @@ def admin_dashboard(request):
         'taux_occupation': taux_occupation,
         'reserved_slots': reserved_slots,
         'total_slots': total_slots,
-        'reservations_du_mois': reservations_du_mois,
+        'liste': liste,
+        'reservations_du_mois': liste['page'],
         'nb_reservations_mois': nb_reservations_mois,
         'top_terrains': top_terrains,
         'recent_users': recent_users,

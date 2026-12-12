@@ -148,24 +148,88 @@ msgid "Membres inscrits"
 msgstr "Ingeschreven leden"
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Prochaines réservations du mois"
-msgstr "Komende reserveringen deze maand"
+msgid "Réservations du mois"
+msgstr "Reserveringen van de maand"
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Horaire"
-msgstr "Tijdstip"
+msgid "Période"
+msgstr "Periode"
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Montant"
-msgstr "Bedrag"
+msgid "À venir"
+msgstr "Komend"
 
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Aujourd'hui"
 msgstr "Vandaag"
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Aucune réservation ce mois-ci."
-msgstr "Geen reserveringen deze maand."
+msgid "Passées"
+msgstr "Voorbij"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Tout le mois"
+msgstr "Hele maand"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Tous les statuts"
+msgstr "Alle statussen"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Complexe"
+msgstr "Complex"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Tous les complexes"
+msgstr "Alle complexen"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Sport"
+msgstr "Sport"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Tous les sports"
+msgstr "Alle sporten"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Football"
+msgstr "Voetbal"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Padel"
+msgstr "Padel"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Membre ou terrain…"
+msgstr "Lid of terrein…"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Rechercher"
+msgstr "Zoeken"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Filtrer"
+msgstr "Filteren"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Réinitialiser"
+msgstr "Wissen"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Trier"
+msgstr "Sorteren"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Précédent"
+msgstr "Vorige"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Suivant"
+msgstr "Volgende"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Aucune réservation ne correspond à ces filtres."
+msgstr "Geen reserveringen voor deze filters."
 
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Taux d'occupation"
@@ -178,10 +242,6 @@ msgstr "Topvelden"
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Football vs 🎾 Padel"
 msgstr "Voetbal vs 🎾 Padel"
-
-#: gestion/templates/gestion/admin_dashboard.html
-msgid "Football"
-msgstr "Voetbal"
 
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Revenus Sportify (ce mois)"
@@ -256,6 +316,16 @@ msgid "%(n)s réservation ce mois-ci"
 msgid_plural "%(n)s réservations ce mois-ci"
 msgstr[0] "%(n)s reservering deze maand"
 msgstr[1] "%(n)s reserveringen deze maand"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "%(n)s résultat"
+msgid_plural "%(n)s résultats"
+msgstr[0] "%(n)s resultaat"
+msgstr[1] "%(n)s resultaten"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Page %(n)s sur %(t)s"
+msgstr "Pagina %(n)s van %(t)s"
 
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "%(reserved_slots)s / %(total_slots)s créneaux réservés aujourd'hui"
@@ -372,6 +442,10 @@ msgstr "Deze reservering annuleren?"
 #: gestion/templates/gestion/annuler_reservation.html
 msgid "Cette action est irréversible. Le créneau sera remis en ligne."
 msgstr "Dit is onomkeerbaar. Het tijdslot wordt opnieuw beschikbaar gesteld."
+
+#: gestion/templates/gestion/annuler_reservation.html
+msgid "Horaire"
+msgstr "Tijdstip"
 
 #: gestion/templates/gestion/annuler_reservation.html
 msgid "Montant payé"
@@ -1458,6 +1532,10 @@ msgid "Nouvelle réservation"
 msgstr "Nieuwe reservering"
 
 #: gestion/templates/gestion/dashboard.html
+msgid "Montant"
+msgstr "Bedrag"
+
+#: gestion/templates/gestion/dashboard.html
 msgid "Actions"
 msgstr "Acties"
 
@@ -1988,10 +2066,6 @@ msgid "Tarif"
 msgstr "Tarief"
 
 #: gestion/templates/gestion/proprio_dashboard.html
-msgid "À venir"
-msgstr "Komend"
-
-#: gestion/templates/gestion/proprio_dashboard.html
 msgid "Chiffre d'affaires"
 msgstr "Omzet"
 
@@ -2046,14 +2120,6 @@ msgid "Aucune notification pour l'instant."
 msgstr "Nog geen meldingen."
 
 #: gestion/templates/gestion/proprio_notifications.html
-msgid "Précédent"
-msgstr "Vorige"
-
-#: gestion/templates/gestion/proprio_notifications.html
-msgid "Suivant"
-msgstr "Volgende"
-
-#: gestion/templates/gestion/proprio_notifications.html
 msgid "Page %(p)s sur %(t)s"
 msgstr "Pagina %(p)s van %(t)s"
 
@@ -2066,24 +2132,8 @@ msgid "Tous mes terrains"
 msgstr "Al mijn velden"
 
 #: gestion/templates/gestion/proprio_reservations.html
-msgid "Période"
-msgstr "Periode"
-
-#: gestion/templates/gestion/proprio_reservations.html
-msgid "Passées"
-msgstr "Voorbij"
-
-#: gestion/templates/gestion/proprio_reservations.html
 msgid "Toutes"
 msgstr "Alle"
-
-#: gestion/templates/gestion/proprio_reservations.html
-msgid "Tous les statuts"
-msgstr "Alle statussen"
-
-#: gestion/templates/gestion/proprio_reservations.html
-msgid "Filtrer"
-msgstr "Filteren"
 
 #: gestion/templates/gestion/proprio_reservations.html
 msgid "Montant encaissé :"
@@ -2092,10 +2142,6 @@ msgstr "Geïnd bedrag:"
 #: gestion/templates/gestion/proprio_reservations.html
 msgid "Réservé le"
 msgstr "Gereserveerd op"
-
-#: gestion/templates/gestion/proprio_reservations.html
-msgid "Aucune réservation ne correspond à ces filtres."
-msgstr "Geen reserveringen voor deze filters."
 
 #: gestion/templates/gestion/proprio_reservations.html
 msgid "<strong>%(n)s</strong> réservation"
@@ -2326,10 +2372,6 @@ msgid "Infos terrain"
 msgstr "Info over het veld"
 
 #: gestion/templates/gestion/terrain_detail.html
-msgid "Sport"
-msgstr "Sport"
-
-#: gestion/templates/gestion/terrain_detail.html
 msgid "Prix"
 msgstr "Prijs"
 
@@ -2382,24 +2424,12 @@ msgid "Type de sport"
 msgstr "Sport"
 
 #: gestion/templates/gestion/terrains.html
-msgid "Tous les sports"
-msgstr "Alle sporten"
-
-#: gestion/templates/gestion/terrains.html
 msgid "Commune"
 msgstr "Gemeente"
 
 #: gestion/templates/gestion/terrains.html
 msgid "Toutes les communes"
 msgstr "Alle gemeenten"
-
-#: gestion/templates/gestion/terrains.html
-msgid "Rechercher"
-msgstr "Zoeken"
-
-#: gestion/templates/gestion/terrains.html
-msgid "Réinitialiser"
-msgstr "Wissen"
 
 #: gestion/templates/gestion/terrains.html
 msgid "Aucun terrain ne correspond à votre recherche."
@@ -2746,10 +2776,6 @@ msgstr "Beoordeling goedgekeurd en gepubliceerd."
 #: gestion/views.py
 msgid "Football en salle"
 msgstr "Zaalvoetbal"
-
-#: gestion/views.py
-msgid "Padel"
-msgstr "Padel"
 
 #: gestion/views.py
 msgid "Vestiaires & douches"
