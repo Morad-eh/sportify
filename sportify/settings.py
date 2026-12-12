@@ -149,6 +149,21 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Photos des terrains envoyées par les propriétaires
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+# Traduction automatique du contenu dynamique (descriptions, avis, notifications)
+# API gratuite MyMemory : https://mymemory.translated.net/doc/spec.php
+# Sans e-mail : ~5 000 caractères/jour. Avec MYMEMORY_EMAIL dans le .env : ~50 000.
+TRADUCTION_AUTO_ACTIVE = os.environ.get('TRADUCTION_AUTO_ACTIVE', 'True') == 'True'
+MYMEMORY_EMAIL = os.environ.get('MYMEMORY_EMAIL', '')
+
+# Modèle économique (hybride) : abonnement mensuel par complexe + commission sur chaque réservation.
+# Modifiables dans le .env sans toucher au code.
+SPORTIFY_COMMISSION_TAUX = float(os.environ.get('SPORTIFY_COMMISSION_TAUX', '10'))       # en %
+SPORTIFY_ABONNEMENT_MENSUEL = float(os.environ.get('SPORTIFY_ABONNEMENT_MENSUEL', '49'))  # en € par complexe
+
 AUTH_USER_MODEL = 'gestion.Utilisateur'
 
 LOGIN_URL = '/connexion/'
@@ -198,7 +213,32 @@ SIMPLE_JWT = {
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Sportify API',
-    'DESCRIPTION': 'API REST pour la réservation de terrains de sport indoor.',
+    'DESCRIPTION': (
+        "API REST pour la réservation de terrains de sport indoor.\n\n"
+        "Les endpoints sont classés **par rôle**. Chaque endpoint indique qui peut l'utiliser (🔒 Accès).\n\n"
+        "| Rôle | Ce qu'il peut faire |\n"
+        "|---|---|\n"
+        "| **Visiteur** | Consulter les terrains et les créneaux disponibles, créer un compte |\n"
+        "| **Membre** | Réserver et payer (Stripe), consulter et annuler ses réservations, voir ses paiements |\n"
+        "| **Propriétaire** | Gérer **ses** terrains et créneaux, voir les réservations de ses terrains, "
+        "ses statistiques et ses notifications. Ne peut pas réserver. |\n"
+        "| **Administrateur** | Toute la plateforme : statistiques globales, utilisateurs (bloquer / débloquer), "
+        "modération des avis, toutes les réservations, **tous** les terrains et créneaux (y compris restaurer "
+        "un terrain supprimé). Ne peut pas réserver. |\n\n"
+        "Pour tester : `POST /api/v1/auth/login/`, copiez `access`, puis **Authorize** (jeton seul, sans « Bearer »)."
+    ),
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
+    # Schémas distincts pour l'envoi et la réponse : la photo apparaît comme un fichier à téléverser
+    'COMPONENT_SPLIT_REQUEST': True,
+    'TAGS': [
+        {'name': 'Authentification', 'description': 'Inscription et connexion (jeton JWT).'},
+        {'name': 'Public', 'description': 'Accessible à tous, sans connexion.'},
+        {'name': 'Mon compte', 'description': 'Tout utilisateur connecté (membre, propriétaire, administrateur).'},
+        {'name': 'Membre', 'description': 'Réservations et paiements. Interdit aux propriétaires et administrateurs.'},
+        {'name': 'Propriétaire', 'description': 'Gestion de ses propres terrains : un propriétaire ne voit jamais '
+                                                'les données des autres (403 / 404).'},
+        {'name': 'Administrateur', 'description': 'Supervision de toute la plateforme : statistiques, utilisateurs, '
+                                                  'avis, réservations, terrains et créneaux.'},
+    ],
 }
