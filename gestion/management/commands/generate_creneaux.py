@@ -15,7 +15,8 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         days = options['days']
-        today = timezone.now().date()
+        maintenant = timezone.localtime()
+        today = maintenant.date()
         terrains = Terrain.objects.filter(disponible=True)
         created = 0
 
@@ -23,14 +24,21 @@ class Command(BaseCommand):
             date = today + timedelta(days=offset)
             for terrain in terrains:
                 for debut_h, fin_h in SLOTS:
-                    _, was_created = Creneau.objects.get_or_create(
+                    # Aujourd'hui : jamais de créneau déjà commencé ou passé
+                    # (ni ceux de 00h/01h, qui appartiennent à la nuit déjà écoulée)
+                    if date == today and (debut_h < 9 or debut_h <= maintenant.hour):
+                        continue
+                    # Les créneaux existants (réservés, bloqués ou supprimés) ne sont jamais modifiés
+                    if Creneau.tous.filter(terrain=terrain, date=date, heure_debut=time(debut_h, 0)).exists():
+                        continue
+                    Creneau.objects.create(
                         terrain=terrain,
                         date=date,
                         heure_debut=time(debut_h, 0),
-                        defaults={'heure_fin': time(fin_h, 0), 'disponible': True},
+                        heure_fin=time(fin_h, 0),
+                        disponible=True,
                     )
-                    if was_created:
-                        created += 1
+                    created += 1
 
         self.stdout.write(self.style.SUCCESS(
             f'{created} créneaux créés pour {terrains.count()} terrains sur {days} jours.'
