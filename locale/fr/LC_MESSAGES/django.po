@@ -148,10 +148,6 @@ msgid "Membres inscrits"
 msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Réservations du mois"
-msgstr ""
-
-#: gestion/templates/gestion/admin_dashboard.html
 msgid "Période"
 msgstr ""
 
@@ -217,6 +213,10 @@ msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Trier"
+msgstr ""
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Nouveau"
 msgstr ""
 
 #: gestion/templates/gestion/admin_dashboard.html
@@ -2112,10 +2112,6 @@ msgid "Tout marquer comme lu"
 msgstr ""
 
 #: gestion/templates/gestion/proprio_notifications.html
-msgid "Nouveau"
-msgstr ""
-
-#: gestion/templates/gestion/proprio_notifications.html
 msgid "Aucune notification pour l'instant."
 msgstr ""
 
@@ -2739,6 +2735,14 @@ msgstr ""
 
 #: gestion/views.py
 msgid "Tous les jours : 9h – 2h du matin"
+msgstr ""
+
+#: gestion/views.py
+msgid "Réservée le"
+msgstr ""
+
+#: gestion/views.py
+msgid "Date du match"
 msgstr ""
 
 #: gestion/views.py

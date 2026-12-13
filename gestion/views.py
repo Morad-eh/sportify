@@ -625,7 +625,9 @@ def api_creneaux(request):
 
 
 # Colonnes triables de la liste admin : clé du paramètre ?tri= -> champs de tri
+TRI_RESERVATIONS_DEFAUT = '-reservee'   # les réservations les plus récentes en premier
 TRIS_RESERVATIONS = {
+    'reservee': ('date_reservation',),
     'date': ('creneau__date', 'creneau__heure_debut'),
     'terrain': ('creneau__terrain__nom', 'creneau__date', 'creneau__heure_debut'),
     'horaire': ('creneau__heure_debut', 'creneau__date'),
@@ -635,8 +637,9 @@ TRIS_RESERVATIONS = {
 }
 
 
-def liste_reservations_admin(request, qs, today):
+def liste_reservations_admin(request, qs, today, next_month):
     """Applique les filtres et le tri demandés dans l'URL, puis pagine (25 par page)."""
+    from datetime import timedelta as _td
     from urllib.parse import urlencode
     from django.core.paginator import Paginator
 
@@ -650,6 +653,7 @@ def liste_reservations_admin(request, qs, today):
         qs = qs.filter(creneau__date__lt=today)
     else:
         periode = 'mois'
+        qs = qs.filter(creneau__date__lt=next_month)
 
     statut = g.get('statut', '')
     if statut in dict(Reservation.STATUT_CHOICES):
@@ -677,15 +681,21 @@ def liste_reservations_admin(request, qs, today):
             | Q(creneau__terrain__nom__icontains=recherche)
         )
 
-    tri = g.get('tri', 'date')
+    tri = g.get('tri') or TRI_RESERVATIONS_DEFAUT
     cle_tri = tri.lstrip('-')
     if cle_tri not in TRIS_RESERVATIONS:
-        tri, cle_tri = 'date', 'date'
+        tri = TRI_RESERVATIONS_DEFAUT
+        cle_tri = tri.lstrip('-')
     desc = tri.startswith('-')
     ordre = [('-' + c if desc else c) for c in TRIS_RESERVATIONS[cle_tri]]
     qs = qs.select_related('creneau__terrain', 'utilisateur').order_by(*ordre, 'id')
 
     page = Paginator(qs, 25).get_page(g.get('page'))
+    # Badge "Nouveau" : réservations faites il y a moins de 24 h
+    limite_nouveau = timezone.now() - _td(hours=24)
+    page.object_list = list(page.object_list)
+    for r in page.object_list:
+        r.est_nouvelle = r.date_reservation >= limite_nouveau
 
     # Paramètres à conserver dans les liens (tri, pages)
     base = {k: v for k, v in (('periode', periode), ('statut', statut), ('complexe', complexe),
@@ -695,13 +705,16 @@ def liste_reservations_admin(request, qs, today):
         params = dict(base, **extra)
         return '?' + urlencode({k: v for k, v in params.items() if v}) + '#reservations'
 
-    libelles = [('date', _('Date')), ('terrain', _('Terrain')), ('horaire', _('Horaire')),
+    libelles = [('reservee', _('Réservée le')), ('date', _('Date du match')), ('terrain', _('Terrain')), ('horaire', _('Horaire')),
                 ('membre', _('Membre')), ('montant', _('Montant')), ('statut', _('Statut'))]
     colonnes = []
     for cle, libelle in libelles:
         actif = cle == cle_tri
-        prochain = ('-' + cle) if (actif and not desc) else cle
-        colonnes.append({'libelle': libelle, 'url': url(tri=prochain if prochain != 'date' else ''),
+        if actif:
+            prochain = cle if desc else '-' + cle
+        else:
+            prochain = '-reservee' if cle == 'reservee' else cle   # 1er clic : la plus récente d'abord
+        colonnes.append({'libelle': libelle, 'url': url(tri=prochain if prochain != TRI_RESERVATIONS_DEFAUT else ''),
                          'actif': actif, 'desc': actif and desc})
 
     complexes = {}
@@ -709,7 +722,7 @@ def liste_reservations_admin(request, qs, today):
         if t.proprietaire_id and t.proprietaire_id not in complexes:
             complexes[t.proprietaire_id] = paiements.COMPLEXES.get(t.localisation) or str(t.proprietaire)
 
-    tri_url = '' if tri == 'date' else tri
+    tri_url = '' if tri == TRI_RESERVATIONS_DEFAUT else tri
     return {
         'page': page,
         'colonnes': colonnes,
@@ -769,7 +782,11 @@ def admin_dashboard(request):
         creneau__date__gte=month_start, creneau__date__lt=next_month, utilisateur__is_staff=False
     )
     nb_reservations_mois = reservations_mois_qs.count()
-    liste = liste_reservations_admin(request, reservations_mois_qs, today)
+    liste = liste_reservations_admin(
+        request,
+        Reservation.objects.filter(creneau__date__gte=month_start, utilisateur__is_staff=False),
+        today, next_month,
+    )
 
     top_terrains = Terrain.objects.annotate(
         nb_resa=Count('creneaux__reservations', filter=Q(creneaux__reservations__statut__in=payees))

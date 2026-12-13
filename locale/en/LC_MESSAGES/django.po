@@ -148,10 +148,6 @@ msgid "Membres inscrits"
 msgstr "Registered members"
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Réservations du mois"
-msgstr "Bookings this month"
-
-#: gestion/templates/gestion/admin_dashboard.html
 msgid "Période"
 msgstr "Period"
 
@@ -218,6 +214,10 @@ msgstr "Reset"
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Trier"
 msgstr "Sort"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Nouveau"
+msgstr "New"
 
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Précédent"
@@ -2112,10 +2112,6 @@ msgid "Tout marquer comme lu"
 msgstr "Mark all as read"
 
 #: gestion/templates/gestion/proprio_notifications.html
-msgid "Nouveau"
-msgstr "New"
-
-#: gestion/templates/gestion/proprio_notifications.html
 msgid "Aucune notification pour l'instant."
 msgstr "No notifications yet."
 
@@ -2740,6 +2736,14 @@ msgstr "Cancellation confirmed. A confirmation email has been sent to you."
 #: gestion/views.py
 msgid "Tous les jours : 9h – 2h du matin"
 msgstr "Every day: 9 am – 2 am"
+
+#: gestion/views.py
+msgid "Réservée le"
+msgstr "Booked on"
+
+#: gestion/views.py
+msgid "Date du match"
+msgstr "Match date"
 
 #: gestion/views.py
 msgid "Cette réservation ne peut pas être modifiée."

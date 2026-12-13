@@ -148,10 +148,6 @@ msgid "Membres inscrits"
 msgstr "Ingeschreven leden"
 
 #: gestion/templates/gestion/admin_dashboard.html
-msgid "Réservations du mois"
-msgstr "Reserveringen van de maand"
-
-#: gestion/templates/gestion/admin_dashboard.html
 msgid "Période"
 msgstr "Periode"
 
@@ -218,6 +214,10 @@ msgstr "Wissen"
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Trier"
 msgstr "Sorteren"
+
+#: gestion/templates/gestion/admin_dashboard.html
+msgid "Nouveau"
+msgstr "Nieuw"
 
 #: gestion/templates/gestion/admin_dashboard.html
 msgid "Précédent"
@@ -2112,10 +2112,6 @@ msgid "Tout marquer comme lu"
 msgstr "Alles als gelezen markeren"
 
 #: gestion/templates/gestion/proprio_notifications.html
-msgid "Nouveau"
-msgstr "Nieuw"
-
-#: gestion/templates/gestion/proprio_notifications.html
 msgid "Aucune notification pour l'instant."
 msgstr "Nog geen meldingen."
 
@@ -2740,6 +2736,14 @@ msgstr "Annulering bevestigd. U hebt een bevestigingsmail ontvangen."
 #: gestion/views.py
 msgid "Tous les jours : 9h – 2h du matin"
 msgstr "Elke dag: 9 u – 2 u 's nachts"
+
+#: gestion/views.py
+msgid "Réservée le"
+msgstr "Gereserveerd op"
+
+#: gestion/views.py
+msgid "Date du match"
+msgstr "Datum van de wedstrijd"
 
 #: gestion/views.py
 msgid "Cette réservation ne peut pas être modifiée."
