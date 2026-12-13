@@ -77,7 +77,7 @@ def proprio_dashboard(request):
     debut_mois_suivant = _premier_jour_mois(aujourd_hui, 1)
     debut_mois_precedent = _premier_jour_mois(aujourd_hui, -1)
 
-    terrains = _mes_terrains(request).order_by('nom')
+    terrains = _mes_terrains(request).order_by('nom_tri')
     reservations = _mes_reservations(request)
     payees = reservations.filter(statut__in=STATUTS_PAYES)
 
@@ -224,7 +224,7 @@ def proprio_terrains(request):
         nb_a_venir=Count('creneaux__reservations', filter=Q(
             creneaux__reservations__statut='confirmee', creneaux__date__gte=aujourd_hui,
         )),
-    ).order_by('nom')
+    ).order_by('nom_tri')
     return render(request, 'gestion/proprio_terrains.html', {'terrains': terrains})
 
 
@@ -411,7 +411,7 @@ def proprio_creneau_action(request, creneau_id):
 @proprio_requis
 def proprio_reservations(request):
     aujourd_hui = timezone.localdate()
-    terrains = _mes_terrains(request).order_by('nom')
+    terrains = _mes_terrains(request).order_by('nom_tri')
     qs = _mes_reservations(request).select_related('creneau__terrain', 'utilisateur')
 
     terrain_id = request.GET.get('terrain', '')

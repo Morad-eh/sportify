@@ -370,7 +370,7 @@ class ProprioTerrainListView(generics.ListAPIView):
     permission_classes = [EstProprietaire]
 
     def get_queryset(self):
-        return Terrain.objects.filter(proprietaire=self.request.user).select_related('proprietaire').order_by('nom')
+        return Terrain.objects.filter(proprietaire=self.request.user).select_related('proprietaire').order_by('nom_tri')
 
 
 @extend_schema(
@@ -396,7 +396,7 @@ class ProprioCreneauListView(generics.ListAPIView):
             jour = datetime.date.fromisoformat(self.request.query_params.get('date', ''))
         except ValueError:
             jour = timezone.localdate()
-        return qs.filter(date=jour).order_by('terrain__nom', 'heure_debut')
+        return qs.filter(date=jour).order_by('terrain__nom_tri', 'heure_debut')
 
 
 @extend_schema_view(
@@ -593,7 +593,7 @@ class AdminTerrainListView(generics.ListAPIView):
             qs = Terrain.objects.all()
         if p.get('proprietaire_id', '').isdigit():
             qs = qs.filter(proprietaire_id=int(p['proprietaire_id']))
-        return qs.select_related('proprietaire').order_by('nom')
+        return qs.select_related('proprietaire').order_by('nom_tri')
 
 
 @extend_schema(tags=[T_ADMIN], summary='Restaurer un terrain supprimé (soft delete)',

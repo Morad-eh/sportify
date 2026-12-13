@@ -1,7 +1,15 @@
+import re
+
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+
+
+def cle_tri_naturel(texte):
+    """Clé de tri « naturel » : 'Football 2' passe avant 'Football 10'
+    (chaque nombre est complété par des zéros : 'football 0000000002')."""
+    return re.sub(r'\d+', lambda m: m.group().zfill(10), (texte or '').lower())
 
 
 class NonSupprimesManager(models.Manager):
@@ -41,14 +49,26 @@ class Terrain(models.Model):
         related_name='terrains',
     )
     photo = models.ImageField(upload_to='terrains/', blank=True)
+    # Clé de tri naturel du nom (calculée automatiquement à l'enregistrement)
+    nom_tri = models.CharField(max_length=255, editable=False, db_index=True, default='')
     # Soft delete : le terrain n'est jamais effacé de la base (historique, factures, statistiques)
     date_suppression = models.DateTimeField(_('supprimé le'), null=True, blank=True, editable=False, db_index=True)
 
     objects = NonSupprimesManager()   # terrains actifs (utilisé partout par défaut)
     tous = models.Manager()           # y compris les terrains supprimés (admin)
 
+    class Meta:
+        ordering = ['nom_tri']   # Football 1, 2, 3 … 10 (et non 1, 10, 2)
+
     def __str__(self):
         return self.nom
+
+    def save(self, *args, **kwargs):
+        self.nom_tri = cle_tri_naturel(self.nom)
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None and 'nom' in update_fields:
+            kwargs['update_fields'] = set(update_fields) | {'nom_tri'}
+        super().save(*args, **kwargs)
 
     @property
     def est_supprime(self):
