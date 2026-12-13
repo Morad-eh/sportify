@@ -138,11 +138,9 @@
 .prochain-titre { font-size: 1.3rem; font-weight: 800; color: white; margin-bottom: 0.3rem; }
 .prochain-detail { color: #8ab89a; font-size: 0.88rem; display: flex; flex-wrap:wrap; gap: 0.8rem; }
 .prochain-detail span { display: flex; align-items: center; gap: 0.3rem; }
-.prochain-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; flex-shrink: 0; }
 
 @media (max-width: 700px) {
     .prochain-card { flex-direction: column; align-items: flex-start; }
-    .prochain-actions { width: 100%; }
     .stats-row { grid-template-columns: 1fr 1fr; }
     .dashboard-header-inner { flex-direction: column; gap: 1rem; align-items: flex-start; }
     .reservations-table { display: block; overflow-x: auto; }
@@ -182,17 +180,6 @@
                 <span>🕐 {{ prochaine.creneau.heure_debut|time:"H:i" }} – {{ prochaine.creneau.heure_fin|time:"H:i" }}</span>
                 <span>💶 {{ prochaine.montant_total }}€</span>
             </div>
-        </div>
-        <div class="prochain-actions">
-            {% with d=prochaine.creneau.date hd=prochaine.creneau.heure_debut hf=prochaine.creneau.heure_fin t=prochaine.creneau.terrain %}
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sportify+—+{{ t.nom|urlencode }}&dates={{ d|date:'Ymd' }}T{{ hd|time:'Hi' }}00/{{ d|date:'Ymd' }}T{{ hf|time:'Hi' }}00&location={{ t.localisation|urlencode }}+Bruxelles&details=Réservation+Sportify+%23{{ prochaine.id }}"
-               target="_blank" class="btn btn-gold" style="font-size:0.85rem; padding:0.55rem 1rem;">
-                📆 Google Calendar
-            </a>
-            {% endwith %}
-            <a href="{% url 'telecharger_ics' prochaine.id %}" class="btn btn-secondary" style="font-size:0.85rem; padding:0.55rem 1rem; border-color:rgba(255,255,255,0.3); color:white;">
-                📥 Apple / Outlook
-            </a>
         </div>
     </div>
     {% endif %}
@@ -261,9 +248,6 @@
                             {% endif %}
                             {% if res.statut == 'confirmee' %}
                                 <a href="{% url 'telecharger_facture' res.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#f5a623; color:#0d2e1a;" title="{% trans 'Télécharger la facture PDF' %}">🧾 {% trans "Facture" %}</a>
-                            {% endif %}
-                            {% if res.statut == 'confirmee' and res.creneau.date >= today %}
-                                <a href="{% url 'telecharger_ics' res.id %}" class="btn" style="padding:0.3rem 0.7rem; font-size:0.8rem; background:#e8f5ed; color:#1a5c35;" title="{% trans 'Ajouter au calendrier' %}">📆</a>
                             {% endif %}
                             {% if res.statut == 'confirmee' and res.creneau.date < today %}
                                 {% if res.creneau.terrain.id in terrains_notes %}

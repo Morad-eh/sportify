@@ -29,13 +29,24 @@ def _message_reservation_interdite(request):
         messages.error(request, _("Les administrateurs ne peuvent pas effectuer de réservations."))
 
 
+# Complexe mis en avant sur la page d'accueil (identifié par sa commune)
+COMPLEXE_MIS_EN_AVANT = 'Forest'   # Fitfive Forest
+
+
 def home(request):
-    terrains = Terrain.objects.filter(disponible=True)[:6]
+    """Page d'accueil : 3 terrains de foot + 3 de padel du complexe mis en avant,
+    complétés par d'autres terrains s'il n'en a pas assez."""
+    actifs = Terrain.objects.filter(disponible=True)
+    vedette = actifs.filter(localisation=COMPLEXE_MIS_EN_AVANT)
+    terrains = (list(vedette.filter(nom__icontains='Football')[:3])
+                + list(vedette.filter(nom__icontains='Padel')[:3]))
+    if len(terrains) < 6:
+        terrains += list(actifs.exclude(pk__in=[t.pk for t in terrains])[:6 - len(terrains)])
     return render(request, 'gestion/home.html', {'terrains': terrains})
 
 
 def liste_terrains(request):
-    terrains = Terrain.objects.filter(disponible=True).order_by('localisation', 'nom')
+    terrains = Terrain.objects.filter(disponible=True).order_by('localisation', 'nom_tri')
     sport = request.GET.get('sport', '').strip()
     commune = request.GET.get('commune', '').strip()
     if sport:
@@ -192,31 +203,6 @@ def dashboard(request):
         'jours_restants': jours_restants,
         'terrains_notes': terrains_notes,
     })
-
-
-@login_required
-def telecharger_ics(request, reservation_id):
-    from django.http import HttpResponse
-    from datetime import datetime as dt
-    reservation = get_object_or_404(Reservation, pk=reservation_id, utilisateur=request.user)
-    c = reservation.creneau
-    def fmt(d, t):
-        return dt.combine(d, t).strftime('%Y%m%dT%H%M%S')
-    ics = (
-        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Sportify//FR\r\n"
-        "BEGIN:VEVENT\r\n"
-        f"UID:sportify-{reservation.id}@sportify\r\n"
-        f"DTSTAMP:{dt.utcnow().strftime('%Y%m%dT%H%M%SZ')}\r\n"
-        f"DTSTART:{fmt(c.date, c.heure_debut)}\r\n"
-        f"DTEND:{fmt(c.date, c.heure_fin)}\r\n"
-        f"SUMMARY:Sportify — {c.terrain.nom}\r\n"
-        f"LOCATION:{c.terrain.localisation}, Bruxelles\r\n"
-        f"DESCRIPTION:Réservation #{reservation.id} — {c.terrain.nom} — {c.date.strftime('%d/%m/%Y')} {c.heure_debut.strftime('%H:%M')}-{c.heure_fin.strftime('%H:%M')}\r\n"
-        "END:VEVENT\r\nEND:VCALENDAR\r\n"
-    )
-    response = HttpResponse(ics, content_type='text/calendar')
-    response['Content-Disposition'] = f'attachment; filename="sportify-reservation-{reservation.id}.ics"'
-    return response
 
 
 @login_required
@@ -502,7 +488,7 @@ def nos_complexes(request):
             'equipements': [_('Vestiaires & douches'), _('Location de matériel'), _('Snack bar'), _('Parking')],
         },
     ]
-    terrains = Terrain.objects.filter(disponible=True).order_by('localisation', 'nom')
+    terrains = Terrain.objects.filter(disponible=True).order_by('localisation', 'nom_tri')
     terrains_par_commune = {}
     for t in terrains:
         terrains_par_commune.setdefault(t.localisation, []).append(t)
@@ -542,7 +528,7 @@ def calendrier(request):
     today = timezone.now().date()
     end_date = today + timedelta(days=30)
 
-    terrains = Terrain.objects.filter(disponible=True).order_by('localisation', 'nom')
+    terrains = Terrain.objects.filter(disponible=True).order_by('localisation', 'nom_tri')
 
     # One query: which dates have at least 1 available slot per terrain
     available_qs = (
@@ -629,7 +615,7 @@ TRI_RESERVATIONS_DEFAUT = '-reservee'   # les réservations les plus récentes e
 TRIS_RESERVATIONS = {
     'reservee': ('date_reservation',),
     'date': ('creneau__date', 'creneau__heure_debut'),
-    'terrain': ('creneau__terrain__nom', 'creneau__date', 'creneau__heure_debut'),
+    'terrain': ('creneau__terrain__nom_tri', 'creneau__date', 'creneau__heure_debut'),
     'horaire': ('creneau__heure_debut', 'creneau__date'),
     'membre': ('utilisateur__username', 'creneau__date'),
     'montant': ('montant_total', 'creneau__date'),

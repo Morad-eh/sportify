@@ -42,6 +42,5 @@ urlpatterns = [
     path('admin-sportify/utilisateurs/<int:user_id>/bloquer/', views.bloquer_utilisateur, name='bloquer_utilisateur'),
     path('api/creneaux/', views.api_creneaux, name='api_creneaux'),
     path('reservations/<int:reservation_id>/facture/', views.telecharger_facture, name='telecharger_facture'),
-    path('reservations/<int:reservation_id>/calendrier/', views.telecharger_ics, name='telecharger_ics'),
     path('terrains/<int:terrain_id>/avis/', views.donner_avis, name='donner_avis'),
 ]
