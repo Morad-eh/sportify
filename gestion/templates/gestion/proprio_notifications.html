@@ -29,7 +29,7 @@
             </form>
             {% endif %}
         </h2>
-        {% for n in page.object_list %}
+        {% for n in notifications %}
         <div class="notif {% if not n.lu %}non-lue{% endif %}">
             <div class="notif-icone">{% if n.type_notification == 'reservation' %}📅{% elif n.type_notification == 'paiement' %}💶{% elif n.type_notification == 'rappel' %}⏰{% else %}⭐{% endif %}</div>
             <div>

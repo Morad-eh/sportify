@@ -457,7 +457,13 @@ def proprio_notifications(request):
         messages.success(request, _("Toutes les notifications sont marquées comme lues."))
         return redirect('proprio_notifications')
     page = Paginator(request.user.notifications.all(), 20).get_page(request.GET.get('page'))
-    return render(request, 'gestion/proprio_notifications.html', {'page': page})
+    # Les notifications affichées sont considérées comme lues : le compteur se met à jour
+    # immédiatement, mais elles gardent le badge « Nouveau » le temps de cet affichage.
+    notifications = list(page.object_list)
+    ids_non_lues = [n.pk for n in notifications if not n.lu]
+    if ids_non_lues:
+        request.user.notifications.filter(pk__in=ids_non_lues).update(lu=True)
+    return render(request, 'gestion/proprio_notifications.html', {'page': page, 'notifications': notifications})
 
 
 def notifier_proprietaire(terrain, titre, message, type_notification='reservation'):
